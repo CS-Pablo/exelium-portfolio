@@ -18,7 +18,7 @@ Les textes, prestations, visuels et coordonnées sont centralisés dans [site-da
 node scripts/generate-pages.mjs
 ```
 
-Le générateur se trouve dans [scripts/generate-pages.mjs](./scripts/generate-pages.mjs), avec les composants dans [scripts/components.mjs](./scripts/components.mjs). L’apparence est définie dans [styles.css](./styles.css), [enhancements.css](./enhancements.css) et [refresh2027.css](./refresh2027.css), les interactions dans [app.js](./app.js) et [scenes.js](./scenes.js), les illustrations SVG originales dans [illustrations.mjs](./illustrations.mjs).
+Le générateur se trouve dans [scripts/generate-pages.mjs](./scripts/generate-pages.mjs), avec les composants dans [scripts/components.mjs](./scripts/components.mjs). L’apparence est définie dans [styles.css](./styles.css), [enhancements.css](./enhancements.css) et [refresh2027.css](./refresh2027.css), les interactions dans [app.js](./app.js), les illustrations SVG originales dans [illustrations.mjs](./illustrations.mjs).
 
 La seconde version ajoute des filtres de prestations, des descriptions détaillées, des bénéfices et des exemples de besoins, des FAQ et des illustrations animées. Le logo source conserve sa forme ; sa colorimétrie est adaptée par des filtres CSS. Les animations respectent le mouvement réduit du système et peuvent être mises en pause depuis le pied de page.
 
@@ -41,13 +41,13 @@ Les scripts utilisent uniquement Node.js et ses modules natifs : aucune installa
 
 ## Contact et éléments à confirmer
 
-Le formulaire prépare un email avec un lien `mailto:`. Le visiteur doit relire puis envoyer le message depuis sa messagerie ; aucun envoi serveur n’est réalisé par ce formulaire. Une prévisualisation et une copie du texte sont proposées si la messagerie ne s’ouvre pas.
+Les formulaires transmettent les demandes à Netlify Forms. L’aperçu local simule l’envoi et affiche une confirmation sans conserver les champs. Pour recevoir les demandes en ligne, activer la détection dans le tableau de bord Netlify, redéployer la branche avec son build, puis vérifier les quatre formulaires détectés. Les notifications email se configurent séparément dans Netlify. [Configuration Netlify Forms](https://docs.netlify.com/manage/forms/setup/).
 
-L’email `csauron.exelium@gmail.com`, le nom `EXELIUM CORP.`, le titulaire `EI SAURON CYRIL` et les trois intitulés d’activité sont confirmés par le titulaire. L’adresse et les identifiants administratifs rapprochés des sources le 9 décembre 2026 figurent dans [legal-data.mjs](./legal-data.mjs). Le téléphone `+33 7 51 01 45 94` provient de l’ancienne page Contact et reste **à confirmer**. Avant publication, préciser la zone d’intervention et compléter les éléments ouverts du [relevé juridique](./docs/conformite.md), notamment l’hébergement et le médiateur. Après modification des données, régénérer les pages et actualiser la documentation.
+L’email `csauron.exelium@gmail.com`, le nom `EXELIUM CORP.`, le titulaire `EI SAURON CYRIL` et les trois intitulés d’activité sont confirmés par le titulaire. L’adresse et les identifiants administratifs rapprochés des sources le 9 décembre 2026 figurent dans [legal-data.mjs](./legal-data.mjs). Le téléphone professionnel a été confirmé par le titulaire. Avant publication, préciser la zone d’intervention et compléter les éléments ouverts du [relevé juridique](./docs/conformite.md), notamment le médiateur et la conservation des données. Après modification des données, régénérer les pages et actualiser la documentation.
 
 ## Illustrations
 
-Le logo est repris du site existant. Les trois photographies suivantes sont enregistrées localement dans [img/](./img/) et utilisées comme **images d’illustration**, sans être présentées comme des réalisations d’Exelium :
+Le logo est repris du site existant. Les trois photographies suivantes sont enregistrées localement dans [img/](./img/) et utilisées pour les cartes des trois activités :
 
 - [Carte électronique — informatique](https://images.unsplash.com/photo-1518770660439-4636190af475?w=1400&q=85&fit=crop).
 - [Outils de jardinage et terreau — espaces verts](https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=1400&q=85&fit=crop).
@@ -57,8 +57,10 @@ La sauvegarde des sources sur la branche Git de refonte est distincte de la publ
 
 ## Vérifications et déploiement
 
-La troisième version ajoute les scènes métier interactives (bras robot et chantier), la correction du cadrage des images et un filtre doré qui préserve les tons métalliques du logo. Les scènes sont des illustrations conceptuelles, pas des réalisations ni des démonstrations de travaux exécutés.
+Les trois scènes animées représentent un bras robot, le démontage d’un arbre et un chantier. La scène de démontage utilise une chronologie commune définie dans [scenes.js](./scenes.js). Les scènes se mettent en pause hors écran et respectent le réglage de réduction des mouvements.
 
 Consulter [le relevé juridique](./docs/conformite.md) et [le relevé de sécurité](./docs/securite.md). Les protections de la prévisualisation HTTP ne prouvent pas la configuration du futur hébergement. Le dépôt GitHub a été vérifié avec Pages désactivé ; ne pas annoncer un hébergeur de production sans le confirmer.
 
 Les données administratives vérifiées sont centralisées dans [legal-data.mjs](./legal-data.mjs), la page légale est générée par [scripts/legal-page.mjs](./scripts/legal-page.mjs). Une valeur inconnue reste explicitement à compléter ; aucun médiateur, régime de TVA, assurance ou qualification n'est inventé.
+
+Le build de déploiement Netlify se lance avec `node scripts/build-netlify.mjs`. Le dossier `dist/` contient les fichiers publics et les en-têtes HTTP.

@@ -10,7 +10,7 @@
   const motionToggle = document.getElementById('motion-toggle');
   const revealElements = [...document.querySelectorAll('[data-reveal]')];
   const tiltCards = [...document.querySelectorAll('.tilt-card')];
-  const heroVisuals = [...document.querySelectorAll('.hero-visual')];
+  const nativeScrollProgress = CSS.supports('animation-timeline', 'scroll(root block)');
   let motionPaused = false;
   let revealObserver = null;
   let scrollFrame = 0;
@@ -46,27 +46,19 @@
     tiltFrame = 0;
     pendingTilts.clear();
     root.style.removeProperty('--scroll-progress');
-    heroVisuals.forEach((element) => element.style.removeProperty('--parallax-y'));
     tiltCards.forEach(resetTilt);
   }
 
   function updateScrollMovement() {
     scrollFrame = 0;
-    if (!motionAllowed() || !wideScreen.matches) return;
+    if (!motionAllowed()) return;
     const scrollable = root.scrollHeight - window.innerHeight;
     const progress = scrollable > 0 ? clamp(window.scrollY / scrollable, 0, 1) : 0;
     root.style.setProperty('--scroll-progress', String(progress));
-    heroVisuals.forEach((element) => {
-      const bounds = element.getBoundingClientRect();
-      const range = (window.innerHeight + bounds.height) / 2;
-      const offset = window.innerHeight / 2 - (bounds.top + bounds.height / 2);
-      const displacement = range > 0 ? clamp(offset / range, -1, 1) * 16 : 0;
-      element.style.setProperty('--parallax-y', `${displacement.toFixed(2)}px`);
-    });
   }
 
   function requestScrollMovement() {
-    if (!scrollFrame && motionAllowed() && wideScreen.matches) {
+    if (!nativeScrollProgress && !scrollFrame && motionAllowed()) {
       scrollFrame = requestAnimationFrame(updateScrollMovement);
     }
   }
@@ -117,9 +109,11 @@
   onMediaChange(reducedMotion, syncMotion);
   onMediaChange(wideScreen, syncMotion);
   onMediaChange(finePointer, syncMotion);
-  window.addEventListener('scroll', requestScrollMovement, { passive: true });
-  window.addEventListener('resize', requestScrollMovement, { passive: true });
-  window.addEventListener('load', requestScrollMovement, { once: true });
+  if (!nativeScrollProgress) {
+    window.addEventListener('scroll', requestScrollMovement, { passive: true });
+    window.addEventListener('resize', requestScrollMovement, { passive: true });
+    window.addEventListener('load', requestScrollMovement, { once: true });
+  }
 
   tiltCards.forEach((card) => {
     card.addEventListener('pointermove', (event) => {
@@ -223,6 +217,7 @@
   const dialogBenefits = document.getElementById('dialog-benefits');
   const dialogIncludes = document.getElementById('dialog-includes');
   const dialogAudience = document.getElementById('dialog-audience');
+  const dialogPhoto = document.getElementById('dialog-photo');
   const dialogExample = document.getElementById('dialog-example');
   const dialogQuestions = document.getElementById('dialog-questions');
   const dialogContact = document.getElementById('dialog-contact');
@@ -252,7 +247,7 @@
 
   if (sector && dialog && dialogTitle) {
     if (dialogDescription) dialog.setAttribute('aria-describedby', 'dialog-description');
-    document.querySelectorAll('.service-details[data-service], .scene-service-open[data-service]').forEach((trigger) => {
+    document.querySelectorAll('.service-details[data-service]').forEach((trigger) => {
       trigger.setAttribute('aria-haspopup', 'dialog');
       trigger.setAttribute('aria-controls', dialog.id);
       trigger.addEventListener('click', (event) => {
@@ -268,6 +263,18 @@
         }
 
         dialogTitle.textContent = service.title;
+        if (dialogPhoto) {
+          const cardPhoto = trigger.closest('.service-card')?.querySelector('.editorial-photo');
+          const photo = cardPhoto?.cloneNode();
+          dialogPhoto.hidden = !photo;
+          if (photo) {
+            photo.loading = 'eager';
+            photo.sizes = '(max-width: 640px) calc(100vw - 72px), 660px';
+            dialogPhoto.replaceChildren(photo);
+          } else {
+            dialogPhoto.replaceChildren();
+          }
+        }
         if (dialogDescription) {
           dialogDescription.replaceChildren(...String(service.detail || '').split(/\n\s*\n/).filter(Boolean).map((text) => {
             const paragraph = document.createElement('p');
@@ -310,83 +317,33 @@
 
   const form = document.getElementById('quote-form');
   const status = document.getElementById('form-status');
-  const fallback = document.getElementById('email-fallback');
-  const preview = document.getElementById('email-preview');
-  const openEmail = document.getElementById('open-email');
-  const copyRequest = document.getElementById('copy-request');
+  const submitButton = form?.querySelector('button[type="submit"]');
+  if (!form || !status || !submitButton) return;
 
-  if (!form || !sector || !status || !fallback || !preview || !openEmail) return;
-
-  const requiredTextFields = [...form.querySelectorAll('input[required]:not([type="email"]), textarea[required]')];
-  function validateRequiredText() {
-    requiredTextFields.forEach(field => field.setCustomValidity(field.value.trim() ? '' : 'Merci de renseigner ce champ.'));
-  }
+  const requiredTextFields = [...form.querySelectorAll('input[required], textarea[required]')];
   requiredTextFields.forEach(field => field.addEventListener('input', () => field.setCustomValidity('')));
 
-  function prepareRequest() {
-    const data = new FormData(form);
-    const field = (name) => String(data.get(name) || '').trim();
-    const service = sector.services.find((item) => item.id === field('service'));
-    const activityName = sector.fullName || sector.label;
-    const subject = `[${activityName}] ${service?.title || 'Projet à définir'}`;
-    const body = [
-      `Bonjour ${site.brand || 'EXELIUM CORP.'},`,
-      '',
-      `Je souhaite échanger au sujet du projet suivant.`,
-      '',
-      `Activité : ${activityName}`,
-      `Prestation : ${service?.title || 'À définir ensemble'}`,
-      '',
-      `Nom : ${field('name')}`,
-      `Email : ${field('email')}`,
-      `Téléphone : ${field('phone') || 'Non renseigné'}`,
-      `Commune : ${field('location') || 'Non renseignée'}`,
-      '',
-      'Mon projet :',
-      field('message')
-    ].join('\n');
-
-    openEmail.href = `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    preview.value = `Destinataire : ${site.email}\nObjet : ${subject}\n\n${body}`;
-  }
-
-  form.addEventListener('submit', (event) => {
-    event.preventDefault();
-    validateRequiredText();
-    if (!form.reportValidity()) return;
-    prepareRequest();
-    fallback.hidden = false;
-    status.textContent = 'Votre email est préparé. Relisez-le et envoyez-le depuis votre messagerie. Si elle ne s’ouvre pas, copiez la demande ci-dessous.';
-    openEmail.click();
-  });
-
-  // La prévisualisation reste à jour si la demande est modifiée après préparation.
-  const refreshPreparedRequest = () => {
-    if (!fallback.hidden) prepareRequest();
-  };
-  form.addEventListener('input', refreshPreparedRequest);
-  form.addEventListener('change', refreshPreparedRequest);
-
-  openEmail.addEventListener('click', (event) => {
-    validateRequiredText();
+  form.addEventListener('submit', event => {
+    if (submitButton.disabled) {
+      event.preventDefault();
+      return;
+    }
+    requiredTextFields.forEach(field => {
+      field.setCustomValidity(field.value.trim() ? '' : 'Merci de renseigner ce champ.');
+    });
     if (!form.reportValidity()) {
       event.preventDefault();
       return;
     }
-    prepareRequest();
+    submitButton.disabled = true;
+    submitButton.setAttribute('aria-busy', 'true');
+    status.textContent = 'Envoi en cours…';
   });
 
-  copyRequest?.addEventListener('click', async () => {
-    prepareRequest();
-    try {
-      if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
-      await navigator.clipboard.writeText(preview.value);
-      status.textContent = 'La demande a été copiée. Collez-la dans votre messagerie pour la relire et l’envoyer.';
-    } catch {
-      preview.focus();
-      preview.select();
-      preview.setSelectionRange(0, preview.value.length);
-      status.textContent = 'Le texte est sélectionné. Utilisez la commande Copier, puis collez-le dans votre messagerie.';
-    }
+  // Le retour arrière réactive le formulaire conservé par le navigateur.
+  window.addEventListener('pageshow', () => {
+    submitButton.disabled = false;
+    submitButton.removeAttribute('aria-busy');
+    status.textContent = '';
   });
 })();

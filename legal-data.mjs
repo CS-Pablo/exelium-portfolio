@@ -1,7 +1,7 @@
 /* Données légales de travail. Ne compléter les valeurs nulles qu’avec des éléments vérifiés. */
 export const legalData = {
-  updatedAt: '2026-12-09',
-  updatedLabel: '9 décembre 2026',
+  updatedAt: '2026-12-12',
+  updatedLabel: '12 décembre 2026',
   status: 'draft',
   owner: {
     displayName: 'EI SAURON CYRIL',
@@ -19,14 +19,14 @@ export const legalData = {
     rcs: 'Non inscrit selon la fiche Pappers consultée',
     vatNumber: null,
     vatRegime: null,
-    publicationDirector: null
+    publicationDirector: 'Cyril Sauron'
   },
   contact: {
     email: 'csauron.exelium@gmail.com',
     emailConfirmedByOwner: true,
     phone: '+33 7 51 01 45 94',
     phoneHref: '+33751014594',
-    phoneConfirmedByOwner: false
+    phoneConfirmedByOwner: true
   },
   activities: [
     'Exelium Corp - Prestations Informatiques',
@@ -37,11 +37,19 @@ export const legalData = {
     url: 'https://github.com/CS-Pablo/exelium-portfolio',
     api: 'https://api.github.com/repos/CS-Pablo/exelium-portfolio',
     githubPagesEnabled: false,
-    checkedAt: '2026-12-09',
-    note: 'Le dépôt de sources est identifié. Le contrôle GitHub indique has_pages:false ; aucun hébergeur de production n’est confirmé.'
+    checkedAt: '2026-12-12',
+    note: 'Le dépôt de sources est identifié. Le contrôle GitHub indique has_pages:false ; le site public communiqué est hébergé par Netlify.'
   },
   // Forme attendue après confirmation : { name, address, phone, website, privacyUrl, technicalProcessing, internationalTransfers }.
-  hosting: null,
+  hosting: {
+    name: 'Netlify, Inc.',
+    address: '101 2nd Street, San Francisco, CA 94105, États-Unis',
+    phone: '+1 415 323 3482',
+    website: 'https://www.netlify.com/',
+    privacyUrl: 'https://www.netlify.com/privacy/',
+    technicalProcessing: 'La diffusion et la sécurisation du site impliquent le traitement de l’adresse IP, des requêtes et de données techniques par Netlify. Ces traitements servent à rendre le site accessible et à prévenir les abus. Les paramètres et durées des journaux restent à vérifier.',
+    internationalTransfers: 'Netlify est établi aux États-Unis. Son accord de traitement prévoit, selon les cas, des clauses contractuelles types. Les garanties effectivement applicables au compte du site restent à confirmer.',
+  },
   // Forme attendue après désignation effective : { name, address, website, scope }.
   mediator: null,
   retention: {
@@ -66,6 +74,7 @@ export const legalData = {
     directory: 'https://annuaire-entreprises.data.gouv.fr/entreprise/985369545',
     suppliedCompanyRecord: 'https://www.pappers.fr/entreprise/sauron-cyril-985369545',
     mandatoryNotices: 'https://entreprendre.service-public.gouv.fr/vosdroits/F37351',
+    publication: 'https://www.legifrance.gouv.fr/loda/id/LEGITEXT000006068759/2026-11-10',
     mediation: 'https://entreprendre.service-public.gouv.fr/vosdroits/F33338',
     mediationObligations: 'https://www.economie.gouv.fr/mediation-conso/vous-etes-un-professionnel/vos-principales-obligations-0',
     transparency: 'https://www.cnil.fr/fr/conformite-rgpd-information-des-personnes-et-transparence',

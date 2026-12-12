@@ -52,9 +52,9 @@ Ouvrir alors <http://127.0.0.1:4174/>. Préférer cet aperçu HTTP à l’ouvert
 - Marque : **EXELIUM CORP.**, titulaire **EI SAURON CYRIL**.
 - Intitulés : **Exelium Corp - Prestations Informatiques**, **Exelium Corp - Espaces Verts**, **Exelium Corp - Construction**.
 - Email confirmé : **csauron.exelium@gmail.com**.
-- Navigation entre les trois activités ; univers bleu, vert et blanc/doré ; forme du logo conservée avec recoloration.
-- Prestations détaillées, filtres, dialogues, FAQ et contact préparé par `mailto:` : le visiteur envoie lui-même le message depuis sa messagerie.
-- Scènes SVG animées : bras robot pour le numérique, chantier avec structure, murs et grue pour la construction. Illustrations conceptuelles et photos d’illustration, sans les présenter comme des réalisations.
+- Navigation entre les trois activités ; univers bleu, vert et anthracite/doré ; forme du logo conservée avec recoloration.
+- Prestations détaillées, filtres, dialogues, FAQ et formulaires Netlify Forms. L’aperçu local teste la confirmation sans conserver la demande.
+- Scènes animées : bras robot pour le numérique, démontage d’un arbre pour les espaces verts et chantier pour la construction.
 - Corrections locales incluses : dimensionnement des icônes de parcours et ciblage de l’illustration SVG dans la section de présentation.
 
 Les contenus sont dans [site-data.js](../site-data.js), les faits administratifs et inconnues dans [legal-data.mjs](../legal-data.mjs). Les pages HTML sont versionnées et utilisables sans génération préalable. Après modification des sources du générateur ou des données :
@@ -65,7 +65,7 @@ node scripts/check-site.mjs
 node scripts/check-security.mjs
 ```
 
-L’apparence utilise les trois fichiers CSS à la racine, dont [refresh2027.css](../refresh2027.css). Les interactions des scènes sont dans [scenes.js](../scenes.js). Ne pas perdre ces fichiers en copiant seulement les anciennes pages.
+L’apparence utilise les trois fichiers CSS à la racine, dont [refresh2027.css](../refresh2027.css). Les scènes utilisent [refresh2027.css](../refresh2027.css) et [scenes.js](../scenes.js). Ne pas perdre ces fichiers en copiant seulement les anciennes pages.
 
 ## Vérifications faites et travail restant
 
@@ -77,11 +77,11 @@ Contrôles exécutés sur le PC le 12 décembre 2026 : **13 pages, 230 liens et 
 - Relire les trois activités sur ordinateur et mobile ; tester la sélection des prestations, les filtres, les dialogues et les liens de navigation.
 - Observer le logo doré et les animations du robot et du chantier, puis vérifier leur pause et le réglage de réduction des animations du système.
 - Tester la prévisualisation et la copie du contact, avec l’adresse confirmée. Ne pas envoyer de message de test sans demande du titulaire.
-- Compléter les éléments ouverts de [conformite.md](./conformite.md) : téléphone, zone d’intervention, direction de publication, hébergeur, médiateur, conservation des données et justificatifs d’activité/assurance selon les prestations réelles. Ne rien remplir par supposition.
+- Compléter les éléments ouverts de [conformite.md](./conformite.md) : zone d’intervention, médiateur, conservation des données et justificatifs d’activité et d’assurance selon les prestations réelles. Ne rien remplir par supposition.
 - Vérifier la configuration de l’hébergement effectif avant une publication présentée comme finalisée ; les protections HTTP du serveur local ne configurent pas cet hébergement. Voir [securite.md](./securite.md).
 
 ## Fichiers générés et configuration Netlify
 
 `dist/` et `exelium-netlify.zip` restent sur le PC et sont ignorés par Git. Ils ne sont pas nécessaires pour modifier le portfolio ou lancer l’aperçu : les pages, styles, scripts et images utiles sont versionnés à la racine et dans `img/`.
 
-Le fichier `_headers` trouvé dans `dist/` a été conservé à l’identique dans [netlify/_headers](./netlify/_headers) pour éviter de perdre cette configuration locale. Il n’est pas appliqué par le serveur d’aperçu. Toute future préparation d’un paquet Netlify devra le placer à la racine des fichiers effectivement livrés, après rapprochement avec [security-policy.mjs](../scripts/security-policy.mjs). Aucun script de génération de l’archive Netlify n’est actuellement versionné ; aucun déploiement n’est confirmé par cette note.
+Le build `node scripts/build-netlify.mjs` génère le dossier `dist/` et son fichier `_headers` à partir de la politique partagée avec l’aperçu local. Voir [securite.md](./securite.md).

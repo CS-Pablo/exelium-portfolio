@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { securityHeaders } from './security-policy.mjs';
+import { contactSuccessPath, renderContactPreview, validateContactPreview } from './contact.mjs';
 
 const siteRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const publicAssets = new Set([
@@ -23,9 +24,9 @@ function isPublicPath(relative) {
 }
 
 /** Exporte un serveur non démarré pour permettre les tests sur un port éphémère. */
-export function createSiteServer({ directory = siteRoot } = {}) {
+export function createSiteServer({ directory = siteRoot, previewContact = false } = {}) {
   const realRoot = fs.realpathSync(directory);
-  return http.createServer((request, response) => {
+  const server = http.createServer(async (request, response) => {
     const finish = (status, message, headers = {}) => {
       const body = Buffer.from(message, 'utf8');
       response.writeHead(status, {
@@ -35,6 +36,24 @@ export function createSiteServer({ directory = siteRoot } = {}) {
       });
       response.end(request.method === 'HEAD' ? undefined : body);
     };
+
+    if (previewContact && request.method === 'POST' && request.url === contactSuccessPath) {
+      const localOrigin = `http://127.0.0.1:${server.address().port}`;
+      const fromPreview = request.headers.origin === localOrigin ||
+        (request.headers.origin === 'null' && request.headers['sec-fetch-site'] === 'same-origin');
+      if (!fromPreview) {
+        finish(403, 'Requête refusée');
+        return;
+      }
+      try {
+        const status = await validateContactPreview(request);
+        if (status === 303) finish(status, '', { Location: contactSuccessPath });
+        else finish(status, 'Vérifiez les champs avant de réessayer.');
+      } catch {
+        if (!response.destroyed) finish(400, 'Requête interrompue.');
+      }
+      return;
+    }
 
     if (request.method !== 'GET' && request.method !== 'HEAD') {
       finish(405, 'Méthode non autorisée', { Allow: 'GET, HEAD' });
@@ -78,24 +97,27 @@ export function createSiteServer({ directory = siteRoot } = {}) {
         finish(404, 'Page introuvable');
         return;
       }
-      const body = request.method === 'HEAD' ? undefined : fs.readFileSync(file);
+      const htmlPreview = previewContact && path.extname(relative) === '.html';
+      const contents = htmlPreview ? Buffer.from(renderContactPreview(fs.readFileSync(file, 'utf8'))) :
+        (request.method === 'HEAD' ? undefined : fs.readFileSync(file));
       response.writeHead(200, {
         ...securityHeaders(), 'Cache-Control': 'no-store',
         'Content-Type': types[path.extname(relative).toLowerCase()],
-        'Content-Length': stat.size
+        'Content-Length': contents?.length ?? stat.size
       });
-      response.end(body);
+      response.end(request.method === 'HEAD' ? undefined : contents);
     } catch (error) {
       if (error instanceof URIError) finish(400, 'Requête invalide');
       else finish(404, 'Page introuvable');
     }
   });
+  return server;
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
   const port = Number(process.env.PORT || 4173);
   if (!Number.isInteger(port) || port < 0 || port > 65535) throw new Error('PORT invalide');
-  const server = createSiteServer();
+  const server = createSiteServer({ previewContact: true });
   server.listen(port, '127.0.0.1', () => {
     console.log(`Exelium : http://127.0.0.1:${server.address().port}`);
   });

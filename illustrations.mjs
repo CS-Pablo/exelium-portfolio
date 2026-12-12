@@ -18,6 +18,112 @@ function svg(sector, content) {
   </svg>`;
 }
 
+export function treeDismantling() {
+  const bark = '#af8762';
+  const cut = '#e2c197';
+  return svg('tree-dismantling', `
+    <defs>
+      <clipPath id="tree-dismantling-frame"><rect x="18" y="23" width="764" height="457"/></clipPath>
+      <linearGradient id="tree-bark" x2="1" y2="0">
+        <stop stop-color="#6c513d"/><stop offset=".45" stop-color="${bark}"/><stop offset="1" stop-color="#896449"/>
+      </linearGradient>
+      <linearGradient id="tree-arborist-jacket" x2="1" y2="1">
+        <stop stop-color="#ffd18c"/><stop offset=".4" stop-color="#e98b55"/><stop offset="1" stop-color="#a74b37"/>
+      </linearGradient>
+    </defs>
+    <path d="M75 385q65-21 138-11m366-3q78-18 155 2" stroke="${accent}" stroke-opacity=".14"/>
+    <g fill="${accent}" opacity=".085">
+      <path d="M78 371l9-130-26-29 5-7 25 21 5-95 4 95 27-34 7 4-28 48 7 125Z"/>
+      <path d="M649 378l8-142-32-37 5-4 30 25 3-113 5 113 31-49 6 6-34 63 8 138Z"/>
+      <path d="M689 369l18-43h-10l20-31 13 29h-10l14 46Z"/>
+    </g>
+    <path d="M66 429c69-34 160-40 270-29 87 9 167 0 234-5 80-7 133 6 169 31-73 47-604 53-673 3Z"
+      fill="url(#tree-dismantling-glass)" stroke="${accent}" stroke-opacity=".3" stroke-width="2"/>
+    <path d="M99 438c150 32 444 26 608-3" stroke="${accent}" stroke-opacity=".25" stroke-dasharray="4 10"/>
+    <g fill="none" stroke="${accent}" stroke-opacity=".45" stroke-width="2" stroke-linecap="round">
+      <path d="m118 425 7-14 3 14 9-9m61 28 5-11 5 10 5-16m227 22 5-11 3 10 7-6m227-8 7-9 3 8 4-13"/>
+      <path d="M698 96h33m-16-16v32M78 207h33m-16-16v32" opacity=".5"/>
+    </g>
+    <g fill="${accent}">
+      <path class="canopy-leaf" d="M140 230q-5-12-21-9 9 13 21 9Z"/>
+      <path class="canopy-leaf" d="M560 203q13-9 25 0-14 8-25 0Z"/>
+      <path class="canopy-leaf" d="M594 273q10-10 21-4-10 9-21 4Z"/>
+    </g>
+    <ellipse cx="327" cy="425" rx="66" ry="15" fill="${accent}" opacity=".11"/>
+    <g clip-path="url(#tree-dismantling-frame)">
+      <g class="tree-sequence">
+      <g class="tree-log"><g id="tree-log-shape">
+        <path d="M319 288q14-5 29 0v63q-15 8-29 0Z" fill="url(#tree-bark)" stroke="${cut}" stroke-opacity=".6" stroke-width="2"/>
+        <ellipse cx="333.5" cy="288" rx="14.5" ry="4.5" fill="${cut}"/>
+        <path d="M326 304l-2 17 2 17m12-39 3 19-2 23" stroke="#573e2f" stroke-opacity=".8" stroke-linecap="round" stroke-width="1.7"/>
+      </g></g>
+      <g class="tree-crown"><g id="tree-crown-shape">
+        <path d="M319 288l1-31-48-70 13-9 35 46-5-94 15-2 11 109 26-44 12 6-31 63v26Z"
+          fill="url(#tree-bark)" stroke="${cut}" stroke-opacity=".7" stroke-width="2" stroke-linejoin="round"/>
+        <path d="m329 282-1-25-32-53m41 79 1-16m-8-87 4 43"
+          stroke="${surface}" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/>
+        <path d="M154 185c-37-4-48-46-21-66-7-30 23-58 52-55 16-25 64-35 86-7 30-19 76-2 81 20 33-10 73 13 71 43 23 22 9 61-19 68-14 27-48 38-79 22-20 19-58 15-77-5-33 13-72 7-94-20Z"
+          fill="${surface}" stroke="${accent}" stroke-opacity=".75" stroke-width="2"/>
+        <path d="M153 145c0-23 27-39 49-36 11-27 53-39 77-15 18-21 56-17 72 3 25-8 54 7 63 26-14 8-20 19-21 27-31-9-45 0-58 14-22-15-51-6-64 9-28-10-49-9-66 3-16-15-32-26-52-31Z"
+          fill="url(#tree-dismantling-accent)" opacity=".8"/>
+        <path d="M177 133q27-16 55-2m24-37q26-10 45 4m34 22q20-6 38 3m-122 61q22-16 41-11"
+          stroke="${accent}" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/>
+        <path d="M145 151q16-10 32-2l-12 8Zm29 24q14-7 25 2l-12 6Zm39-61q16-8 26-1l-11 7Zm28 48q15-9 28-4l-10 8Zm50-30q14-8 28-3l-10 8Zm29 45q17-9 28 1l-12 7Zm53-49q13-8 24-1l-8 7Zm-169 63q12-6 22 1l-9 5Z" fill="${accent}" opacity=".44"/>
+      </g></g>
+      <g class="tree-limb"><g id="tree-limb-shape">
+        <path d="M347 264q41-41 73-64l-12-31 10-7 19 25 37-39 12 10-42 51-85 67Z"
+          fill="${bark}" stroke="${cut}" stroke-opacity=".75" stroke-width="2" stroke-linejoin="round"/>
+        <path d="m356 267 78-64m1-5 27-25" stroke="${surface}" stroke-opacity=".6" stroke-width="2"/>
+        <ellipse cx="353" cy="270" rx="5" ry="9" transform="rotate(-42 353 270)" fill="${cut}"/>
+        <path d="M400 167c-25-14-18-48 5-62 7-24 34-32 58-19 17-22 60-16 68 10 25-4 49 15 49 39 15 22-3 50-28 55-12 25-49 32-76 17-30 15-64-4-76-40Z"
+          fill="${surface}" stroke="${accent}" stroke-opacity=".75" stroke-width="2"/>
+        <path d="M408 134c14-20 41-24 59-12 19-19 50-17 66 3 16-3 31 5 39 16-20-4-39 5-51 16-24-11-46-7-60 8-19-14-32-20-53-16Z"
+          fill="url(#tree-dismantling-accent)" opacity=".85"/>
+        <path d="M421 125q18-10 32-3m32-13q18-5 34 8m-52 62q16-10 33-5"
+          stroke="${accent}" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/>
+        <path d="M413 149q13-6 26 0l-10 7Zm41 11q12-11 25-7l-6 9Zm53-31q12-7 24-1l-9 7Zm25 44q13-8 26-2l-8 7Z" fill="${accent}" opacity=".48"/>
+      </g></g>
+      <g stroke="${cut}" stroke-width="1.5" stroke-linecap="round">
+        <path class="tree-rope tree-rope-limb" d="M0 0v100" vector-effect="non-scaling-stroke"/>
+        <path class="tree-rope tree-rope-crown" d="M0 0v100" vector-effect="non-scaling-stroke"/>
+        <path class="tree-rope tree-rope-log" d="M0 0v100" vector-effect="non-scaling-stroke"/>
+      </g>
+      <g class="tree-arborist"><g id="tree-arborist-shape" transform="translate(273 205)">
+        <path d="M29 48q13 6 19-4" stroke="#dac69b" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="m23 47 20 1 5 18-11 13-7-6 7-10-10-3-7 12-10 9-7-6 10-13 3-10Z" fill="#222b2e" stroke="#576866" stroke-width="2" stroke-linejoin="round"/>
+        <path d="m9 76 8 4 2 6-14 3-5-3 1-6Zm24-3 9 2 5 6-4 5-11-3-4-5Z" fill="#141b1d" stroke="#95a49b" stroke-opacity=".6" stroke-width="1.25"/>
+        <path d="m17 41 3 12 23 5 2-7-16-2-2-9Z" fill="#334741" stroke="#d7bb8a" stroke-width="1.5"/>
+        <path d="M19 24q4-6 15-6l9 23-4 11-22-6-4-15Z" fill="url(#tree-arborist-jacket)" stroke="#ffca99" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="m24 22 5 13 3 13m-13-7 22 5" stroke="#303d3a" stroke-width="3" stroke-linecap="round"/>
+        <path d="M25 14c0-6 4-10 10-8 7 3 9 13 3 17l-7 2-5-7Z" fill="#cb9573" stroke="#593729" stroke-width="1.2"/>
+        <path d="M23 13c-1-8 3-13 12-13 6 0 11 5 12 11l-2 2-21 2Z" fill="#f3bd76" stroke="#ffe0a6" stroke-width="1.4"/>
+        <path d="m39 14 7-1-1 6-5 2-4-2Z" fill="#344b45" stroke="#bce0c4" stroke-width="1.2"/>
+        <path d="m21 30 12 9 14-1 1 6-17 3-15-9m24-10 8 9 8 1v6l-12-1-10-11" fill="url(#tree-arborist-jacket)" stroke="#e4a77e" stroke-width="1.5" stroke-linejoin="round"/>
+        <g transform="translate(53 42)"><g class="tree-saw">
+          <path d="M-5-5v-6h10l4 4m-13 2h-6v8h6" stroke="#232c30" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M10-3h27q5 0 5 4t-5 4H10Z" fill="#afbec1" stroke="#253233" stroke-width="1.4"/>
+          <path d="M17 5h20" stroke="#172928" stroke-width="1.4" stroke-dasharray="2 2"/>
+          <path d="M-5-6H9l6 4v7l-6 3H-4l-2-4v-8Z" fill="#e99a5c" stroke="#ffe1aa" stroke-width="1.4"/>
+          <path d="M3-2h6m-6 3h7" stroke="#834c32" stroke-width="1.5" stroke-linecap="round"/>
+        </g></g>
+      </g></g>
+      <g class="tree-dust" fill="#e7c994">
+        <circle cx="356" cy="247" r="2"/><circle cx="359" cy="252" r="1.25"/>
+        <circle cx="365" cy="250" r="1.5"/><circle cx="363" cy="256" r="1"/>
+      </g>
+      </g>
+      <g class="tree-reset">
+        <use href="#tree-log-shape"/><use href="#tree-crown-shape"/><use href="#tree-limb-shape"/>
+        <use href="#tree-arborist-shape"/>
+      </g>
+    </g>
+    <path d="M303 418q14-10 15-28l2-39q12-6 28 0l3 44q1 14 13 22-13 12-61 1Z"
+      fill="url(#tree-bark)" stroke="${cut}" stroke-opacity=".65" stroke-width="2"/>
+    <ellipse cx="334" cy="351" rx="14" ry="5" fill="${cut}"/>
+    <path d="m328 365-2 34m14-32 4 41m-29 9 16-6" stroke="${surface}" stroke-opacity=".65" stroke-width="2" stroke-linecap="round"/>
+  `);
+}
+
 function espacesVerts() {
   return svg('espaces-verts', `
     <g stroke="${muted}" stroke-opacity=".16" stroke-width="1"><circle cx="405" cy="255" r="210" stroke-dasharray="3 12"/><path d="M84 153h75m-46-17v34M650 381h69m-35-16v32M566 77h81"/></g>
@@ -113,37 +219,18 @@ function informatique() {
     <circle cx="195" cy="330" r="21" fill="url(#informatique-glass)" stroke="${accent}" stroke-opacity=".65" stroke-width="1.5"/>
     <circle cx="195" cy="330" r="10" fill="url(#informatique-accent)"/>
     <path d="M195 307v7m0 32v7m-23-23h7m32 0h7" stroke="${accent}" stroke-opacity=".5" stroke-width="1.5"/>
-    <g stroke="${accent}" stroke-opacity=".28" stroke-width="1.5"><path d="M434 110v300m-13-287 13-13 13 13m-26 274 13 13 13-13"/><path class="robot-signal illustration-draw" d="m405 259 15 0 15-23h20" stroke-dasharray="3 6"/></g>
-    <g class="robot-service-card" data-robot-card="0">
-      <rect x="454" y="92" width="280" height="74" rx="12" fill="${surface}" stroke="${accent}" stroke-opacity=".65" stroke-width="1.5"/>
-      <rect class="robot-card-highlight" x="454" y="92" width="280" height="74" rx="12" fill="url(#informatique-glass)"/>
-      <g transform="translate(474 113)" stroke="${accent}" stroke-width="1.8" stroke-linejoin="round"><path d="m0 8 15-8 15 8-15 8L0 8Zm0 8 15 8 15-8M0 24l15 8 15-8"/></g>
-      <text x="522" y="124" fill="${ink}" font-size="25" font-weight="600" letter-spacing="-.5">Logiciels</text><text x="522" y="151" fill="${ink}" font-size="25" font-weight="600" letter-spacing="-.5">métier</text>
-      <circle class="robot-card-indicator" cx="712" cy="112" r="3.5" fill="${accent}"/>
+    <g stroke="${accent}" stroke-opacity=".28" stroke-width="1.5"><path d="M434 110v300m-13-287 13-13 13 13m-26 274 13 13 13-13"/></g>
+    <path class="robot-signal" d="m405 259 15 0 15-23h47" stroke="${accent}" stroke-opacity=".8" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 8"/>
+    <g stroke="${accent}" stroke-linejoin="round">
+      <path d="M470 316h240v25H470z" fill="${surface}" stroke-opacity=".6"/>
+      <path d="M502 341v77m177-77v77M487 418h31m146 0h31" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"/>
+      <rect x="474" y="130" width="228" height="149" rx="12" fill="${surface}" stroke-opacity=".7" stroke-width="2"/>
+      <rect x="488" y="144" width="200" height="116" rx="6" fill="url(#informatique-glass)" stroke-opacity=".25"/>
+      <path d="M490 183h196m-196 38h196m-150-75v112m52-112v112m51-112v112" stroke-opacity=".16"/>
+      <path d="M502 224h34l17-33 20 47 26-61 16 24h59" stroke-opacity=".8" stroke-width="3" stroke-linecap="round"/>
+      <path class="robot-screen-scan" d="M498 151v102" stroke-width="3" stroke-linecap="round"/>
+      <path d="M577 279h22v24h31v13h-84v-13h31Z" fill="url(#informatique-glass)" stroke-opacity=".55"/>
     </g>
-    <g class="robot-service-card" data-robot-card="1">
-      <rect x="454" y="179" width="280" height="74" rx="12" fill="${surface}" stroke="${accent}" stroke-opacity=".4" stroke-width="1.5"/>
-      <rect class="robot-card-highlight" x="454" y="179" width="280" height="74" rx="12" fill="url(#informatique-glass)"/>
-      <g transform="translate(475 199)" stroke="${accent}" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="4" width="25" height="25" rx="5"/><path d="M10 0v4m13-4v4M10 29v4m13-4v4M0 11h4m-4 12h4m25-12h4m-4 12h4"/><rect x="11" y="11" width="11" height="11" rx="2"/></g>
-      <text x="522" y="211" fill="${ink}" font-size="25" font-weight="600" letter-spacing="-.5">Robotique &amp;</text><text x="522" y="238" fill="${ink}" font-size="25" font-weight="600" letter-spacing="-.5">automates</text>
-      <circle class="robot-card-indicator" cx="712" cy="199" r="3.5" fill="${accent}"/>
-    </g>
-    <g class="robot-service-card" data-robot-card="2">
-      <rect x="454" y="266" width="280" height="74" rx="12" fill="${surface}" stroke="${accent}" stroke-opacity=".4" stroke-width="1.5"/>
-      <rect class="robot-card-highlight" x="454" y="266" width="280" height="74" rx="12" fill="url(#informatique-glass)"/>
-      <g transform="translate(474 287)" stroke="${accent}" stroke-width="1.8"><rect width="33" height="28" rx="4"/><path d="M0 8h33m-25-4h1m4 0h1m4 0h1M8 16h17m-17 6h12" stroke-linecap="round"/></g>
-      <text x="522" y="311" fill="${ink}" font-size="25" font-weight="600" letter-spacing="-.5">Sites web</text>
-      <circle class="robot-card-indicator" cx="712" cy="286" r="3.5" fill="${accent}"/>
-    </g>
-    <g class="robot-service-card" data-robot-card="3">
-      <rect x="454" y="353" width="280" height="74" rx="12" fill="${surface}" stroke="${accent}" stroke-opacity=".4" stroke-width="1.5"/>
-      <rect class="robot-card-highlight" x="454" y="353" width="280" height="74" rx="12" fill="url(#informatique-glass)"/>
-      <g transform="translate(476 372)" stroke="${accent}" stroke-width="1.8" stroke-linecap="round"><path d="M4 3v8m0 7v15M16 3v18m0 7v5M28 3v3m0 7v20M0 11h8m4 10h8m4-15h8"/></g>
-      <text x="522" y="385" fill="${ink}" font-size="25" font-weight="600" letter-spacing="-.5">Évolution</text><text x="522" y="412" fill="${ink}" font-size="25" font-weight="600" letter-spacing="-.5">&amp; suivi</text>
-      <circle class="robot-card-indicator" cx="712" cy="373" r="3.5" fill="${accent}"/>
-    </g>
-    <g stroke="${accent}" stroke-opacity=".5" stroke-width="1.3" stroke-linecap="round"><path d="M95 461h267m-256-7-11 7 11 7m245-14 11 7-11 7"/></g>
-    <text x="228" y="490" text-anchor="middle" fill="${muted}" font-size="21" letter-spacing=".7">DES OUTILS À VOTRE MESURE</text>
     <g fill="${accent}" opacity=".45"><circle cx="377" cy="87" r="3"/><circle cx="689" cy="455" r="3"/></g>
   `);
 }
@@ -152,6 +239,7 @@ function construction() {
   return svg('construction', `
     <g stroke="${muted}" stroke-opacity=".15" stroke-width="1"><path d="m89 177 7-7m0 7-7-7M686 381l7-7m0 7-7-7M658 59h54m-27-13v26"/><path d="m159 398 348 49 216-109M164 413l344 48 216-109" stroke-dasharray="3 8"/></g>
     <path d="m169 400 340 51 215-110-341-48-214 107Z" fill="url(#construction-glass)" stroke="${accent}" stroke-opacity=".17" stroke-linejoin="round"/>
+    <path class="build-survey" pathLength="100" d="m169 400 340 51 215-110-341-48-214 107Z" stroke="${accent}" stroke-width="1.6" stroke-dasharray="23 77" stroke-linejoin="round"/>
     <g stroke="${accent}" stroke-opacity=".13" stroke-width="1"><path d="m205 383 342 49m-299-70 342 49m-299-70 342 49m-299-70 342 49M228 409l212-107m-151 117 212-107m-151 117 212-107m-151 117 212-107m-151 117 212-107"/></g>
     <g class="crane-structure" stroke="${accent}" stroke-width="1.6" stroke-linejoin="round">
       <path d="M108 116h25v270h-25V116Z" fill="${surface}"/><path d="m108 116 25 27-25 27 25 27-25 27 25 27-25 27 25 27-25 27 25 27-25 27" stroke-opacity=".65"/>
@@ -200,11 +288,6 @@ function construction() {
     </g>
     <g class="build-detail" transform="translate(69 257)"><rect width="130" height="86" rx="7" fill="${surface}" stroke="${accent}" stroke-opacity=".5" stroke-width="1.5"/><path d="M17 18h39v21h20V18h35v52H17V18Z" fill="url(#construction-glass)" stroke="${accent}" stroke-opacity=".65" stroke-width="1.5" stroke-linejoin="round"/><path d="M56 39v31m20-31v31M17 49h17m12 0h10" stroke="${accent}" stroke-opacity=".45" stroke-width="1.2"/><path d="M11 12v64m106-64v64m-106 0h106" stroke="${accent}" stroke-opacity=".25" stroke-width="1"/><path d="M34 49v12a12 12 0 0 0 12-12" stroke="${accent}" stroke-opacity=".4"/></g>
     <g class="build-materials" fill="${surface}" stroke="${accent}" stroke-opacity=".5" stroke-width="1.4" stroke-linejoin="round"><path d="m164 370 44 5 20-10-44-5-20 10Zm0 0v20l44 5 20-10v-20m-20 10v20M164 380l44 5 20-10"/><path d="m174 371v20m12-19v21m12-20v21" stroke-opacity=".3"/></g>
-    <g class="build-service-labels" fill="${ink}" font-size="25" font-weight="600" text-anchor="middle" letter-spacing="-.5">
-      <rect x="65" y="467" width="210" height="40" rx="9" fill="${surface}" stroke="${accent}" stroke-opacity=".28"/><text x="170" y="495">Gros œuvre</text>
-      <rect x="288" y="467" width="210" height="40" rx="9" fill="${surface}" stroke="${accent}" stroke-opacity=".28"/><text x="393" y="495">Petit œuvre</text>
-      <rect x="511" y="467" width="224" height="40" rx="9" fill="${surface}" stroke="${accent}" stroke-opacity=".28"/><text x="623" y="495">Maçonneries</text>
-    </g>
   `);
 }
 

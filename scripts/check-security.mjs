@@ -6,6 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createSiteServer } from './serve.mjs';
 import { securityMeta, securityHeaders } from './security-policy.mjs';
+import { contactFormNames, contactSuccessPath, honeypotField } from './contact.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const expectedEmail = 'csauron.exelium@gmail.com';
@@ -25,14 +26,14 @@ function attributes(tag) {
 }
 function localResource(value, context) {
   assert.ok(value, `${context} : ressource vide`);
-  assert.ok(/^(?:[a-z0-9][a-z0-9_.\/-]*|#[\w-]+|data:image\/)/i.test(value), `${context} : ressource non locale ${value}`);
-  assert.ok(!/^(?:\/|[a-z][a-z\d+.-]*:)/i.test(value) || /^data:image\//i.test(value), `${context} : origine externe ${value}`);
+  assert.ok(/^(?:[a-z0-9][a-z0-9_.\/-]*|#[\w-]+)/i.test(value), `${context} : ressource non locale ${value}`);
+  assert.ok(!/^(?:\/|[a-z][a-z\d+.-]*:)/i.test(value), `${context} : origine externe ${value}`);
   assert.ok(!value.startsWith('../'), `${context} : ressource hors du site`);
 }
-function request(server, requestPath, method = 'GET') {
+function request(server, requestPath, method = 'GET', { headers, body } = {}) {
   requests++;
   return new Promise((resolve, reject) => {
-    const req = http.request({ hostname: '127.0.0.1', port: server.address().port, path: requestPath, method }, response => {
+    const req = http.request({ hostname: '127.0.0.1', port: server.address().port, path: requestPath, method, headers }, response => {
       const chunks = [];
       response.on('data', chunk => chunks.push(chunk));
       response.on('end', () => resolve({ status: response.statusCode, headers: response.headers, body: Buffer.concat(chunks) }));
@@ -40,11 +41,11 @@ function request(server, requestPath, method = 'GET') {
     });
     req.setTimeout(3000, () => req.destroy(new Error('Délai de réponse dépassé')));
     req.on('error', reject);
-    req.end();
+    req.end(body);
   });
 }
-async function withServer(directory, run) {
-  const server = createSiteServer(directory ? { directory } : {});
+async function withServer(directory, run, options = {}) {
+  const server = createSiteServer({ directory, ...options });
   await new Promise((resolve, reject) => {
     server.once('error', reject);
     server.listen(0, '127.0.0.1', resolve);
@@ -65,16 +66,16 @@ check('Politique CSP partagée, sans JavaScript en ligne ni directives meta inop
   const meta = securityMeta();
   const csp = attributes(meta.match(/<meta[^>]+http-equiv[^>]+>/i)?.[0] || '').content;
   const expected = new Map([
-    ['default-src', "'self'"], ['script-src', "'self'"], ['style-src', "'self'"],
-    ['style-src-attr', "'unsafe-inline'"], ['img-src', "'self' data:"], ['font-src', "'self'"],
+    ['default-src', "'none'"], ['script-src', "'self'"], ['style-src', "'self'"],
+    ['style-src-attr', "'none'"], ['img-src', "'self'"], ['font-src', "'none'"],
     ['connect-src', "'none'"], ['object-src', "'none'"], ['base-uri', "'none'"],
-    ['form-action', "'none'"], ['worker-src', "'none'"], ['media-src', "'none'"]
+    ['worker-src', "'none'"], ['media-src', "'none'"], ['form-action', "'none'"]
   ]);
   const directives = new Map(csp.split(';').map(part => part.trim().split(/\s+(.*)/s).slice(0, 2)));
   assert.deepEqual(directives, expected);
   assert.ok(!/unsafe-eval|frame-ancestors|report-uri|sandbox/.test(meta));
   assert.ok(meta.includes('name="referrer" content="no-referrer"'));
-  assert.equal(securityHeaders()['Content-Security-Policy'], `${csp}; frame-ancestors 'none'`);
+  assert.equal(securityHeaders()['Content-Security-Policy'], `${csp.replace("form-action 'none'", "form-action 'self'")}; frame-ancestors 'none'`);
   assert.equal(securityHeaders()['X-Frame-Options'], 'DENY');
   assert.equal(securityHeaders()['Cross-Origin-Resource-Policy'], 'same-origin');
   assert.equal(securityHeaders()['Permissions-Policy'], 'camera=(), microphone=(), geolocation=(), payment=()');
@@ -88,11 +89,12 @@ check('Toutes les pages possèdent la CSP et la politique referrer avant leurs r
     const metaTags = [...html.matchAll(/<meta\b[^>]*>/gi)];
     const cspTags = metaTags.filter(match => attributes(match[0])['http-equiv']?.toLowerCase() === 'content-security-policy');
     assert.equal(cspTags.length, 1, `${name} : une seule CSP requise`);
-    assert.equal(attributes(cspTags[0][0]).content, expectedPolicy, `${name} : CSP désynchronisée`);
+    const pagePolicy = /<form\b/.test(html) ? expectedPolicy.replace("form-action 'none'", "form-action 'self'") : expectedPolicy;
+    assert.equal(attributes(cspTags[0][0]).content, pagePolicy, `${name} : CSP désynchronisée`);
     assert.ok(metaTags.some(match => attributes(match[0]).name === 'referrer' && attributes(match[0]).content === 'no-referrer'), `${name} : referrer absent`);
     const firstResource = html.search(/<(?:script|link|style|img)\b/i);
     assert.ok(firstResource < 0 || cspTags[0].index < firstResource, `${name} : CSP trop tardive`);
-    assert.ok(!/<base\b|\son[a-z]+\s*=|(?:href|src)\s*=\s*["']\s*javascript:/i.test(html), `${name} : code ou base en ligne`);
+    assert.ok(!/<(?:base|style)\b|\sstyle\s*=|\son[a-z]+\s*=|(?:href|src)\s*=\s*["']\s*javascript:/i.test(html), `${name} : code ou base en ligne`);
     assert.ok(!/<(?:iframe|object|embed)\b/i.test(html), `${name} : contenu embarqué inattendu`);
     for (const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
       const attrs = attributes(match[1]);
@@ -138,26 +140,62 @@ check('Code navigateur sans puits DOM dangereux, exécution dynamique ou stockag
   // Il n'est pas livré au navigateur et n'est donc pas assimilé à eval client.
 });
 
-check('Email confirmé uniquement, préparation mailto sans endpoint de formulaire', () => {
-  assert.equal(read('site-data.js').match(/\bemail\s*:\s*['"]([^'"]+)['"]/)[1], expectedEmail);
+check('Formulaires Netlify en POST, même origine, sans pièce jointe ni destinataire dynamique', () => {
+  const found = [];
   for (const name of htmlFiles) {
     const html = read(name);
     for (const match of html.matchAll(/href\s*=\s*["']mailto:([^"'?]+)/gi)) {
       assert.equal(match[1], expectedEmail, `${name} : destinataire incorrect`);
     }
-    for (const form of html.matchAll(/<form\b[^>]*>/gi)) {
-      assert.equal(attributes(form[0]).action, undefined, `${name} : endpoint inattendu`);
+    for (const match of html.matchAll(/<form\b([^>]*)>([\s\S]*?)<\/form>/gi)) {
+      const form = attributes(match[1]);
+      found.push(form.name);
+      assert.equal(form.action, contactSuccessPath);
+      assert.equal(form.method, 'post');
+      assert.equal(form['data-netlify'], 'true');
+      assert.equal(form['netlify-honeypot'], honeypotField);
+      assert.equal(form.enctype, undefined);
+      assert.ok(match[2].includes(`name="${honeypotField}"`));
+      assert.ok(match[2].includes('name="email" type="email"'));
+      assert.ok(!/type=["']file/i.test(match[2]));
     }
   }
-  const app = read('app.js');
-  assert.ok(app.includes('mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}'));
-  assert.ok(app.includes('event.preventDefault()') && app.includes('form.reportValidity()'));
+  assert.deepEqual(found.sort(), [...contactFormNames].sort());
+  assert.ok(!read('app.js').includes('mailto:'));
+});
+
+check('Aperçu de contact : retour de confirmation sans conserver ni réafficher les champs', async () => {
+  await withServer(undefined, async server => {
+    const origin = `http://127.0.0.1:${server.address().port}`;
+    const fields = { 'form-name': 'contact-construction', name: 'Essai', email: 'essai@example.invalid', message: 'Texte fictif', location: 'Rennes', website: '' };
+    function post(data, sender = origin) {
+      const body = new URLSearchParams(data).toString();
+      const headers = { origin: sender, 'content-type': 'application/x-www-form-urlencoded', 'content-length': Buffer.byteLength(body) };
+      return request(server, contactSuccessPath, 'POST', { headers, body });
+    }
+    const form = await request(server, '/construction.html');
+    assert.match(form.body.toString(), /name="form-name" value="contact-construction"/);
+    const success = await post(fields);
+    assert.equal(success.status, 303);
+    assert.equal(success.headers.location, contactSuccessPath);
+    assert.equal(success.headers['cache-control'], 'no-store');
+    assert.ok(!success.body.toString().includes(fields.message));
+    assert.equal((await post({ ...fields, website: 'rempli' })).status, 422);
+    assert.equal((await post({ ...fields, email: '' })).status, 422);
+    assert.equal((await post({ ...fields, unexpected: 'champ supplémentaire' })).status, 422);
+    assert.equal((await post({ ...fields, message: 'a'.repeat(3001) })).status, 422);
+    assert.equal((await post({ ...fields, message: 'a'.repeat(45 * 1024) })).status, 413);
+    assert.equal((await post(fields, 'https://example.invalid')).status, 403);
+    const confirmation = await request(server, contactSuccessPath);
+    assert.match(confirmation.body.toString(), /data-contact-live hidden/);
+    assert.doesNotMatch(confirmation.body.toString(), /Texte fictif/);
+  }, { previewContact: true });
 });
 
 check('Serveur et politique n’importent que Node ou les modules locaux contrôlés', () => {
   for (const name of ['scripts/serve.mjs', 'scripts/security-policy.mjs']) {
     for (const match of read(name).matchAll(/\bfrom\s+['"]([^'"]+)['"]/g)) {
-      assert.ok(match[1].startsWith('node:') || match[1] === './security-policy.mjs', `${name} : dépendance externe ${match[1]}`);
+      assert.ok(match[1].startsWith('node:') || ['./security-policy.mjs', './contact.mjs'].includes(match[1]), `${name} : dépendance externe ${match[1]}`);
     }
   }
 });

@@ -1,4 +1,5 @@
 import { legalData } from '../legal-data.mjs';
+import { photos } from './photos.mjs';
 
 const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (character) => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -66,9 +67,9 @@ export function legalPage(site, data = legalData) {
     <p class="eyebrow">Informations du site</p>
     <h1>Informations légales<br><em>&amp; confidentialité.</em></h1>
     <p>Dernière vérification des éléments indiqués : <time datetime="${esc(data.updatedAt)}">${esc(data.updatedLabel)}</time>.</p>
-    ${draft ? `<aside class="legal-notice" aria-label="État de cette version"><p><strong>Version de travail — informations à compléter avant publication.</strong> L’identité a été rapprochée des sources citées. L’hébergement, la conservation des données, la médiation et les justificatifs signalés ci-dessous restent à renseigner. Cette page ne permet pas de revendiquer une conformité complète en l’état.</p></aside>` : ''}
+    ${draft ? `<aside class="legal-notice" aria-label="État de cette version"><p><strong>Version de travail — informations à compléter avant publication.</strong> L’identité a été rapprochée des sources citées. La médiation, les modalités de conservation et les éléments signalés ci-dessous restent à renseigner. Cette page ne permet pas de revendiquer une conformité complète en l’état.</p></aside>` : ''}
     <nav aria-label="Sommaire des informations légales"><ul>
-      <li><a href="#editeur">Éditeur et coordonnées</a></li><li><a href="#hebergement">Hébergement</a></li><li><a href="#prestations-legales">Présentation des prestations</a></li><li><a href="#donnees-personnelles">Données personnelles</a></li><li><a href="#cookies">Cookies et navigation</a></li><li><a href="#mediation">Réclamations et médiation</a></li><li><a href="#sources">Sources et vérifications</a></li>
+      <li><a href="#editeur">Éditeur et coordonnées</a></li><li><a href="#hebergement">Hébergement</a></li><li><a href="#prestations-legales">Présentation des prestations</a></li><li><a href="#donnees-personnelles">Données personnelles</a></li><li><a href="#cookies">Cookies et navigation</a></li><li><a href="#mediation">Réclamations et médiation</a></li><li><a href="#sources">Sources et vérifications</a></li><li><a href="#credits-photo">Crédits photos</a></li>
     </ul></nav>
 
     <section id="editeur" aria-labelledby="editeur-title">
@@ -84,7 +85,7 @@ export function legalPage(site, data = legalData) {
         ${row('Activité principale publiée', `${esc(owner.apeCode)} — ${esc(owner.apeLabel)}`)}
         ${row('Email', link(`mailto:${email}`, email))}
         ${row('Téléphone', data.contact.phoneConfirmedByOwner ? link(`tel:${data.contact.phoneHref}`, data.contact.phone) : `${esc(data.contact.phone)} — repris de l’ancien site, à confirmer par le titulaire`)}
-        ${row('Direction de la publication', owner.publicationDirector ? esc(owner.publicationDirector) : 'À confirmer par le titulaire avant publication')}
+        ${row('Direction de la publication', owner.publicationDirector ? link(data.sources.publication, owner.publicationDirector) : 'À confirmer par le titulaire avant publication')}
         ${row('TVA intracommunautaire', owner.vatNumber ? esc(owner.vatNumber) : 'Numéro et régime à confirmer, lorsqu’ils sont applicables ; aucun numéro calculé ou supposé')}
       </dl>
       <p>Les trois pôles présentés relèvent de la même entreprise individuelle :</p>
@@ -111,18 +112,17 @@ export function legalPage(site, data = legalData) {
       <h2 id="donnees-title">Données personnelles et formulaire de contact</h2>
       <h3>Responsable du traitement et finalité</h3>
       <p>Le responsable du traitement des demandes reçues est ${esc(owner.displayName)}, joignable à ${link(`mailto:${email}`, email)} ou à l’adresse de l’entreprise indiquée ci-dessus. Les informations servent à comprendre votre projet, répondre à votre demande et préparer, si vous le souhaitez, une proposition de prestation.</p>
-      <p>Pour les demandes de devis ou de prestation faites par la personne concernée, les traitements nécessaires à cette préparation reposent sur les mesures précontractuelles prises à sa demande, conformément à l’article 6, paragraphe 1, point b du RGPD. ${link(data.sources.precontractualBasis, 'La CNIL explique cette base légale et ses conditions')}.</p>
-      <h3>Informations demandées et fonctionnement</h3>
-      <p>Le formulaire utilise votre nom, votre email, la prestation sélectionnée et le contenu du projet. Le téléphone est facultatif. La commune est requise dans le formulaire des pôles espaces verts et construction et facultative dans celui de l’informatique. Les champs marqués requis doivent être remplis pour préparer le message ; le choix d’une prestation reste facultatif. Vous pouvez également écrire directement par email.</p>
-      <p>Le bouton prépare un email dans votre navigateur et ouvre votre messagerie. Aucun email n’est envoyé automatiquement. Vous pouvez relire le message, le modifier et ajouter des pièces avant de choisir de l’envoyer. Un aperçu et une commande de copie sont proposés si la messagerie ne s’ouvre pas.</p>
-      <p>Le code de ce formulaire ne transmet pas les champs à un serveur de collecte et ne les sauvegarde pas dans un espace de stockage du site. Votre navigateur, votre presse-papiers et votre messagerie peuvent conserver leurs propres brouillons, historiques ou copies selon vos réglages. Limitez les informations saisies à ce qui est utile à votre projet.</p>
-      <h3>Destinataires et messagerie</h3>
-      <p>Lorsque vous envoyez l’email, son contenu et les pièces jointes sont adressés à ${esc(owner.displayName)} par votre fournisseur de messagerie et par ${esc(data.emailService.name)}, utilisé pour la boîte destinataire. ${link(data.emailService.privacyUrl, 'Les règles de confidentialité de Google')} décrivent les traitements de ce service, dont des opérations à l’échelle internationale. Aucun traitement limité à la France ou à l’Union européenne n’est garanti par cette page.</p>
-      <p>${data.emailService.termsAndTransferAssessment ? esc(data.emailService.termsAndTransferAssessment) : missing('le type de compte Gmail utilisé, les conditions contractuelles applicables, les éventuels transferts hors de l’Espace économique européen et les garanties correspondantes doivent être vérifiés et documentés avant publication.')}</p>
-      <p>${data.emailService.otherRecipients ? esc(data.emailService.otherRecipients) : missing('les autres personnes ou prestataires ayant effectivement accès aux demandes, s’il en existe, doivent être identifiés. La liste des destinataires ne peut pas être déclarée définitive dans cette version.')}</p>
+      <p>Les demandes de devis ou de prestation relèvent des mesures précontractuelles prises à votre demande (article 6, paragraphe 1, point b du RGPD). Le traitement des autres demandes repose sur l’intérêt légitime de l’entreprise à répondre aux messages reçus (article 6, paragraphe 1, point f). ${link(data.sources.precontractualBasis, 'La CNIL explique cette base légale et ses conditions')}.</p>
+      <h3>Informations demandées et envoi</h3>
+      <p>Le formulaire demande votre nom, votre adresse email et une description de votre demande. Le téléphone et le choix d’une prestation sont facultatifs. La commune est requise pour les espaces verts et la construction. Les données requises permettent de vous répondre ou d’examiner le lieu du projet. Les champs sont limités à ce qui est utile à votre demande. Pour un premier échange, évitez les documents d’identité, les mots de passe et les coordonnées bancaires.</p>
+      <p>Le bouton d’envoi transmet les champs au site en HTTPS. Les informations restent hors de l’adresse de la page et la confirmation ne les réaffiche pas. Le formulaire ne propose aucun téléversement de fichier. Vous pouvez aussi écrire directement par email.</p>
+      <h3>Destinataires et services utilisés</h3>
+      <p>Le formulaire est traité et stocké par Netlify Forms pour Exelium Corp. Netlify utilise Akismet pour filtrer les demandes indésirables. Les demandes sont destinées à l’éditeur et aux personnes autorisées à y répondre. ${link('https://docs.netlify.com/manage/forms/spam-filters/', 'Fonctionnement du filtre Netlify')}.</p>
+      <p>Si les notifications par email sont activées, une copie de la demande peut être acheminée vers la messagerie professionnelle. Les échanges directs et les réponses utilisent ${esc(data.emailService.name)}. ${link(data.emailService.privacyUrl, 'Informations de confidentialité de Google')}.</p>
+      <p>${data.emailService.termsAndTransferAssessment ? esc(data.emailService.termsAndTransferAssessment) : missing('les accès autorisés, les conditions des comptes Netlify et Gmail et les garanties applicables aux éventuels transferts hors de l’Espace économique européen restent à confirmer.')}</p>
       <h3>Conservation</h3>
       <p>${retention ? esc(retention) : missing('la durée de conservation des demandes reçues et ses critères sont à définir et documenter avant publication. Aucune durée standard n’est présentée comme déjà appliquée.')}</p>
-      <p>Les règles de suppression des messages et pièces jointes, les éventuels archivages et les journaux techniques de l’hébergement doivent correspondre aux pratiques effectives. Référence : ${link(data.sources.retention, 'CNIL — durées de conservation des données')}.</p>
+      <p>Les règles de suppression doivent couvrir le tableau de bord Netlify, les éventuelles copies email et les exports. Les journaux techniques suivent des règles distinctes. Référence : ${link(data.sources.retention, 'CNIL — durées de conservation des données')}.</p>
       <h3>Vos droits</h3>
       <p>Selon les conditions prévues par le RGPD, vous pouvez demander l’accès à vos données, leur rectification, leur effacement ou la limitation de leur traitement, ainsi que leur portabilité lorsque ce droit s’applique. Le droit d’opposition dépend de la base légale du traitement concerné. Adressez votre demande à ${link(`mailto:${email}`, email)} en précisant le droit que vous souhaitez exercer.</p>
       <p>Vous pouvez consulter ${link(data.sources.personalRights, 'les droits présentés par la CNIL')} et ${link(data.sources.cnilComplaint, 'adresser une réclamation à la CNIL')}. Les informations à fournir sur les traitements sont décrites dans ${link(data.sources.transparency, 'la fiche CNIL sur l’information et la transparence')}.</p>
@@ -131,7 +131,7 @@ export function legalPage(site, data = legalData) {
     <section id="cookies" aria-labelledby="cookies-title">
       <h2 id="cookies-title">Cookies, traceurs et navigation</h2>
       <p>Le code applicatif de cette version ne met en place ni cookie, ni mesure d’audience, ni publicité, ni module de suivi externe. Les fonctions de navigation et d’animation s’exécutent dans le navigateur sans mémoriser les coordonnées dans le code du site.</p>
-      <p>L’hébergement peut traiter des informations techniques nécessaires à la délivrance des pages, notamment l’adresse IP et les requêtes. Le détail et les durées de ces traitements restent à confirmer avec l’hébergeur effectif. Les liens externes et la messagerie sont soumis aux pratiques des services ouverts.</p>
+      <p>L’hébergement peut traiter des informations techniques nécessaires à la délivrance des pages, notamment l’adresse IP et les requêtes. Ce traitement poursuit l’intérêt légitime de l’éditeur à diffuser le site et à le protéger des abus (article 6, paragraphe 1, point f du RGPD). Le détail et les durées des journaux restent à vérifier avec Netlify. Les liens externes et la messagerie sont soumis aux pratiques des services ouverts.</p>
       <p>L’ajout futur de traceurs nécessite une nouvelle vérification et, lorsqu’il est requis, un consentement préalable. Référence : ${link(data.sources.cookies, 'CNIL — cookies et traceurs')}.</p>
     </section>
 
@@ -144,7 +144,12 @@ export function legalPage(site, data = legalData) {
       <h2 id="sources-title">Sources et éléments restant à confirmer</h2>
       <p>Les sources d’identification et les règles de référence ont été consultées au ${esc(data.updatedLabel)}. Elles n’attestent pas à elles seules de la situation contractuelle, fiscale, assurantielle ou technique de l’entreprise.</p>
       <ul><li>${link(data.sources.registry, 'API officielle : identité, siège, identifiants et activité principale')}</li><li>${link(data.sources.directory, 'Annuaire des entreprises')}</li><li>${link(data.sources.suppliedCompanyRecord, 'Fiche Pappers fournie par le titulaire')}</li><li>${link(data.repository.api, 'API GitHub : état du dépôt et de GitHub Pages')}</li></ul>
-      <p>Restent à confirmer ou compléter : le téléphone, la direction de publication, l’hébergeur public, la situation de TVA lorsqu’elle est applicable, le médiateur, les règles de conservation et de messagerie, les destinataires effectifs et les justificatifs utiles aux activités proposées.</p>
+      <p>Restent à confirmer ou compléter : les paramètres des journaux et les garanties de transfert, la situation de TVA lorsqu’elle est applicable, le médiateur, les règles de conservation et de messagerie, les destinataires effectifs et les justificatifs utiles aux activités proposées.</p>
+    </section>
+    <section id="credits-photo" aria-labelledby="credits-photo-title">
+      <h2 id="credits-photo-title">Crédits photos</h2>
+      <p>Les photographies de cette sélection sont utilisées à titre illustratif pour présenter les activités. ${link('https://www.pexels.com/license/', 'Licence Pexels')}.</p>
+      <ul>${Object.values(photos).map(photo => `<li>${link(`https://www.pexels.com/photo/${photo.source}/`, `${photo.alt} — ${photo.author}`)}</li>`).join('')}</ul>
     </section>
     <p><a class="button button-primary" href="index.html">Revenir aux activités</a></p>
   </main>

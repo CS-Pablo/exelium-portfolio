@@ -1,10 +1,8 @@
-/* Contenu public du site. Identité et email confirmés par le titulaire ; téléphone repris de l’ancienne page Contact. */
+/* Contenu public du site. Identité et email confirmés par le titulaire. */
 window.EXELIUM_SITE = {
   brand: 'EXELIUM CORP.',
   owner: 'EI SAURON CYRIL',
   email: 'csauron.exelium@gmail.com',
-  phone: '+33 7 51 01 45 94',
-  phoneHref: '+33751014594',
   sectors: {
     informatique: {
       label: 'Informatique', short: 'Le numérique', icon: 'code', file: 'informatique.html',
@@ -26,7 +24,7 @@ window.EXELIUM_SITE = {
         title: 'Votre métier donne<br>la direction.',
         text: 'Le bon point de départ, c’est votre manière de travailler. Ensemble, nous relions les usages quotidiens aux fonctionnalités utiles, puis nous précisons ce qui doit être développé ou adapté.',
         points: ['Comprendre vos méthodes et vos utilisateurs', 'Définir les fonctions et leurs priorités', 'Prévoir la prise en main et les évolutions'],
-        caption: 'Logiciels, automatisation et présence en ligne : un projet défini selon vos usages.'
+        photo: 'preparation-logiciel'
       },
       faq: [
         { question: 'Faut-il déjà disposer d’un cahier des charges ?', answer: 'Non. Vous pouvez commencer par décrire votre activité, une difficulté ou une idée. Des exemples de documents, des captures de votre outil actuel ou un parcours utilisateur aident ensuite à préciser le besoin.' },
@@ -35,13 +33,13 @@ window.EXELIUM_SITE = {
         { question: 'Comment présenter un projet de robotique ou d’automate ?', answer: 'Décrivez la tâche, l’environnement, le matériel existant et les contraintes de fonctionnement. Des photos, schémas ou documents techniques peuvent être transmis par email pour préparer l’étude du projet.' }
       ],
       useCases: [
-        { title: 'Retrouver une information sans multiplier les fichiers', text: 'Une activité souhaite réunir ses dossiers, ses contacts et le suivi de ses demandes dans un outil adapté à son organisation.', icon: 'layers' },
-        { title: 'Étudier une tâche répétitive', text: 'Une opération manuelle revient dans le quotidien d’une entreprise : le projet consiste à examiner ce qui pourrait être automatisé et sous quelles conditions.', icon: 'chip' },
-        { title: 'Rendre son offre plus lisible en ligne', text: 'Un professionnel veut présenter ses services sur un site clair, consultable sur mobile, avec un parcours simple pour prendre contact.', icon: 'globe' }
+        { title: 'Retrouver une information sans multiplier les fichiers', text: 'Une activité souhaite réunir ses dossiers, ses contacts et le suivi de ses demandes dans un outil adapté à son organisation.', photo: 'logiciel-metier' },
+        { title: 'Étudier une tâche répétitive', text: 'Une opération manuelle revient dans le quotidien d’une entreprise : le projet consiste à examiner ce qui pourrait être automatisé et sous quelles conditions.', photo: 'robotique-industrielle' },
+        { title: 'Rendre son offre plus lisible en ligne', text: 'Un professionnel veut présenter ses services sur un site clair, consultable sur mobile, avec un parcours simple pour prendre contact.', photo: 'site-vitrine' }
       ],
       services: [
         {
-          id: 'logiciel', icon: 'layers', title: 'Logiciels métier sur mesure', category: 'Logiciels',
+          id: 'logiciel', icon: 'layers', title: 'Logiciels métier sur mesure', category: 'Logiciels', photo: 'tableau-de-bord',
           text: 'Gestion de dossiers, suivi d’activité, informations partagées : un logiciel pensé autour de vos méthodes, de vos utilisateurs et de vos priorités.',
           tags: ['Outils internes', 'Gestion', 'Applications'],
           detail: 'Votre activité a ses habitudes, ses documents et ses étapes de travail. Un logiciel métier peut réunir les informations utiles, structurer le suivi de vos dossiers ou donner à chacun une vue adaptée à son rôle. Nous partons de vos usages réels pour définir les fonctions attendues.\n\nLe projet est ensuite précisé selon les appareils utilisés, les données à reprendre et les échanges nécessaires avec vos autres outils. Les priorités, les conditions de mise en place et les besoins de prise en main sont à convenir pour disposer d’un périmètre compréhensible avant le développement.',
@@ -52,7 +50,7 @@ window.EXELIUM_SITE = {
           questions: ['Que souhaitez-vous gérer ou simplifier ?', 'Qui utilisera le logiciel, et sur quels appareils ?', 'Disposez-vous déjà d’un outil ou de données à reprendre ?']
         },
         {
-          id: 'automatisation', icon: 'chip', title: 'Robotique & automates', category: 'Automatisation',
+          id: 'automatisation', icon: 'chip', title: 'Robotique & automates', category: 'Automatisation', photo: 'commande-industrielle',
           text: 'Étudier une tâche répétitive, relier un équipement ou concevoir un automatisme : des solutions définies selon votre matériel et son environnement.',
           tags: ['Automates', 'Robotique', 'Automatisation'],
           detail: 'Une tâche répétitive ou une interaction entre plusieurs équipements peut être le point de départ d’un projet d’automatisation. Nous examinons ce qui déclenche l’action, les informations nécessaires et le résultat attendu, en tenant compte du matériel et de l’environnement dans lequel il fonctionne.\n\nLa robotique et les automates demandent un périmètre technique précis : interfaces, commandes, capteurs éventuels et conditions d’utilisation sont à étudier. Le projet peut concerner un fonctionnement nouveau ou une évolution de l’existant. Les prérequis, les essais et les modalités d’intervention sont définis selon les contraintes propres à votre installation.',
@@ -63,7 +61,7 @@ window.EXELIUM_SITE = {
           questions: ['Quelle tâche ou quel processus souhaitez-vous automatiser ?', 'Quel matériel ou système est déjà en place ?', 'Quelles contraintes de fonctionnement faut-il prévoir ?']
         },
         {
-          id: 'web', icon: 'globe', title: 'Sites web & vitrines', category: 'Web',
+          id: 'web', icon: 'globe', title: 'Sites web & vitrines', category: 'Web', photo: 'conception-web',
           text: 'Création ou refonte d’un site vitrine, de pages de services ou d’une application web pour présenter votre activité et guider vos visiteurs vers le contact.',
           tags: ['Site vitrine', 'Refonte', 'Application web'],
           detail: 'Un site doit permettre de comprendre ce que vous proposez et comment vous contacter. Nous définissons les pages, l’organisation des prestations et les contenus qui répondent aux questions de vos visiteurs. Le projet peut prendre la forme d’un site vitrine, d’une refonte ou d’une application web selon les fonctions souhaitées.\n\nL’identité visuelle, la consultation sur mobile et les moyens de contact font partie des sujets à préciser. Nous faisons aussi le point sur votre nom de domaine, vos textes et vos images pour distinguer les éléments disponibles de ceux à préparer avant la mise en ligne.',
@@ -74,7 +72,7 @@ window.EXELIUM_SITE = {
           questions: ['S’agit-il d’une création ou d’une refonte ?', 'Quel est l’objectif principal de votre site ?', 'Avez-vous déjà un nom de domaine, des textes ou des visuels ?']
         },
         {
-          id: 'evolution', icon: 'sliders', title: 'Évolution & accompagnement', category: 'Accompagnement',
+          id: 'evolution', icon: 'sliders', title: 'Évolution & accompagnement', category: 'Accompagnement', photo: 'accompagnement',
           text: 'Adapter un logiciel, corriger une difficulté ou étudier la connexion de vos outils pour faire évoluer votre environnement numérique selon vos besoins.',
           tags: ['Évolutions', 'Intégrations', 'Maintenance'],
           detail: 'Un outil existant peut devenir difficile à utiliser lorsque votre activité évolue. Nous échangeons sur les problèmes rencontrés, les fonctions manquantes et les manipulations qui prennent de la place dans votre quotidien. L’objectif est de repérer les changements utiles avant d’envisager une adaptation, une connexion ou une reprise plus large.\n\nLes possibilités sont examinées à partir de la solution actuelle, de sa documentation et des accès disponibles. Les corrections, les échanges de données, la maintenance et l’accompagnement peuvent être étudiés séparément. Le périmètre et les conditions de suivi sont définis selon les priorités retenues ensemble.',
@@ -106,7 +104,7 @@ window.EXELIUM_SITE = {
         title: 'Chaque extérieur<br>a ses besoins.',
         text: 'Un jardin à suivre régulièrement ou un terrain à remettre en état ne se préparent pas de la même façon. La surface, les accès et le résultat souhaité permettent de définir les travaux utiles.',
         points: ['Repérer les espaces et les travaux concernés', 'Préciser la fréquence et les accès', 'Prévoir le devenir du bois et des déchets verts'],
-        caption: 'Entretien, arbres et aménagements : une intervention préparée selon votre extérieur.'
+        photo: 'elagage'
       },
       faq: [
         { question: 'Peut-on demander un entretien ponctuel ou régulier ?', answer: 'Les deux besoins peuvent être étudiés. Indiquez les espaces concernés, leur surface approximative et la fréquence souhaitée pour préciser les interventions et les conditions de suivi.' },
@@ -115,13 +113,13 @@ window.EXELIUM_SITE = {
         { question: 'Quelles informations envoyer pour un premier échange ?', answer: 'La commune, des photos, une estimation de la surface ou des volumes et une description des accès sont utiles. Ces éléments permettent de préparer la discussion sans remplacer l’étude des conditions d’intervention.' }
       ],
       useCases: [
-        { title: 'Retrouver un jardin facile à suivre', text: 'Un propriétaire souhaite faire le point sur une pelouse et des haies, puis définir les tâches à effectuer ponctuellement ou au fil des saisons.', icon: 'grass' },
-        { title: 'Préparer le devenir du bois', text: 'Après des travaux sur des arbres, un particulier veut faire étudier l’enlèvement du bois présent sur son terrain et les possibilités de revalorisation.', icon: 'log' },
-        { title: 'Redonner une place au potager', text: 'Un jardin dispose d’un espace cultivé à reprendre : le besoin porte sur sa préparation, son entretien et un éventuel suivi.', icon: 'leaf' }
+        { title: 'Retrouver un jardin facile à suivre', text: 'Un propriétaire souhaite faire le point sur une pelouse et des haies, puis définir les tâches à effectuer ponctuellement ou au fil des saisons.', photo: 'jardin-entretenu' },
+        { title: 'Préparer le devenir du bois', text: 'Après des travaux sur des arbres, un particulier veut faire étudier l’enlèvement du bois présent sur son terrain et les possibilités de revalorisation.', photo: 'bois-empile' },
+        { title: 'Redonner une place au potager', text: 'Un jardin dispose d’un espace cultivé à reprendre : le besoin porte sur sa préparation, son entretien et un éventuel suivi.', photo: 'potager' }
       ],
       services: [
         {
-          id: 'elagage', icon: 'tree', title: 'Élagage', category: 'Arbres & bois',
+          id: 'elagage', icon: 'tree', title: 'Élagage', category: 'Arbres & bois', photo: 'taille-arbre',
           text: 'Des travaux sur vos arbres préparés selon leur emplacement, leur hauteur, les abords et les possibilités d’accès, avec enlèvement du bois à préciser.',
           tags: ['Arbres', 'Taille', 'Étude du terrain'],
           detail: 'Un arbre se situe toujours dans un environnement particulier : jardin, passage, bâtiment voisin ou zone plantée. Votre demande d’élagage est étudiée à partir des arbres concernés, de leur état apparent et du résultat recherché. Des photos et une estimation de la hauteur permettent de préparer le premier échange.\n\nLes conditions d’accès, l’espace disponible et les abords sont ensuite à préciser pour définir l’intervention. Le traitement des branches et du bois peut faire partie de la demande, mais ses modalités doivent être convenues. Le périmètre reste lié à la situation réelle du terrain et des arbres.',
@@ -132,7 +130,7 @@ window.EXELIUM_SITE = {
           questions: ['Combien d’arbres sont concernés, et de quelle hauteur environ ?', 'Où sont-ils situés et comment peut-on y accéder ?', 'Souhaitez-vous aussi l’enlèvement du bois ?']
         },
         {
-          id: 'bois', icon: 'log', title: 'Enlèvement & revalorisation', category: 'Arbres & bois',
+          id: 'bois', icon: 'log', title: 'Enlèvement & revalorisation', category: 'Arbres & bois', photo: 'transport-bois',
           text: 'Bois coupé, branches ou volumes à dégager : une demande d’enlèvement étudiée selon les quantités, l’accès et les possibilités de revalorisation.',
           tags: ['Enlèvement', 'Bois', 'Valorisation'],
           detail: 'Du bois peut rester sur un terrain après une taille, une coupe ou d’anciens travaux. Nous examinons la nature des éléments à enlever, leur état, leur emplacement et les quantités estimées. Cette description permet de distinguer les besoins de déplacement, de préparation et d’enlèvement.\n\nLes possibilités de revalorisation dépendent du bois et des conditions rencontrées ; elles sont à étudier lors de l’échange. Les accès au terrain, la présence d’autres matières et les modalités de chargement doivent également être précisés. Le périmètre retenu indique ce qui sera enlevé et les conditions d’intervention convenues.',
@@ -143,7 +141,7 @@ window.EXELIUM_SITE = {
           questions: ['Quel type de bois souhaitez-vous faire enlever ?', 'Quel volume estimez-vous ?', 'Le bois est-il déjà coupé et accessible ?']
         },
         {
-          id: 'chauffage', icon: 'flame', title: 'Bois de chauffage', category: 'Arbres & bois',
+          id: 'chauffage', icon: 'flame', title: 'Bois de chauffage', category: 'Arbres & bois', photo: 'bois-de-chauffage',
           text: 'Vente de bois de chauffage selon disponibilité : quantité, format de bûches, essences et modalités de remise ou de livraison à préciser ensemble.',
           tags: ['Chauffage', 'Quantités sur demande'],
           detail: 'Votre besoin en bois de chauffage se prépare selon votre équipement, le format de bûches recherché et la quantité souhaitée. Indiquez ces éléments ainsi que votre commune pour demander une proposition correspondant à votre usage et aux disponibilités du moment.\n\nLes essences, les caractéristiques du bois, les longueurs et les quantités proposées sont à confirmer lors de l’échange. Les modalités de remise ou de livraison, l’accès au lieu et les possibilités de déchargement sont également à convenir. Cette préparation permet de vérifier les éléments utiles avant toute décision, sans présumer du stock disponible.',
@@ -154,7 +152,7 @@ window.EXELIUM_SITE = {
           questions: ['Quelle quantité recherchez-vous ?', 'Quel format de bûches convient à votre équipement ?', 'Dans quelle commune se situe votre besoin ?']
         },
         {
-          id: 'entretien', icon: 'grass', title: 'Entretien & suivi', category: 'Entretien',
+          id: 'entretien', icon: 'grass', title: 'Entretien & suivi', category: 'Entretien', photo: 'tonte',
           text: 'Tonte, taille de haies, débroussaillage et remise en état : des travaux ponctuels ou un suivi défini selon vos espaces et la fréquence souhaitée.',
           tags: ['Pelouses', 'Haies', 'Suivi'],
           detail: 'L’entretien d’un extérieur peut répondre à un besoin ponctuel ou s’inscrire dans un suivi au fil des saisons. Pelouse, haies, zones envahies par la végétation : nous faisons le point sur les espaces concernés, leur état actuel et les travaux que vous souhaitez confier.\n\nLa surface, l’accessibilité et la fréquence attendue permettent de préciser le périmètre. Tonte, taille, débroussaillage ou remise en état sont à organiser selon les besoins du terrain. Le ramassage et l’enlèvement des déchets verts doivent être explicités pour convenir d’une intervention qui correspond à votre demande.',
@@ -165,7 +163,7 @@ window.EXELIUM_SITE = {
           questions: ['Quels espaces faut-il entretenir et sur quelle surface ?', 'Souhaitez-vous une intervention ponctuelle ou régulière ?', 'Faut-il prévoir l’enlèvement des déchets verts ?']
         },
         {
-          id: 'potager', icon: 'leaf', title: 'Jardins & potagers', category: 'Aménagement',
+          id: 'potager', icon: 'leaf', title: 'Jardins & potagers', category: 'Aménagement', photo: 'plantation',
           text: 'Préparer ou reprendre un espace cultivé, entretenir un jardin et définir un suivi selon la surface, l’état du sol et votre projet.',
           tags: ['Potager', 'Jardin', 'Entretien'],
           detail: 'Un potager ou un espace de jardin peut nécessiter une préparation initiale, une reprise après une période sans entretien ou des interventions régulières. Nous échangeons sur l’usage souhaité, la surface disponible et l’état actuel de l’espace pour identifier les travaux à envisager.\n\nLe projet peut porter sur la préparation, le désherbage, l’entretien des zones cultivées ou un suivi à définir ensemble. Les accès, les éléments déjà présents et vos attentes donnent le cadre de la demande. Les fournitures éventuelles, les tâches retenues et les modalités de suivi sont précisées avant l’intervention.',
@@ -176,7 +174,7 @@ window.EXELIUM_SITE = {
           questions: ['Quel est votre projet pour cet espace ?', 'Quelle est la surface concernée ?', 'Quel entretien ou suivi souhaitez-vous ?']
         },
         {
-          id: 'maconnerie', icon: 'wall', title: 'Maçonneries extérieures', category: 'Aménagement',
+          id: 'maconnerie', icon: 'wall', title: 'Maçonneries extérieures', category: 'Aménagement', photo: 'muret-jardin',
           text: 'Création ou reprise d’ouvrages maçonnés pour accompagner vos extérieurs, avec dimensions, usage et contraintes du terrain à étudier sur devis.',
           tags: ['Aménagement', 'Maçonnerie', 'Sur devis'],
           detail: 'Un aménagement extérieur peut nécessiter un ouvrage maçonné pour organiser un espace, reprendre un élément existant ou accompagner un nouvel usage du jardin. Nous partons de votre idée et de l’emplacement concerné pour en comprendre les dimensions, les usages et les contraintes.\n\nL’état du terrain, les abords et les accès permettent de préparer l’étude du projet. Les travaux, les matériaux et les préparations nécessaires restent à préciser selon la situation rencontrée. Des photos ou un croquis facilitent la discussion ; le périmètre de la prestation et ses conditions sont définis sur devis.',
@@ -208,22 +206,22 @@ window.EXELIUM_SITE = {
         title: 'Le projet prend forme<br>dans les détails.',
         text: 'Un chantier commence par des informations concrètes : l’existant, les dimensions, l’usage attendu et les contraintes du lieu. Ces éléments permettent de préciser les travaux à étudier et les conditions de leur réalisation.',
         points: ['Comprendre l’existant et votre objectif', 'Identifier les documents et prérequis', 'Définir le périmètre sur devis uniquement'],
-        caption: 'Petit et gros œuvre : chaque demande est étudiée selon son contexte.'
+        photo: 'plans-construction'
       },
       faq: [
         { question: 'Les prestations de construction sont-elles sur devis ?', answer: 'Oui. Toutes les prestations de construction sont sur devis uniquement. Le périmètre, les conditions et les éléments nécessaires à l’intervention sont précisés selon le projet.' },
         { question: 'Que faut-il fournir pour présenter un projet ?', answer: 'Indiquez le lieu, la nature des travaux, les dimensions approximatives et l’état de l’existant. Les photos, croquis, plans ou études déjà disponibles peuvent être transmis par email.' },
         { question: 'Peut-on demander plusieurs types de travaux ensemble ?', answer: 'Vous pouvez présenter l’ensemble de votre besoin. Les différents ouvrages et leurs liens sont ensuite examinés pour préciser le périmètre de la demande et les étapes à prévoir.' },
-        { question: 'Le formulaire permet-il de démarrer directement un chantier ?', answer: 'Non. Il prépare un premier email pour ouvrir la discussion. L’étude du projet, les documents nécessaires et la définition du devis précèdent tout accord sur les travaux.' }
+        { question: 'Le formulaire permet-il de démarrer directement un chantier ?', answer: 'Le formulaire transmet une demande de contact. L’étude du projet, les documents nécessaires et la définition du devis précèdent tout accord sur les travaux.' }
       ],
       useCases: [
-        { title: 'Préciser des travaux sur l’existant', text: 'Un propriétaire a identifié des reprises ou des aménagements à réaliser et souhaite en définir le périmètre à partir de la situation actuelle.', icon: 'ruler' },
-        { title: 'Présenter un projet portant sur le bâti', text: 'Un porteur de projet rassemble ses plans et ses informations sur le terrain pour discuter des travaux de gros œuvre envisagés.', icon: 'building' },
-        { title: 'Étudier un ouvrage extérieur', text: 'Un projet de maçonnerie doit s’intégrer à des extérieurs existants ; les dimensions, les accès et les usages restent à préciser.', icon: 'wall' }
+        { title: 'Préciser des travaux sur l’existant', text: 'Un propriétaire a identifié des reprises ou des aménagements à réaliser et souhaite en définir le périmètre à partir de la situation actuelle.', photo: 'renovation' },
+        { title: 'Présenter un projet portant sur le bâti', text: 'Un porteur de projet rassemble ses plans et ses informations sur le terrain pour discuter des travaux de gros œuvre envisagés.', photo: 'gros-oeuvre' },
+        { title: 'Étudier un ouvrage extérieur', text: 'Un projet de maçonnerie doit s’intégrer à des extérieurs existants ; les dimensions, les accès et les usages restent à préciser.', photo: 'pavage' }
       ],
       services: [
         {
-          id: 'petit-oeuvre', icon: 'ruler', title: 'Petit œuvre', category: 'Travaux',
+          id: 'petit-oeuvre', icon: 'ruler', title: 'Petit œuvre', category: 'Travaux', photo: 'travaux-finition',
           text: 'Travaux ponctuels, reprises et aménagements : une intervention définie selon l’existant, l’usage attendu et les contraintes du lieu, sur devis uniquement.',
           tags: ['Travaux', 'Aménagement', 'Sur devis'],
           detail: 'Un besoin de travaux peut partir d’un élément à reprendre, d’un espace à adapter ou d’un aménagement à créer. Nous échangeons sur ce qui existe aujourd’hui, ce que vous souhaitez obtenir et les difficultés éventuelles du lieu pour préciser la nature de la demande.\n\nLes dimensions, les supports, les matériaux envisagés et les accès permettent ensuite de déterminer le périmètre à étudier. Les préparations nécessaires et l’organisation de l’intervention doivent être convenues. Chaque prestation de petit œuvre est sur devis uniquement, avec des travaux et des conditions définis avant tout engagement.',
@@ -234,7 +232,7 @@ window.EXELIUM_SITE = {
           questions: ['Quels travaux souhaitez-vous réaliser ?', 'Dans quel état se trouve l’existant ?', 'Quelles sont les dimensions et les contraintes d’accès ?']
         },
         {
-          id: 'gros-oeuvre', icon: 'building', title: 'Gros œuvre', category: 'Structure',
+          id: 'gros-oeuvre', icon: 'building', title: 'Gros œuvre', category: 'Structure', photo: 'structure-beton',
           text: 'Des projets portant sur le bâti examinés selon leur nature, le terrain, les plans disponibles et les prérequis techniques, sur devis uniquement.',
           tags: ['Construction', 'Étude du projet', 'Sur devis'],
           detail: 'Un projet de gros œuvre demande de comprendre l’ensemble de la situation avant de définir les travaux. La nature du bâtiment ou de l’ouvrage, le terrain, l’existant et l’objectif recherché donnent le cadre de l’échange. Les plans et études déjà disponibles sont utiles pour préciser votre demande.\n\nLa faisabilité, les prérequis techniques, les documents nécessaires et les étapes doivent être examinés selon le projet. Les accès et les conditions d’organisation du chantier font également partie des points à convenir. Toutes les prestations de gros œuvre sont sur devis uniquement, après définition du périmètre envisagé.',
@@ -245,7 +243,7 @@ window.EXELIUM_SITE = {
           questions: ['Quelle est la nature du projet et où se situe-t-il ?', 'Disposez-vous de plans ou d’études ?', 'Quelles sont les contraintes connues et les étapes déjà engagées ?']
         },
         {
-          id: 'maconneries', icon: 'wall', title: 'Maçonneries & extérieurs', category: 'Extérieurs',
+          id: 'maconneries', icon: 'wall', title: 'Maçonneries & extérieurs', category: 'Extérieurs', photo: 'pose-briques',
           text: 'Création ou reprise d’ouvrages maçonnés et aménagements extérieurs, avec usage, dimensions et contraintes du terrain à définir sur devis uniquement.',
           tags: ['Maçonnerie', 'Extérieurs', 'Sur devis'],
           detail: 'Les travaux de maçonnerie extérieure peuvent accompagner un nouvel aménagement ou concerner la reprise d’un ouvrage existant. Votre besoin est étudié à partir de son emplacement, de son usage et de ses dimensions. Les éléments voisins et la manière dont vous utilisez cet espace aident à préciser le projet.\n\nL’état des supports, le terrain, les matériaux souhaités et les conditions d’accès sont à examiner avant de définir les travaux. Des photos, un croquis ou des plans peuvent préparer la discussion. La préparation, le périmètre de réalisation et les modalités d’intervention sont convenus sur devis uniquement.',

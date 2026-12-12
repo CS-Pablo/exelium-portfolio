@@ -5,4 +5,13 @@ playwright-report/
 test-results/
 
 dist/
+dist-netlify-*/
 exelium-netlify.zip
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+.netlify/

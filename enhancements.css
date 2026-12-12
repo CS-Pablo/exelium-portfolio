@@ -231,59 +231,21 @@ body[data-sector="construction"] {
   gap: 80px;
   align-items: center;
 }
-.showcase-art {
-  position: relative;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 24px 12px 20px;
+.showcase-photo,
+.example-photo {
   overflow: hidden;
-  min-width: 0;
+  background: var(--surface);
 }
-.showcase-art > .sector-illustration {
+.showcase-photo {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  aspect-ratio: 4 / 3;
+}
+.editorial-photo {
   display: block;
   width: 100%;
-  height: auto;
-  position: relative;
-  z-index: 1;
-  overflow: visible;
-}
-.art-grid {
-  position: absolute;
-  inset: 0;
-  opacity: 0.25;
-  background-image:
-    linear-gradient(var(--line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--line) 1px, transparent 1px);
-  background-size: 32px 32px;
-  mask-image: radial-gradient(ellipse at center, #000, transparent 90%);
-}
-.art-caption {
-  color: var(--muted);
-  font-size: 12px;
-  text-align: center;
-  position: relative;
-  z-index: 1;
-  padding-inline: 12px;
-}
-.art-corner {
-  position: absolute;
-  width: 25px;
-  height: 25px;
-  border-color: var(--accent);
-  opacity: 0.6;
-}
-.art-corner-top {
-  top: 15px;
-  left: 15px;
-  border-top: 1px solid;
-  border-left: 1px solid;
-}
-.art-corner-bottom {
-  bottom: 15px;
-  right: 15px;
-  border-right: 1px solid;
-  border-bottom: 1px solid;
+  height: 100%;
+  object-fit: cover;
 }
 .showcase-copy .eyebrow {
   margin-bottom: 17px;
@@ -393,32 +355,33 @@ body[data-sector="construction"] {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  border-radius: 10px;
-  padding: 32px;
+  border-radius: 14px;
 }
-.service-card-top {
-  position: relative;
-  margin-bottom: 27px;
+.service-card-photo {
+  overflow: hidden;
+  height: clamp(165px, 17.5vw, 260px);
+  border-bottom: 1px solid var(--line);
+  background: var(--soft);
 }
-.service-icon {
-  width: 56px;
-  height: 56px;
-  border-radius: 13px;
-  background: color-mix(in srgb, var(--accent) 7%, transparent);
+.service-card-photo:is([data-photo="plantation"], [data-photo="pose-briques"]) img {
+  object-position: center 62%;
 }
-.service-icon .icon {
-  width: 29px;
-  height: 29px;
-  flex-basis: 29px;
+.service-card-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  padding: clamp(20px, 2.4vw, 32px);
 }
 .service-category {
-  font-size: 12px;
+  margin-bottom: 10px;
   color: var(--accent);
-  border: 1px solid var(--line);
-  border-radius: 30px;
-  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
-.service-card > p {
+.service-card-content > p:not(.service-category) {
   flex: 0;
 }
 .service-benefits {
@@ -462,7 +425,8 @@ body[data-sector="construction"] {
 .service-card:hover .card-light {
   opacity: 1;
 }
-.tilt-card {
+.tilt-card,
+.motion-ready .tilt-card[data-reveal] {
   --tilt-x: 0deg;
   --tilt-y: 0deg;
   transition:
@@ -488,63 +452,40 @@ body[data-sector="construction"] {
   gap: 20px;
 }
 .example-card {
-  position: relative;
   display: flex;
   flex-direction: column;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 30px;
-  background: var(--soft);
+  min-width: 0;
   overflow: hidden;
-}
-.example-card::before {
-  content: "";
-  width: 150px;
-  height: 150px;
-  position: absolute;
-  right: -80px;
-  top: -80px;
   border: 1px solid var(--line);
-  border-radius: 50%;
-  box-shadow:
-    0 0 0 22px var(--soft),
-    0 0 0 44px var(--soft);
-  pointer-events: none;
+  border-radius: 14px;
+  background: var(--soft);
 }
-.example-icon {
+.example-photo {
+  aspect-ratio: 16 / 10;
+  border-bottom: 1px solid var(--line);
+}
+.example-copy {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 50px;
-  height: 50px;
-  color: var(--accent);
-  margin-bottom: 30px;
-  border: 1px solid var(--line);
-  border-radius: 50%;
+  flex: 1;
+  flex-direction: column;
+  padding: clamp(20px, 2.4vw, 30px);
 }
-.example-label {
-  font-size: 11px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 10px;
-}
-.example-card h3 {
+.example-copy h3 {
   font-size: 23px;
   font-weight: 500;
   line-height: 1.3;
   letter-spacing: -0.025em;
-  margin-bottom: 16px;
+  margin-bottom: 12px;
 }
-.example-card > p:not(.example-label) {
+.example-copy p {
   color: var(--muted);
   font-size: 16px;
-  margin-bottom: 26px;
-  flex: 1;
+  margin-bottom: 20px;
 }
-.example-card .text-link {
+.example-copy .text-link {
   align-self: flex-start;
   font-size: 14px;
+  margin-top: auto;
 }
 .step {
   position: relative;
@@ -744,13 +685,11 @@ body[data-sector="construction"] {
 @keyframes photoArrive {
   from {
     opacity: 0;
-    clip-path: inset(8% 0 8% 10% round 8px 58px 8px 8px);
-    transform: translateX(18px);
+    transform: translateY(12px);
   }
   to {
     opacity: 1;
-    clip-path: inset(0 round 4px 58px 4px 4px);
-    transform: translateX(0);
+    transform: translateY(0);
   }
 }
 @keyframes floatingCard {
@@ -855,10 +794,6 @@ body[data-sector="construction"] {
   .showcase-layout {
     gap: 45px;
   }
-  .service-card,
-  .example-card {
-    padding: 26px;
-  }
   .faq-layout {
     gap: 55px;
   }
@@ -874,6 +809,22 @@ body[data-sector="construction"] {
   .footer-bottom nav {
     justify-content: flex-end;
     gap: 15px;
+  }
+}
+@media (641px <= width <= 900px) {
+  .service-count-3 > .service-card:last-child {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .service-count-3 > .service-card:last-child .service-card-photo {
+    position: relative;
+    height: auto;
+    border-bottom: 0;
+    border-right: 1px solid var(--line);
+  }
+  .service-count-3 > .service-card:last-child .service-card-photo img {
+    position: absolute;
+    inset: 0;
   }
 }
 @media (max-width: 900px) {
@@ -902,9 +853,6 @@ body[data-sector="construction"] {
   .showcase-copy h2 {
     font-size: 32px;
   }
-  .showcase-art {
-    padding-inline: 5px;
-  }
   .showcase-point {
     padding: 11px;
   }
@@ -913,22 +861,17 @@ body[data-sector="construction"] {
   }
   .example-card {
     display: grid;
-    grid-template-columns: 56px 1fr;
-    column-gap: 22px;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   }
-  .example-icon {
-    grid-column: 1;
-    grid-row: 1 / span 4;
-    margin: 0;
+  .example-photo {
+    aspect-ratio: auto;
+    border-bottom: 0;
+    border-right: 1px solid var(--line);
+    position: relative;
   }
-  .example-card > :not(.example-icon) {
-    grid-column: 2;
-  }
-  .example-card h3 {
-    font-size: 23px;
-  }
-  .example-card > p:not(.example-label) {
-    margin-bottom: 20px;
+  .example-photo img {
+    position: absolute;
+    inset: 0;
   }
   .universe-copy strong {
     font-size: 20px;
@@ -1008,9 +951,6 @@ body[data-sector="construction"] {
     grid-template-columns: 1fr;
     gap: 32px;
   }
-  .showcase-art {
-    padding: 16px 8px 19px;
-  }
   .showcase-copy h2 {
     font-size: 33px;
   }
@@ -1031,24 +971,11 @@ body[data-sector="construction"] {
     font-size: 13px;
     min-height: 44px;
   }
-  .service-card {
-    padding: 24px;
-  }
   .service-card h3 {
     font-size: 23px;
   }
   .service-category {
     font-size: 11px;
-  }
-  .service-icon {
-    width: 48px;
-    height: 48px;
-    border-radius: 11px;
-  }
-  .service-icon .icon {
-    width: 26px;
-    height: 26px;
-    flex-basis: 26px;
   }
   .service-benefits {
     margin-top: 20px;
@@ -1062,16 +989,11 @@ body[data-sector="construction"] {
   }
   .example-card {
     display: flex;
-    padding: 25px;
   }
-  .example-icon {
-    margin-bottom: 22px;
-  }
-  .example-card h3 {
-    font-size: 25px;
-  }
-  .example-card .text-link {
-    align-self: flex-start;
+  .example-photo {
+    aspect-ratio: 16 / 10;
+    border-bottom: 1px solid var(--line);
+    border-right: 0;
   }
   .universe-card {
     height: 250px;
@@ -1172,4 +1094,17 @@ html.motion-paused {
 }
 .motion-paused .tilt-card:hover {
   transform: none !important;
+}
+
+.showcase-copy { --reveal-delay: 120ms; }
+
+.service-grid > :nth-child(3n + 2),
+.example-grid > :nth-child(2),
+.faq-list > :nth-child(2) {
+  --reveal-delay: 70ms;
+}
+.service-grid > :nth-child(3n),
+.example-grid > :nth-child(3),
+.faq-list > :nth-child(n + 3) {
+  --reveal-delay: 140ms;
 }

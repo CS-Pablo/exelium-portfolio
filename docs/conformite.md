@@ -1,6 +1,6 @@
 # État de vérification du site EXELIUM CORP.
 
-Date de contrôle : **9 décembre 2026**.
+Date de contrôle : **12 décembre 2026**.
 
 Ce document distingue les informations établies des éléments encore inconnus. La version actuelle est une prévisualisation locale ; elle ne permet pas d’affirmer une conformité juridique complète. Les obligations doivent correspondre aux activités réellement exercées, aux contrats proposés et aux traitements effectivement mis en place.
 
@@ -18,8 +18,8 @@ Ce document distingue les informations établies des éléments encore inconnus.
 | Nom présenté et pôles | EXELIUM CORP. / EI SAURON CYRIL ; « Exelium Corp - Prestations Informatiques », « Exelium Corp - Espaces Verts » et « Exelium Corp - Construction » sont les intitulés confirmés par le titulaire. Les trois pôles sont présentés sous la même entreprise individuelle. |
 | Email | `csauron.exelium@gmail.com`, corrigé et confirmé par le titulaire. |
 | Dépôt de sources | `CS-Pablo/exelium-portfolio`. L’API GitHub contrôlée par l’agent principal indique `has_pages: false` et `homepage: null`. L’URL GitHub Pages testée renvoie 404 : aucun hébergement public actif n’est établi. |
-| Contact applicatif | Le formulaire construit un lien `mailto:` et une prévisualisation. Il n’envoie pas automatiquement d’email et ne constitue pas une commande. Les coordonnées ne sont pas envoyées par le code à un serveur de collecte et ne sont pas enregistrées par ce code dans un stockage du site. |
-| Traceurs applicatifs | Le code examiné ne met en place ni cookies, ni mesure d’audience, ni publicité, ni requête de collecte des champs. Ce constat ne couvre pas les traitements futurs de l’hébergement, de la messagerie ou d’un service ajouté. |
+| Contact applicatif | Les formulaires de la refonte sont configurés pour transmettre les demandes à Netlify Forms. L’aperçu local simule la confirmation sans conserver les champs. L’activation de la réception en production reste à vérifier. |
+| Traceurs applicatifs | Le code examiné ne met en place ni cookies, ni mesure d’audience, ni publicité, ni traceur ajouté par le formulaire. Ce constat ne couvre pas les traitements futurs de l’hébergement, de la messagerie ou d’un service ajouté. |
 
 Sources d’identification : [API officielle de recherche d’entreprises](https://recherche-entreprises.api.gouv.fr/search?q=985369545), [Annuaire des entreprises](https://annuaire-entreprises.data.gouv.fr/entreprise/985369545), [fiche Pappers communiquée](https://www.pappers.fr/entreprise/sauron-cyril-985369545). La lecture directe de Pappers par l’outil de recherche n’était pas disponible ; les éléments RNE/RCS sont ceux de la consultation navigateur de l’agent principal.
 
@@ -29,11 +29,11 @@ Source technique : [API du dépôt GitHub](https://api.github.com/repos/CS-Pablo
 
 ### Mentions de l’éditeur et hébergement
 
-- Confirmer que le **+33 7 51 01 45 94**, repris de l’ancien site, est toujours le contact de l’entreprise ; aucun autre numéro ne doit être substitué sans source.
-- Confirmer la personne assurant la direction de la publication.
-- Identifier l’hébergeur effectif du futur site : dénomination, adresse et téléphone ; documenter sa notice de confidentialité et ses traitements techniques. Ne pas déclarer GitHub Pages comme hébergeur actif sur la base du seul dépôt.
+- Le titulaire a confirmé le numéro professionnel affiché dans les coordonnées.
+- Cyril Sauron est indiqué comme directeur de la publication en tant qu’éditeur personne physique. [Article 93-2](https://www.legifrance.gouv.fr/loda/id/LEGITEXT000006068759/2026-11-10).
+- Le titulaire a confirmé Netlify, déjà observé sur le site public. Les coordonnées sont renseignées. Il reste à vérifier les journaux, les durées et les traitements de l’offre utilisée.
 - Déterminer la situation de TVA applicable et afficher le numéro intracommunautaire lorsqu’il est requis. Aucun numéro n’a été calculé à partir du SIREN ; aucune franchise de TVA ni exonération n’est présumée.
-- Vérifier les droits d’utilisation des logos, photographies et illustrations avant diffusion. Les images d’illustration ne doivent pas être présentées comme des réalisations.
+- Vérifier les droits d’utilisation des logos, photographies et illustrations avant diffusion. Vérifier la provenance et les crédits avant diffusion.
 
 Règles de référence : [Service Public — mentions obligatoires d’un site professionnel](https://entreprendre.service-public.gouv.fr/vosdroits/F37351).
 
@@ -57,14 +57,14 @@ Références : [Service Public — médiation de la consommation](https://entrep
 
 ### Données personnelles et messagerie
 
-Le contenu préparé indique le responsable du traitement, le but des demandes et la base des mesures précontractuelles demandées par la personne concernée pour un devis ou une prestation. Il explique les champs nécessaires et facultatifs, le mécanisme `mailto:`, les droits applicables et le contact CNIL. Ce contenu doit être relié au formulaire pour être accessible lors de la saisie.
+Le contenu préparé indique le responsable du traitement, le but des demandes et la base des mesures précontractuelles demandées par la personne concernée pour un devis ou une prestation. Il explique les champs nécessaires et facultatifs, le traitement des demandes par Netlify Forms, les droits applicables et le contact CNIL. Ce contenu doit être relié au formulaire pour être accessible lors de la saisie.
 
 Les points suivants restent à établir dans les pratiques effectives :
 
 - **Conservation** : définir la durée ou les critères de conservation des demandes, messages et pièces jointes ; documenter la suppression, les sauvegardes et, s’il y a lieu, les archives. Ne pas inventer une conservation de trois ans ou prétendre qu’une règle est appliquée sans vérification.
 - **Gmail / Google** : confirmer le type de compte utilisé, les conditions contractuelles adaptées, la gestion des accès et les éventuels transferts hors Espace économique européen avec leurs garanties. L’adresse Gmail confirme le service destinataire, pas une localisation exclusive en France ou dans l’Union européenne.
 - **Destinataires** : identifier toutes les personnes et tous les prestataires ayant effectivement accès aux demandes, y compris les outils de gestion ou d’assistance utilisés après réception, s’il en existe.
-- **Hébergement** : documenter les journaux techniques, leurs finalités, leurs bases légales, leurs durées et leurs destinataires après le choix du prestataire. L’absence de collecte dans le formulaire ne supprime pas les traitements techniques d’un hébergement public.
+- **Hébergement** : documenter les journaux techniques, leurs finalités, leurs bases légales, leurs durées et leurs destinataires après le choix du prestataire. Les demandes transmises et les journaux techniques suivent des règles de conservation distinctes.
 - **Exercice des droits** : organiser concrètement la réception et le traitement des demandes adressées à l’email de contact. Ne pas désigner un DPO ou affirmer des garanties de sécurité sans éléments.
 
 Références : [CNIL — transparence et information](https://www.cnil.fr/fr/conformite-rgpd-information-des-personnes-et-transparence), [base légale précontractuelle](https://www.cnil.fr/fr/les-bases-legales/contrat), [durées de conservation](https://www.cnil.fr/fr/passer-laction/les-durees-de-conservation-des-donnees), [droits des personnes](https://www.cnil.fr/fr/mes-demarches/les-droits-pour-maitriser-vos-donnees-personnelles) et [réclamations](https://www.cnil.fr/fr/adresser-une-plainte). Service destinataire : [règles de confidentialité Google](https://policies.google.com/privacy?hl=fr).

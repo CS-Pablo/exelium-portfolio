@@ -18,7 +18,7 @@ Les textes, prestations, visuels et coordonnées sont centralisés dans [site-da
 node scripts/generate-pages.mjs
 ```
 
-Le générateur se trouve dans [scripts/generate-pages.mjs](./scripts/generate-pages.mjs), avec les composants dans [scripts/components.mjs](./scripts/components.mjs). L’apparence est définie dans [styles.css](./styles.css) et [enhancements.css](./enhancements.css), les interactions dans [app.js](./app.js), les illustrations SVG originales dans [illustrations.mjs](./illustrations.mjs).
+Le générateur se trouve dans [scripts/generate-pages.mjs](./scripts/generate-pages.mjs), avec les composants dans [scripts/components.mjs](./scripts/components.mjs). L’apparence est définie dans [styles.css](./styles.css), [enhancements.css](./enhancements.css) et [refresh2027.css](./refresh2027.css), les interactions dans [app.js](./app.js) et [scenes.js](./scenes.js), les illustrations SVG originales dans [illustrations.mjs](./illustrations.mjs).
 
 La seconde version ajoute des filtres de prestations, des descriptions détaillées, des bénéfices et des exemples de besoins, des FAQ et des illustrations animées. Le logo source conserve sa forme ; sa colorimétrie est adaptée par des filtres CSS. Les animations respectent le mouvement réduit du système et peuvent être mises en pause depuis le pied de page.
 
@@ -30,13 +30,20 @@ node scripts/serve.mjs
 
 Ouvrir ensuite `http://127.0.0.1:4173/`. Le serveur local n’est accessible que depuis cet ordinateur. Le site livré est directement utilisable sur GitHub Pages à la racine du dépôt : aucune installation de dépendances ni commande de build n’est nécessaire pour l’hébergement.
 
-Vérifier les liens et ressources internes avec `node scripts/check-site.mjs`.
+Vérifier les liens, ressources et protections locales :
+
+```sh
+node scripts/check-site.mjs
+node scripts/check-security.mjs
+```
+
+Les scripts utilisent uniquement Node.js et ses modules natifs : aucune installation npm n’est nécessaire. Pour reprendre le projet sur le MacBook, suivre [la note de reprise](./docs/reprise-mac.md).
 
 ## Contact et éléments à confirmer
 
 Le formulaire prépare un email avec un lien `mailto:`. Le visiteur doit relire puis envoyer le message depuis sa messagerie ; aucun envoi serveur n’est réalisé par ce formulaire. Une prévisualisation et une copie du texte sont proposées si la messagerie ne s’ouvre pas.
 
-L’email `csauron.exelium@gmail.com`, le nom `EXELIUM CORP.`, le titulaire `EI SAURON CYRIL` et les trois intitulés d’activité sont confirmés par le titulaire. Le téléphone `+33 7 51 01 45 94` provient de l’ancienne page Contact et reste **à confirmer**. Avant publication, préciser la zone d’intervention, l’adresse et les identifiants administratifs applicables, puis compléter les informations d’hébergement dans [mentions-legales.html](./mentions-legales.html). Après modification des coordonnées, actualiser aussi cette page et la documentation.
+L’email `csauron.exelium@gmail.com`, le nom `EXELIUM CORP.`, le titulaire `EI SAURON CYRIL` et les trois intitulés d’activité sont confirmés par le titulaire. L’adresse et les identifiants administratifs rapprochés des sources le 9 décembre 2026 figurent dans [legal-data.mjs](./legal-data.mjs). Le téléphone `+33 7 51 01 45 94` provient de l’ancienne page Contact et reste **à confirmer**. Avant publication, préciser la zone d’intervention et compléter les éléments ouverts du [relevé juridique](./docs/conformite.md), notamment l’hébergement et le médiateur. Après modification des données, régénérer les pages et actualiser la documentation.
 
 ## Illustrations
 
@@ -46,7 +53,7 @@ Le logo est repris du site existant. Les trois photographies suivantes sont enre
 - [Outils de jardinage et terreau — espaces verts](https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=1400&q=85&fit=crop).
 - [Maison contemporaine — construction](https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1400&q=85&fit=crop).
 
-Cette préparation reste locale : aucun dépôt externe n’a été publié par ce travail.
+La sauvegarde des sources sur la branche Git de refonte est distincte de la publication du site. Les dossiers de travail et archives générées restent exclus du suivi Git ; la copie de la configuration locale Netlify est conservée dans [docs/netlify/_headers](./docs/netlify/_headers). Sa présence ne prouve pas qu’un site Netlify a été déployé.
 
 ## Vérifications et déploiement
 

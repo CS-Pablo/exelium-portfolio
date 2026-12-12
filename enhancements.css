@@ -240,7 +240,7 @@ body[data-sector="construction"] {
   overflow: hidden;
   min-width: 0;
 }
-.showcase-art svg {
+.showcase-art > .sector-illustration {
   display: block;
   width: 100%;
   height: auto;

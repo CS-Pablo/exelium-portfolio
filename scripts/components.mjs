@@ -3,14 +3,22 @@ import { photoMarkup } from './photos.mjs';
 
 const esc = (text) => String(text ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
+/** Rend `render(value)` sauf si la valeur est absente (null, undefined, '' ou tableau vide). */
+export function when(value, render) {
+  if (value === null || value === undefined || value === '') return '';
+  if (Array.isArray(value) && value.length === 0) return '';
+  return render(value);
+}
+
 const sceneTitles = {
   informatique: 'L’atelier numérique',
+  bois: 'Du bois à la bûche',
   'espaces-verts': 'Démontage d’un arbre',
   construction: 'Votre projet prend forme',
 };
 
 export function heroVisual(key) {
-  const scene = key === 'espaces-verts' ? treeDismantling() : illustration(key);
+  const scene = key === 'espaces-verts' || key === 'bois' ? treeDismantling() : illustration(key);
   return `<figure class="hero-scene tilt-card">
     <figcaption class="scene-topline"><span>${sceneTitles[key]}</span></figcaption>
     <div class="scene-canvas">${scene}</div>

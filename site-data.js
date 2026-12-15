@@ -3,9 +3,25 @@ window.EXELIUM_SITE = {
   brand: 'EXELIUM CORP.',
   owner: 'EI SAURON CYRIL',
   email: 'csauron.exelium@gmail.com',
+  home: {
+    title: 'Deux savoir-faire,<br><em>un interlocuteur.</em>',
+    lead: 'Prestations informatiques et bois de chauffage en Ille-et-Vilaine (35) : décrivez votre besoin, je reviens vers vous.',
+    entries: [
+      { key: 'informatique', audience: 'Pour les professionnels et indépendants', label: 'Informatique', text: 'Logiciels métier, automatisation et sites web adaptés à votre activité.', cta: 'Demander un devis' },
+      { key: 'bois', audience: 'Pour les particuliers et professionnels', label: 'Bois de chauffage', text: 'Bois de chauffage selon disponibilité : quantité, format de bûches et commune à préciser.', cta: 'Commander du bois' }
+    ]
+  },
+  about: { title: 'Qui suis-je', photo: null, text: null, zone: 'Ille-et-Vilaine (35)' },
   sectors: {
     informatique: {
       label: 'Informatique', short: 'Le numérique', icon: 'code', file: 'informatique.html',
+      tier: 'ready', cta: 'Demander un devis', price: null,
+      steps: [
+        { title: 'Vous décrivez votre besoin', text: 'Votre activité, les utilisateurs concernés et ce que vous souhaitez simplifier.', delay: null },
+        { title: 'Je vous propose une solution chiffrée', text: 'Une proposition adaptée à votre demande, avant de démarrer.', delay: null },
+        { title: 'On construit, vous validez à chaque étape', text: 'Le projet avance par étapes que vous validez.', delay: null }
+      ],
+      proofs: [], testimonials: [],
       fullName: 'Exelium Corp - Prestations Informatiques',
       title: 'Le numérique,<br><em>à votre mesure.</em>',
       description: 'Des outils adaptés à votre métier, des automatismes pensés pour vos usages et des sites web qui donnent une place claire à votre activité.',
@@ -84,12 +100,68 @@ window.EXELIUM_SITE = {
         }
       ]
     },
+    bois: {
+      label: 'Bois de chauffage', short: 'Le chauffage', icon: 'flame', file: 'bois-de-chauffage.html', accent: 'wood',
+      tier: 'ready', cta: 'Commander du bois', price: null,
+      steps: [
+        { title: 'Vous indiquez quantité et commune', text: 'Quantité recherchée, format de bûches et commune de livraison ou de retrait.', delay: null },
+        { title: 'Je confirme disponibilité et prix', text: 'Les essences, disponibilités et conditions sont confirmées lors de l’échange.', delay: null },
+        { title: 'Retrait ou livraison convenus', text: 'Les modalités de remise sont fixées ensemble avant la suite.', delay: null }
+      ],
+      proofs: [], testimonials: [],
+      fullName: 'Exelium Corp - Bois de chauffage',
+      title: 'Du bois pour<br><em>votre hiver.</em>',
+      description: 'Bois de chauffage selon disponibilité : indiquez la quantité, le format de bûches et votre commune pour recevoir une proposition adaptée.',
+      meta: 'Exelium Corp - Bois de chauffage : vente de bois de chauffage en Ille-et-Vilaine (35). Quantité, format de bûches et modalités de remise ou de livraison à confirmer.',
+      image: 'img/univers-espaces-verts.jpg', imageAlt: 'Outils de jardinage et terreau, avec une pelle verte',
+      imageTitle: 'Du bois, selon disponibilité.', imageText: 'Quantité · Format · Commune',
+      eyebrow: 'Du bois adapté à votre équipement',
+      serviceTitle: 'Votre bois de chauffage,<br>selon votre besoin.',
+      serviceIntro: 'Quantité, format de bûches et modalités de remise ou de livraison : à préciser ensemble.',
+      introText: 'Poêle, insert ou cheminée : le bon bois dépend de votre équipement et de la quantité souhaitée. Indiquez ces éléments et votre commune pour préparer une proposition.',
+      quote: 'Du bois de chauffage à commander ? Indiquez la quantité et votre commune.',
+      contactHint: 'Indiquez la quantité recherchée, le format de bûches et votre commune. Précisez si vous souhaitez un retrait ou une livraison.',
+      scope: 'Interventions en Ille-et-Vilaine (35), conditions à préciser ensemble',
+      showcase: {
+        eyebrow: 'Du bois, selon vos besoins',
+        title: 'Chaque équipement<br>a ses bûches.',
+        text: 'Le format de bûches et la quantité dépendent de votre équipement de chauffage. Ces informations permettent de préparer une proposition correspondant à votre usage et aux disponibilités du moment.',
+        points: ['Préciser la quantité et le format de bûches', 'Indiquer votre commune', 'Convenir du retrait ou de la livraison'],
+        photo: 'bois-empile'
+      },
+      faq: [
+        { question: 'Comment demander du bois de chauffage ?', answer: 'Précisez la quantité, le format de bûches recherché et votre commune. Les essences, disponibilités et modalités de remise ou de livraison sont à confirmer lors de l’échange.' }
+      ],
+      useCases: [
+        { title: 'Préparer la saison de chauffage', text: 'Un foyer souhaite connaître les possibilités de fourniture de bois correspondant au format accepté par son poêle.', photo: 'bois-de-chauffage' }
+      ],
+      services: [
+        {
+          id: 'chauffage', icon: 'flame', title: 'Bois de chauffage', category: 'Arbres & bois', photo: 'bois-de-chauffage',
+          text: 'Vente de bois de chauffage selon disponibilité : quantité, format de bûches, essences et modalités de remise ou de livraison à préciser ensemble.',
+          tags: ['Chauffage', 'Quantités sur demande'],
+          detail: 'Votre besoin en bois de chauffage se prépare selon votre équipement, le format de bûches recherché et la quantité souhaitée. Indiquez ces éléments ainsi que votre commune pour demander une proposition correspondant à votre usage et aux disponibilités du moment.\n\nLes essences, les caractéristiques du bois, les longueurs et les quantités proposées sont à confirmer lors de l’échange. Les modalités de remise ou de livraison, l’accès au lieu et les possibilités de déchargement sont également à convenir. Cette préparation permet de vérifier les éléments utiles avant toute décision, sans présumer du stock disponible.',
+          benefits: ['Format recherché clairement précisé', 'Disponibilités vérifiées lors de la demande', 'Remise ou livraison préparée'],
+          includes: ['Quantité et format de bûches recherchés', 'Essences et caractéristiques à confirmer', 'Disponibilités et proposition à convenir', 'Modalités de remise ou de livraison'],
+          audience: 'Particuliers et professionnels recherchant du bois pour un équipement de chauffage adapté.',
+          exemple: 'Exemple de besoin : un foyer souhaite connaître les possibilités de fourniture de bois correspondant au format accepté par son poêle.',
+          questions: ['Quelle quantité recherchez-vous ?', 'Quel format de bûches convient à votre équipement ?', 'Dans quelle commune se situe votre besoin ?']
+        }
+      ]
+    },
     'espaces-verts': {
       label: 'Espaces verts', short: 'Les extérieurs', icon: 'leaf', file: 'espaces-verts.html',
+      tier: 'secondary', cta: 'Demander un devis', price: null,
+      steps: [
+        { title: 'Vous nous parlez de votre projet.', text: 'Votre besoin, vos attentes, le lieu et les contraintes : quelques informations pour bien commencer.', delay: null },
+        { title: 'Nous en définissons les contours.', text: 'Nous précisons ensemble les prestations, le périmètre et les conditions de réalisation.', delay: null },
+        { title: 'Vous décidez sur une base concrète.', text: 'Une proposition adaptée à votre demande, pour convenir de la suite avant de démarrer.', delay: null }
+      ],
+      proofs: [], testimonials: [],
       fullName: 'Exelium Corp - Espaces Verts',
       title: 'Votre extérieur,<br><em>en pleine vie.</em>',
       description: 'Entretenir, aménager, valoriser. De vos arbres à votre potager, des interventions adaptées à votre terrain et à vos envies.',
-      meta: 'Exelium Corp - Espaces Verts : élagage, entretien de jardins, haies et pelouses, enlèvement et revalorisation du bois, bois de chauffage en Ille-et-Vilaine (35).',
+      meta: 'Exelium Corp - Espaces Verts : élagage, entretien de jardins, haies et pelouses, enlèvement et revalorisation du bois en Ille-et-Vilaine (35).',
       image: 'img/univers-espaces-verts.jpg', imageAlt: 'Outils de jardinage et terreau, avec une pelle verte',
       imageTitle: 'De l’attention, à chaque saison.', imageText: 'Entretien · Élagage · Aménagement',
       eyebrow: 'Des extérieurs qui vous ressemblent',
@@ -109,7 +181,6 @@ window.EXELIUM_SITE = {
       faq: [
         { question: 'Peut-on demander un entretien ponctuel ou régulier ?', answer: 'Les deux besoins peuvent être étudiés. Indiquez les espaces concernés, leur surface approximative et la fréquence souhaitée pour préciser les interventions et les conditions de suivi.' },
         { question: 'L’enlèvement du bois ou des déchets verts est-il compris ?', answer: 'L’enlèvement doit être précisé dans votre demande et dans le périmètre convenu. Le type de matière, le volume, son emplacement et les accès influencent les modalités à prévoir.' },
-        { question: 'Comment demander du bois de chauffage ?', answer: 'Précisez la quantité, le format de bûches recherché et votre commune. Les essences, disponibilités et modalités de remise ou de livraison sont à confirmer lors de l’échange.' },
         { question: 'Quelles informations envoyer pour un premier échange ?', answer: 'La commune, des photos, une estimation de la surface ou des volumes et une description des accès sont utiles. Ces éléments permettent de préparer la discussion sans remplacer l’étude des conditions d’intervention.' }
       ],
       useCases: [
@@ -141,17 +212,6 @@ window.EXELIUM_SITE = {
           questions: ['Quel type de bois souhaitez-vous faire enlever ?', 'Quel volume estimez-vous ?', 'Le bois est-il déjà coupé et accessible ?']
         },
         {
-          id: 'chauffage', icon: 'flame', title: 'Bois de chauffage', category: 'Arbres & bois', photo: 'bois-de-chauffage',
-          text: 'Vente de bois de chauffage selon disponibilité : quantité, format de bûches, essences et modalités de remise ou de livraison à préciser ensemble.',
-          tags: ['Chauffage', 'Quantités sur demande'],
-          detail: 'Votre besoin en bois de chauffage se prépare selon votre équipement, le format de bûches recherché et la quantité souhaitée. Indiquez ces éléments ainsi que votre commune pour demander une proposition correspondant à votre usage et aux disponibilités du moment.\n\nLes essences, les caractéristiques du bois, les longueurs et les quantités proposées sont à confirmer lors de l’échange. Les modalités de remise ou de livraison, l’accès au lieu et les possibilités de déchargement sont également à convenir. Cette préparation permet de vérifier les éléments utiles avant toute décision, sans présumer du stock disponible.',
-          benefits: ['Format recherché clairement précisé', 'Disponibilités vérifiées lors de la demande', 'Remise ou livraison préparée'],
-          includes: ['Quantité et format de bûches recherchés', 'Essences et caractéristiques à confirmer', 'Disponibilités et proposition à convenir', 'Modalités de remise ou de livraison'],
-          audience: 'Particuliers et professionnels recherchant du bois pour un équipement de chauffage adapté.',
-          exemple: 'Exemple de besoin : un foyer souhaite connaître les possibilités de fourniture de bois correspondant au format accepté par son poêle.',
-          questions: ['Quelle quantité recherchez-vous ?', 'Quel format de bûches convient à votre équipement ?', 'Dans quelle commune se situe votre besoin ?']
-        },
-        {
           id: 'entretien', icon: 'grass', title: 'Entretien & suivi', category: 'Entretien', photo: 'tonte',
           text: 'Tonte, taille de haies, débroussaillage et remise en état : des travaux ponctuels ou un suivi défini selon vos espaces et la fréquence souhaitée.',
           tags: ['Pelouses', 'Haies', 'Suivi'],
@@ -177,6 +237,13 @@ window.EXELIUM_SITE = {
     },
     construction: {
       label: 'Construction', short: 'Le bâti', icon: 'building', file: 'construction.html',
+      tier: 'secondary', cta: 'Demander un devis', price: null,
+      steps: [
+        { title: 'Vous nous parlez de votre projet.', text: 'Votre besoin, vos attentes, le lieu et les contraintes : quelques informations pour bien commencer.', delay: null },
+        { title: 'Nous en définissons les contours.', text: 'Nous précisons ensemble les prestations, le périmètre et les conditions de réalisation.', delay: null },
+        { title: 'Vous décidez sur une base concrète.', text: 'Une proposition adaptée à votre demande, pour convenir de la suite avant de démarrer.', delay: null }
+      ],
+      proofs: [], testimonials: [],
       fullName: 'Exelium Corp - Construction',
       title: 'Vos projets,<br><em>pierre après pierre.</em>',
       description: 'Du petit au gros œuvre, donnons une base concrète à vos projets. Chaque intervention est étudiée et chiffrée selon votre besoin.',

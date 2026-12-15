@@ -1,6 +1,6 @@
 export const contactSuccessPath = '/demande-recue.html';
 export const honeypotField = 'website';
-export const contactFormNames = ['contact-accueil', 'contact-informatique', 'contact-espaces-verts', 'contact-construction'];
+export const contactFormNames = ['contact-accueil', 'contact-informatique', 'contact-bois', 'contact-espaces-verts', 'contact-construction'];
 export const fieldLimits = { name: 100, email: 254, phone: 30, location: 100, service: 50, message: 3000 };
 
 export function contactConfirmation(brand) {
@@ -68,7 +68,7 @@ export async function validateContactPreview(request) {
     seen.add(name);
   }
   const required = ['name', 'email', 'message'];
-  if (['contact-espaces-verts', 'contact-construction'].includes(formName)) required.push('location');
+  if (['contact-bois', 'contact-espaces-verts', 'contact-construction'].includes(formName)) required.push('location');
   if (required.some(name => !fields.get(name)?.trim()) || !/^[^@\s]+@[^@\s]+$/.test(fields.get('email'))) return 422;
   return 303;
 }

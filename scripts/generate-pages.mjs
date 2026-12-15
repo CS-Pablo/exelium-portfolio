@@ -7,6 +7,9 @@ import { brandFilters } from './brand.mjs';
 import { securityMeta } from './security-policy.mjs';
 import { legalData } from '../legal-data.mjs';
 import { legalPage } from './legal-page.mjs';
+import { icon } from './pages/layout.mjs';
+import { homePage } from './pages/home.mjs';
+import { aboutPage } from './pages/about.mjs';
 import { contactConfirmation, contactSuccessPath, fieldLimits, honeypotField } from './contact.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -14,28 +17,6 @@ const sandbox = { window: {} };
 vm.runInNewContext(fs.readFileSync(path.join(root, 'site-data.js'), 'utf8'), sandbox);
 const site = sandbox.window.EXELIUM_SITE;
 const escape = (text) => String(text).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const paths = {
-  code: '<path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 16"/>',
-  leaf: '<path d="M20 3C10 2 3 6 4 13c1 7 13 9 16-10Z"/><path d="M3 21 15 9M9 15v-5m0 5h5"/>',
-  building: '<path d="M4 21V5l10-2v18M14 9h6v12M2 21h20M8 7v1m2 3v1m-2 3v1m9-3v1m0 3v1"/>',
-  layers: '<path d="m12 3 10 5-10 5L2 8l10-5Zm-9 10 9 5 9-5M3 18l9 5 9-5"/>',
-  chip: '<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 1v5m6-5v5M9 18v5m6-5v5M1 9h5m-5 6h5m12-6h5m-5 6h5"/><rect x="10" y="10" width="4" height="4" rx=".5"/>',
-  globe: '<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>',
-  sliders: '<path d="M4 3v7m0 4v7m8-18v11m0 4v3m8-18v3m0 4v11M1 10h6m2 4h6m2-8h6"/>',
-  tree: '<path d="m12 2-6 7h3l-5 7h6v6h4v-6h6l-5-7h3l-6-7Z"/>',
-  log: '<path d="m5 7 11-4c3-1 6 9 3 10L8 18"/><ellipse cx="6" cy="13" rx="4" ry="6" transform="rotate(-20 6 13)"/><path d="m8 8 9-3M10 15l7-3"/>',
-  flame: '<path d="M13 2c1 6-5 6-3 11 2 0 4-2 4-4 5 3 6 6 4 10-3 5-13 3-13-3 0-5 5-7 8-14Z"/>',
-  grass: '<path d="M3 21h18M7 21C7 12 3 9 3 9s9 2 9 12m0 0c0-11 5-18 5-18s-1 11-1 18m0 0c0-6 5-9 5-9v9"/>',
-  wall: '<path d="M3 4h18v16H3zM3 9h18M3 15h18M9 4v5m6 0v6m-6 0v5"/>',
-  ruler: '<path d="m3 17 14-14 4 4L7 21l-4-4Zm9-9 2 2m-5 1 2 2m-5 1 2 2"/>',
-  phone: '<path d="m8 3-4 1c-3 5 11 19 16 16l1-4-5-2-2 2-6-6 2-2-2-5Z"/>',
-  mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/>',
-  check: '<path d="m5 12 4 4L19 6"/>',
-  plus: '<path d="M12 5v14M5 12h14"/>',
-  close: '<path d="m6 6 12 12M6 18 18 6"/>',
-  menu: '<path d="M4 6h16M4 12h16M4 18h16"/>'
-};
-function icon(name, className = '') { return `<svg class="icon ${className}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name] || paths.layers}</svg>`; }
 function localBusinessJsonLd(key) {
   if (key !== 'espaces-verts') return '';
   const o = legalData.owner;
@@ -50,9 +31,9 @@ function localBusinessJsonLd(key) {
   };
   return `\n  <script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
 }
-function page(key, home = false) {
+function page(key) {
   const sector = site.sectors[key];
-  const title = home ? `${site.brand} — Informatique, espaces verts & construction` : sector.fullName;
+  const title = sector.fullName;
   return `<!doctype html>
 <html lang="fr">
 <head>
@@ -60,7 +41,7 @@ function page(key, home = false) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="${key === 'construction' ? '#17191d' : key === 'espaces-verts' ? '#112d23' : '#0b1c2d'}">
   <title>${escape(title)}</title>
-  <meta name="description" content="${escape(home ? 'EXELIUM CORP. — EI SAURON CYRIL. Informatique, espaces verts et construction : découvrez les prestations et échangeons sur votre projet.' : sector.meta)}">
+  <meta name="description" content="${escape(sector.meta)}">
   <meta property="og:title" content="${escape(title)}">
   <meta property="og:description" content="${escape(sector.meta)}">
   <meta property="og:type" content="website">
@@ -71,7 +52,7 @@ function page(key, home = false) {
   <link rel="stylesheet" href="refresh2027.css">
   <script src="site-data.js" defer></script>
   <script src="app.js" defer></script>
-  <script src="scenes.js" defer></script>${home ? '' : localBusinessJsonLd(key)}
+  <script src="scenes.js" defer></script>${localBusinessJsonLd(key)}
 </head>
 <body data-sector="${key}">
   <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -114,7 +95,7 @@ function page(key, home = false) {
     <section class="universes-section section-pad container" aria-labelledby="universes-title"><div class="section-heading" data-reveal><div><p class="eyebrow">Découvrez aussi</p><h2 id="universes-title">D’autres projets en tête ?</h2></div><p class="section-intro">Explorez les autres activités d’${site.brand}</p></div><div class="other-universes">${Object.entries(site.sectors).filter(([id]) => id !== key).map(([id,s]) => `<a class="universe-card universe-${id}" href="${s.file}" data-reveal><img class="universe-photo" src="${s.image}" width="1400" height="933" alt="" loading="lazy"><div class="universe-copy"><img class="universe-logo" data-logo-sector="${id}" src="img/logo.png" width="40" height="40" alt=""><span><small>Exelium Corp</small><strong>${s.label === 'Informatique' ? 'Prestations Informatiques' : s.label === 'Espaces verts' ? 'Espaces Verts' : s.label}</strong></span><span class="universe-discover">Découvrir</span></div></a>`).join('')}</div></section>
     ${faqSection(sector,icon)}
     <section id="contact" class="contact-section section-pad" aria-labelledby="contact-title"><div class="container contact-layout"><div class="contact-copy"><p class="eyebrow">Et si on en parlait ?</p><h2 id="contact-title">Votre projet<br><em>commence ici.</em></h2><p class="contact-lead">${sector.quote}</p><p>Quelques lignes suffisent pour ouvrir la discussion.</p><div class="contact-methods"><a href="tel:${legalData.contact.phoneHref}">${icon('phone')}<span><small>Appelez-nous</small><strong>${legalData.contact.phone}</strong></span></a><a href="mailto:${site.email}">${icon('mail')}<span><small>Écrivez-nous</small><strong>${site.email}</strong></span></a></div></div>
-      <form id="quote-form" class="contact-form" name="contact-${home ? 'accueil' : key}" method="post" action="${contactSuccessPath}" data-netlify="true" netlify-honeypot="${honeypotField}" aria-describedby="quote-privacy">
+      <form id="quote-form" class="contact-form" name="contact-${key}" method="post" action="${contactSuccessPath}" data-netlify="true" netlify-honeypot="${honeypotField}" aria-describedby="quote-privacy">
         <div class="form-title">
           <span class="activity-badge">${icon(sector.icon)} ${escape(sector.label)}</span>
           <h3>Parlez-nous de votre projet</h3>
@@ -149,7 +130,8 @@ function page(key, home = false) {
 function protectPage(html, allowContact = false) {
   return html.replace(/\s*<meta\s+http-equiv="Content-Security-Policy"[^>]*>/gi, '').replace(/\s*<meta\s+name="referrer"[^>]*>/gi, '').replace(/\s*<svg class="logo-filter-defs"[\s\S]*?<\/svg>/g, '').replace('<meta charset="utf-8">', `<meta charset="utf-8">\n${securityMeta({ allowContact })}`).replace(/(<body[^>]*>)/, `$1\n${brandFilters()}`).replace(/^[\t ]+$/gm, "");
 }
-fs.writeFileSync(path.join(root, 'index.html'), protectPage(page('informatique', true), true));
+fs.writeFileSync(path.join(root, 'index.html'), protectPage(homePage(site), true));
+fs.writeFileSync(path.join(root, 'qui-suis-je.html'), protectPage(aboutPage(site)));
 for (const [key, s] of Object.entries(site.sectors)) fs.writeFileSync(path.join(root, s.file), protectPage(page(key), true));
 fs.writeFileSync(path.join(root, contactSuccessPath.slice(1)), protectPage(contactConfirmation(escape(site.brand))));
 fs.writeFileSync(path.join(root, 'mentions-legales.html'), protectPage(legalPage(site)));

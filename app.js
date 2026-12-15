@@ -85,7 +85,7 @@
           entries.forEach((entry) => {
             if (entry.isIntersecting) reveal(entry.target);
           });
-        }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
+        }, { threshold: 0, rootMargin: '0px 0px 80px 0px' });
       }
       revealElements.forEach((element) => {
         if (!element.classList.contains('is-visible')) revealObserver.observe(element);

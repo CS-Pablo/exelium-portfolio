@@ -36,6 +36,20 @@ const paths = {
   menu: '<path d="M4 6h16M4 12h16M4 18h16"/>'
 };
 function icon(name, className = '') { return `<svg class="icon ${className}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name] || paths.layers}</svg>`; }
+function localBusinessJsonLd(key) {
+  if (key !== 'espaces-verts') return '';
+  const o = legalData.owner;
+  const data = {
+    '@context': 'https://schema.org', '@type': 'LocalBusiness',
+    name: site.sectors[key].fullName, legalName: o.displayName, description: site.sectors[key].meta,
+    url: 'https://exe-porfolio.netlify.app/espaces-verts', image: 'https://exe-porfolio.netlify.app/img/univers-espaces-verts.jpg',
+    email: legalData.contact.email, telephone: legalData.contact.phoneHref,
+    address: { '@type': 'PostalAddress', streetAddress: '53 quai de la Prévalaye', postalCode: '35000', addressLocality: 'Rennes', addressCountry: 'FR' },
+    areaServed: { '@type': 'AdministrativeArea', name: 'Ille-et-Vilaine' },
+    identifier: { '@type': 'PropertyValue', propertyID: 'SIRET', value: o.headOfficeSiret }
+  };
+  return `\n  <script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
+}
 function page(key, home = false) {
   const sector = site.sectors[key];
   const title = home ? `${site.brand} — Informatique, espaces verts & construction` : sector.fullName;
@@ -57,7 +71,7 @@ function page(key, home = false) {
   <link rel="stylesheet" href="refresh2027.css">
   <script src="site-data.js" defer></script>
   <script src="app.js" defer></script>
-  <script src="scenes.js" defer></script>
+  <script src="scenes.js" defer></script>${home ? '' : localBusinessJsonLd(key)}
 </head>
 <body data-sector="${key}">
   <a class="skip-link" href="#contenu">Aller au contenu</a>

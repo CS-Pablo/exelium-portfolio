@@ -89,7 +89,7 @@ window.EXELIUM_SITE = {
       fullName: 'Exelium Corp - Espaces Verts',
       title: 'Votre extérieur,<br><em>en pleine vie.</em>',
       description: 'Entretenir, aménager, valoriser. De vos arbres à votre potager, des interventions adaptées à votre terrain et à vos envies.',
-      meta: 'Exelium Corp - Espaces Verts : élagage, entretien de jardins, haies et pelouses, enlèvement et revalorisation du bois, bois de chauffage et maçonneries extérieures.',
+      meta: 'Exelium Corp - Espaces Verts : élagage, entretien de jardins, haies et pelouses, enlèvement et revalorisation du bois, bois de chauffage en Ille-et-Vilaine (35).',
       image: 'img/univers-espaces-verts.jpg', imageAlt: 'Outils de jardinage et terreau, avec une pelle verte',
       imageTitle: 'De l’attention, à chaque saison.', imageText: 'Entretien · Élagage · Aménagement',
       eyebrow: 'Des extérieurs qui vous ressemblent',
@@ -97,8 +97,8 @@ window.EXELIUM_SITE = {
       serviceIntro: 'Une intervention ponctuelle ou un suivi dans le temps, selon les besoins de votre extérieur.',
       introText: 'Un extérieur demande des interventions différentes selon la saison, son état et l’usage que vous en faites. Arbres, pelouse, haies, bois ou potager : décrivez les espaces concernés pour préparer une demande adaptée à votre terrain.',
       quote: 'Un jardin à entretenir, du bois à valoriser ou un extérieur à repenser ?',
-      contactHint: 'Précisez la commune, la surface ou les quantités estimées, ainsi que l’accès au terrain.',
-      scope: 'Lieu et conditions d’intervention à préciser ensemble',
+      contactHint: 'Interventions en Ille-et-Vilaine. Précisez la commune, la surface ou les quantités estimées, ainsi que l’accès au terrain.',
+      scope: 'Interventions en Ille-et-Vilaine (35), conditions à préciser ensemble',
       showcase: {
         eyebrow: 'Du terrain à la demande',
         title: 'Chaque extérieur<br>a ses besoins.',
@@ -172,17 +172,6 @@ window.EXELIUM_SITE = {
           audience: 'Particuliers et professionnels disposant d’un jardin ou d’un potager à préparer, reprendre ou entretenir.',
           exemple: 'Exemple de besoin : un espace de potager n’est plus entretenu et son propriétaire souhaite préparer sa reprise avant de définir un suivi.',
           questions: ['Quel est votre projet pour cet espace ?', 'Quelle est la surface concernée ?', 'Quel entretien ou suivi souhaitez-vous ?']
-        },
-        {
-          id: 'maconnerie', icon: 'wall', title: 'Maçonneries extérieures', category: 'Aménagement', photo: 'muret-jardin',
-          text: 'Création ou reprise d’ouvrages maçonnés pour accompagner vos extérieurs, avec dimensions, usage et contraintes du terrain à étudier sur devis.',
-          tags: ['Aménagement', 'Maçonnerie', 'Sur devis'],
-          detail: 'Un aménagement extérieur peut nécessiter un ouvrage maçonné pour organiser un espace, reprendre un élément existant ou accompagner un nouvel usage du jardin. Nous partons de votre idée et de l’emplacement concerné pour en comprendre les dimensions, les usages et les contraintes.\n\nL’état du terrain, les abords et les accès permettent de préparer l’étude du projet. Les travaux, les matériaux et les préparations nécessaires restent à préciser selon la situation rencontrée. Des photos ou un croquis facilitent la discussion ; le périmètre de la prestation et ses conditions sont définis sur devis.',
-          benefits: ['Aménagement relié à votre usage', 'Dimensions et contraintes clarifiées', 'Travaux définis sur devis'],
-          includes: ['Étude de l’ouvrage ou de la reprise', 'Repérage des dimensions et des accès', 'Matériaux et préparations à préciser', 'Périmètre des travaux sur devis'],
-          audience: 'Particuliers et professionnels ayant un projet de maçonnerie lié à l’aménagement de leurs extérieurs.',
-          exemple: 'Exemple de besoin : un propriétaire souhaite reprendre un élément maçonné de son jardin et préciser les travaux nécessaires à partir de photos et d’un croquis.',
-          questions: ['Quel ouvrage ou aménagement envisagez-vous ?', 'Quelles sont les dimensions approximatives ?', 'Avez-vous des photos, un croquis ou des contraintes à signaler ?']
         }
       ]
     },

@@ -67,7 +67,7 @@ export function legalPage(site, data = legalData) {
     <p class="eyebrow">Informations du site</p>
     <h1>Informations légales<br><em>&amp; confidentialité.</em></h1>
     <p>Dernière vérification des éléments indiqués : <time datetime="${esc(data.updatedAt)}">${esc(data.updatedLabel)}</time>.</p>
-    ${draft ? `<aside class="legal-notice" aria-label="État de cette version"><p><strong>Version de travail — informations à compléter avant publication.</strong> L’identité a été rapprochée des sources citées. La médiation, les modalités de conservation et les éléments signalés ci-dessous restent à renseigner. Cette page ne permet pas de revendiquer une conformité complète en l’état.</p></aside>` : ''}
+    ${draft ? `<aside class="legal-notice" aria-label="État de cette version"><p><strong>Mise à jour en cours.</strong> L’identité de l’entreprise a été rapprochée des registres officiels cités. La désignation du médiateur de la consommation et quelques points signalés ci-dessous sont en cours de finalisation.</p></aside>` : ''}
     <nav aria-label="Sommaire des informations légales"><ul>
       <li><a href="#editeur">Éditeur et coordonnées</a></li><li><a href="#hebergement">Hébergement</a></li><li><a href="#prestations-legales">Présentation des prestations</a></li><li><a href="#donnees-personnelles">Données personnelles</a></li><li><a href="#cookies">Cookies et navigation</a></li><li><a href="#mediation">Réclamations et médiation</a></li><li><a href="#sources">Sources et vérifications</a></li><li><a href="#credits-photo">Crédits photos</a></li>
     </ul></nav>

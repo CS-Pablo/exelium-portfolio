@@ -113,7 +113,7 @@ window.EXELIUM_SITE = {
       title: 'Du bois pour<br><em>votre hiver.</em>',
       description: 'Bois de chauffage selon disponibilité : indiquez la quantité, le format de bûches et votre commune pour recevoir une proposition adaptée.',
       meta: 'Exelium Corp - Bois de chauffage : vente de bois de chauffage en Ille-et-Vilaine (35). Quantité, format de bûches et modalités de remise ou de livraison à confirmer.',
-      image: 'img/univers-espaces-verts.jpg', imageAlt: 'Outils de jardinage et terreau, avec une pelle verte',
+      image: 'img/photo-bois-empile-1200.webp', imageAlt: 'Rondins de bois empilés',
       imageTitle: 'Du bois, selon disponibilité.', imageText: 'Quantité · Format · Commune',
       eyebrow: 'Du bois adapté à votre équipement',
       serviceTitle: 'Votre bois de chauffage,<br>selon votre besoin.',

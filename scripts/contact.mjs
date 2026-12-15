@@ -1,7 +1,7 @@
 export const contactSuccessPath = '/demande-recue.html';
 export const honeypotField = 'website';
 export const contactFormNames = ['contact-accueil', 'contact-informatique', 'contact-bois', 'contact-espaces-verts', 'contact-construction'];
-export const fieldLimits = { name: 100, email: 254, phone: 30, location: 100, service: 50, message: 3000 };
+export const fieldLimits = { name: 100, company: 100, email: 254, phone: 30, location: 100, service: 50, message: 3000 };
 
 export function contactConfirmation(brand) {
   return `<!doctype html>

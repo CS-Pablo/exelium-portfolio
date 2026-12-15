@@ -10,6 +10,7 @@ import { legalPage } from './legal-page.mjs';
 import { icon } from './pages/layout.mjs';
 import { homePage } from './pages/home.mjs';
 import { aboutPage } from './pages/about.mjs';
+import { offerPage } from './pages/offer.mjs';
 import { contactConfirmation, contactSuccessPath, fieldLimits, honeypotField } from './contact.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -132,7 +133,7 @@ function protectPage(html, allowContact = false) {
 }
 fs.writeFileSync(path.join(root, 'index.html'), protectPage(homePage(site), true));
 fs.writeFileSync(path.join(root, 'qui-suis-je.html'), protectPage(aboutPage(site)));
-for (const [key, s] of Object.entries(site.sectors)) fs.writeFileSync(path.join(root, s.file), protectPage(page(key), true));
+for (const [key, s] of Object.entries(site.sectors)) fs.writeFileSync(path.join(root, s.file), protectPage(s.tier === 'ready' ? offerPage(site, key) : page(key), true));
 fs.writeFileSync(path.join(root, contactSuccessPath.slice(1)), protectPage(contactConfirmation(escape(site.brand))));
 fs.writeFileSync(path.join(root, 'mentions-legales.html'), protectPage(legalPage(site)));
 for (const name of ['home.html','services.html','about.html','contact.html','web.html','development.html','security.html','consulting.html']) {

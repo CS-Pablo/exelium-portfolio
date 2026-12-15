@@ -1,7 +1,6 @@
 import { layout, esc, icon } from './layout.mjs';
-import { when } from '../components.mjs';
+import { when, shortForm } from '../components.mjs';
 import { legalData } from '../../legal-data.mjs';
-import { contactSuccessPath, fieldLimits, honeypotField } from '../contact.mjs';
 
 const audiences = { informatique: 'Entreprise', bois: 'Particulier' };
 const entryIcons = { informatique: 'code', bois: 'flame' };
@@ -28,28 +27,12 @@ function otherActivities(site) {
 function contactSection(site) {
   const ready = Object.values(site.sectors).filter(s => s.tier === 'ready');
   return `<section id="contact" class="contact-section section-pad" aria-labelledby="contact-title"><div class="container contact-layout"><div class="contact-copy"><p class="eyebrow">Parlons de votre besoin</p><h2 id="contact-title">Un message suffit<br><em>pour commencer.</em></h2><div class="contact-methods"><a href="tel:${legalData.contact.phoneHref}">${icon('phone')}<span><small>Appelez</small><strong>${legalData.contact.phone}</strong></span></a><a href="mailto:${site.email}">${icon('mail')}<span><small>Écrivez</small><strong>${site.email}</strong></span></a></div></div>
-      <form id="quote-form" class="contact-form" name="contact-accueil" method="post" action="${contactSuccessPath}" data-netlify="true" netlify-honeypot="${honeypotField}" aria-describedby="quote-privacy">
-        <div class="form-title"><h3>Décrivez votre besoin</h3></div>
-        <p class="contact-preview-note" data-contact-preview hidden>Aperçu local. Aucun message ne sera transmis.</p>
-        <div hidden><label>Laisser ce champ vide <input name="${honeypotField}" tabindex="-1" autocomplete="off"></label></div>
-        <div class="form-row">
-          <div class="field"><label for="name">Nom <span>(requis)</span></label><input id="name" name="name" autocomplete="name" required maxlength="${fieldLimits.name}" placeholder="Prénom et nom"></div>
-          <div class="field"><label for="email">Adresse email <span>(requise)</span></label><input id="email" name="email" type="email" autocomplete="email" required maxlength="${fieldLimits.email}" placeholder="vous@exemple.fr"></div>
-        </div>
-        <div class="form-row">
-          <div class="field"><label for="phone">Téléphone <span>(facultatif)</span></label><input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="${fieldLimits.phone}"></div>
-          <div class="field"><label for="location">Commune <span>(facultative)</span></label><input id="location" name="location" autocomplete="address-level2" maxlength="${fieldLimits.location}"></div>
-        </div>
-        <div class="field"><label for="service">Votre besoin concerne</label><select id="service" name="service"><option value="">À définir ensemble</option>${ready.map(s => `<option value="${esc(s.label)}">${esc(s.label)}</option>`).join('')}</select></div>
-        <div class="field">
-          <label for="message">Votre demande <span>(requise)</span></label>
-          <textarea id="message" name="message" rows="5" required maxlength="${fieldLimits.message}" placeholder="Expliquez votre besoin en quelques lignes." aria-describedby="message-limit"></textarea>
-          <p class="field-hint" id="message-limit">${fieldLimits.message.toLocaleString('fr-FR')} caractères maximum</p>
-        </div>
-        <p class="form-explanation" id="quote-privacy">Les informations sont transmises à Exelium Corp via Netlify pour répondre à votre demande. <a href="mentions-legales.html#donnees-personnelles">Confidentialité et exercice de vos droits</a>.</p>
-        <button class="button button-primary form-submit" type="submit">${icon('mail')} <span>Envoyer ma demande</span></button>
-        <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
-      </form>
+      ${shortForm({ name: 'contact-accueil', title: 'Décrivez votre besoin', fields: [
+        [{ name: 'name', label: 'Nom', required: true, autocomplete: 'name', placeholder: 'Prénom et nom' }, { name: 'email', label: 'Adresse email', required: true, type: 'email', autocomplete: 'email', placeholder: 'vous@exemple.fr' }],
+        [{ name: 'phone', label: 'Téléphone', type: 'tel', autocomplete: 'tel' }, { name: 'location', label: 'Commune', autocomplete: 'address-level2' }],
+        { name: 'service', label: 'Votre besoin concerne', options: ready.map(s => ({ value: s.label, label: s.label })) },
+        { name: 'message', label: 'Votre demande', required: true, type: 'textarea', placeholder: 'Expliquez votre besoin en quelques lignes.' },
+      ] })}
     </div></section>`;
 }
 

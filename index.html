@@ -72,20 +72,10 @@
         <div class="form-title"><h3>Décrivez votre besoin</h3></div>
         <p class="contact-preview-note" data-contact-preview hidden>Aperçu local. Aucun message ne sera transmis.</p>
         <div hidden><label>Laisser ce champ vide <input name="website" tabindex="-1" autocomplete="off"></label></div>
-        <div class="form-row">
-          <div class="field"><label for="name">Nom <span>(requis)</span></label><input id="name" name="name" autocomplete="name" required maxlength="100" placeholder="Prénom et nom"></div>
-          <div class="field"><label for="email">Adresse email <span>(requise)</span></label><input id="email" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="vous@exemple.fr"></div>
-        </div>
-        <div class="form-row">
-          <div class="field"><label for="phone">Téléphone <span>(facultatif)</span></label><input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="30"></div>
-          <div class="field"><label for="location">Commune <span>(facultative)</span></label><input id="location" name="location" autocomplete="address-level2" maxlength="100"></div>
-        </div>
+        <div class="form-row"><div class="field"><label for="name">Nom <span>(requis)</span></label><input id="name" name="name" autocomplete="name" required maxlength="100" placeholder="Prénom et nom"></div><div class="field"><label for="email">Adresse email <span>(requis)</span></label><input id="email" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="vous@exemple.fr"></div></div>
+        <div class="form-row"><div class="field"><label for="phone">Téléphone <span>(facultatif)</span></label><input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="30"></div><div class="field"><label for="location">Commune <span>(facultatif)</span></label><input id="location" name="location" autocomplete="address-level2" maxlength="100"></div></div>
         <div class="field"><label for="service">Votre besoin concerne</label><select id="service" name="service"><option value="">À définir ensemble</option><option value="Informatique">Informatique</option><option value="Bois de chauffage">Bois de chauffage</option></select></div>
-        <div class="field">
-          <label for="message">Votre demande <span>(requise)</span></label>
-          <textarea id="message" name="message" rows="5" required maxlength="3000" placeholder="Expliquez votre besoin en quelques lignes." aria-describedby="message-limit"></textarea>
-          <p class="field-hint" id="message-limit">3 000 caractères maximum</p>
-        </div>
+        <div class="field"><label for="message">Votre demande <span>(requis)</span></label><textarea id="message" name="message" rows="5" required maxlength="3000" placeholder="Expliquez votre besoin en quelques lignes." aria-describedby="message-limit"></textarea><p class="field-hint" id="message-limit">3 000 caractères maximum</p></div>
         <p class="form-explanation" id="quote-privacy">Les informations sont transmises à Exelium Corp via Netlify pour répondre à votre demande. <a href="mentions-legales.html#donnees-personnelles">Confidentialité et exercice de vos droits</a>.</p>
         <button class="button button-primary form-submit" type="submit"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg> <span>Envoyer ma demande</span></button>
         <p id="form-status" class="form-status" role="status" aria-live="polite"></p>

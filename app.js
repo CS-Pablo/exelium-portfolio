@@ -346,4 +346,13 @@
     submitButton.removeAttribute('aria-busy');
     status.textContent = '';
   });
+
+  // La barre d'actions mobile s'efface dès que le formulaire de contact est visible.
+  const stickyBar = document.querySelector('.sticky-actions');
+  const contactSection = document.getElementById('contact');
+  if (stickyBar && contactSection && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      stickyBar.classList.toggle('is-hidden', entry.isIntersecting);
+    }).observe(contactSection);
+  }
 })();

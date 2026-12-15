@@ -98,6 +98,8 @@ check('Toutes les pages possèdent la CSP et la politique referrer avant leurs r
     assert.ok(!/<(?:iframe|object|embed)\b/i.test(html), `${name} : contenu embarqué inattendu`);
     for (const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
       const attrs = attributes(match[1]);
+      // Bloc de données schema.org : non exécuté par le navigateur, JSON valide exigé.
+      if (attrs.type === 'application/ld+json' && !attrs.src) { JSON.parse(match[2]); continue; }
       assert.ok(attrs.src, `${name} : script en ligne interdit`);
       assert.equal(match[2].trim(), '', `${name} : contenu de script en ligne`);
       localResource(attrs.src, name);

@@ -1,7 +1,7 @@
 /* Données légales de travail. Ne compléter les valeurs nulles qu’avec des éléments vérifiés. */
 export const legalData = {
-  updatedAt: '2026-12-12',
-  updatedLabel: '12 décembre 2026',
+  updatedAt: '2026-12-15',
+  updatedLabel: '15 décembre 2026',
   status: 'draft',
   owner: {
     displayName: 'EI SAURON CYRIL',
@@ -53,7 +53,7 @@ export const legalData = {
   // Forme attendue après désignation effective : { name, address, website, scope }.
   mediator: null,
   retention: {
-    contactRequests: null,
+    contactRequests: 'Les demandes reçues par le formulaire ou par email sont conservées 3 ans à compter du dernier échange avec vous, puis supprimées. Si une prestation est conclue, les documents contractuels et comptables suivent leurs propres durées légales. Vous pouvez demander la suppression de votre demande à tout moment.',
     contractsAndInvoices: null,
     technicalLogs: null
   },

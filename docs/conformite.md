@@ -61,7 +61,7 @@ Le contenu préparé indique le responsable du traitement, le but des demandes e
 
 Les points suivants restent à établir dans les pratiques effectives :
 
-- **Conservation** : définir la durée ou les critères de conservation des demandes, messages et pièces jointes ; documenter la suppression, les sauvegardes et, s’il y a lieu, les archives. Ne pas inventer une conservation de trois ans ou prétendre qu’une règle est appliquée sans vérification.
+- **Conservation** : durée choisie par le titulaire le 15 décembre 2026 : 3 ans à compter du dernier échange pour les demandes de contact (recommandation CNIL pour les prospects), suppression anticipée sur demande. À appliquer effectivement dans Netlify Forms, Gmail et les exports ; documenter les sauvegardes éventuelles.
 - **Gmail / Google** : confirmer le type de compte utilisé, les conditions contractuelles adaptées, la gestion des accès et les éventuels transferts hors Espace économique européen avec leurs garanties. L’adresse Gmail confirme le service destinataire, pas une localisation exclusive en France ou dans l’Union européenne.
 - **Destinataires** : identifier toutes les personnes et tous les prestataires ayant effectivement accès aux demandes, y compris les outils de gestion ou d’assistance utilisés après réception, s’il en existe.
 - **Hébergement** : documenter les journaux techniques, leurs finalités, leurs bases légales, leurs durées et leurs destinataires après le choix du prestataire. Les demandes transmises et les journaux techniques suivent des règles de conservation distinctes.

@@ -48,7 +48,7 @@ test('hero-scenes-on-home-and-offers', () => {
     const html = readPage(name);
     assert.match(html, /<figure class="hero-scene tilt-card" data-scene>/, name);
     assert.match(html, new RegExp(`class="sector-illustration illustration-${scene}"[^>]*aria-hidden="true"`), name);
-    assert.match(html, /class="offer-card tilt-card" data-reveal/, name);
+    assert.match(html, /class="offer-card photo-card tilt-card"[^>]*data-reveal/, name);
   }
 });
 

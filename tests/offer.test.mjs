@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { readPage, root } from './helpers.mjs';
+import { readPage, root, loadSite } from './helpers.mjs';
+import { photos } from '../scripts/photos.mjs';
 import { priceBlock } from '../scripts/components.mjs';
 
 const pages = ['informatique.html', 'bois-de-chauffage.html'];
@@ -65,4 +66,34 @@ test('bois-photo-alt', () => {
 
 test('no-null-leak-offer', () => {
   for (const name of pages) assert.doesNotMatch(readPage(name), /\bnull\b|\bundefined\b/);
+});
+
+const photoCards = (html) => [...html.matchAll(/<li class="offer-card photo-card[^"]*"[\s\S]*?<\/li>\s*(?=<li class="offer-card|<\/ul>)/g)].map(m => m[0]);
+
+test('offer-photo-cards', () => {
+  const site = loadSite();
+  for (const [name, key] of [['informatique.html', 'informatique'], ['bois-de-chauffage.html', 'bois'], ['espaces-verts.html', 'espaces-verts'], ['construction.html', 'construction']]) {
+    const html = readPage(name);
+    const cards = photoCards(html);
+    assert.ok(cards.length >= site.sectors[key].services.length, `${name} : ${cards.length} cartes`);
+    assert.ok(cards.length >= 2, `${name} : une carte seule`);
+    for (const card of cards) {
+      const img = card.match(/<img\b[^>]*>/);
+      assert.ok(img, `${name} : carte sans photo`);
+      const alt = img[0].match(/alt="([^"]*)"/)?.[1];
+      assert.ok(alt && alt.length > 8, `${name} : alt manquant`);
+      assert.ok(Object.values(photos).some(p => p.alt === alt), `${name} : alt hors de photos.mjs`);
+    }
+    for (const s of site.sectors[key].services) {
+      assert.ok(html.includes(`data-service="${s.id}"`), `${name} : détail ${s.id}`);
+      assert.ok(html.includes(`data-photo="${s.photo}"`), `${name} : photo ${s.photo}`);
+    }
+    assert.match(html, /<dialog id="service-dialog" class="service-dialog" aria-labelledby="dialog-title">/, name);
+  }
+});
+
+test('bois-card-not-alone', () => {
+  const html = readPage('bois-de-chauffage.html');
+  assert.match(html, /class="offer-list photo-grid photo-grid-2"/);
+  assert.match(html, /data-photo="bois-empile"/);
 });

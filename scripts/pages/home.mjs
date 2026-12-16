@@ -1,6 +1,7 @@
 import { layout, esc, icon } from './layout.mjs';
 import { when, contactSection, heroAmbience, cardScene } from '../components.mjs';
 import { legalData } from '../../legal-data.mjs';
+import { photoMarkup } from '../photos.mjs';
 
 const audiences = { informatique: 'Entreprise', bois: 'Particulier' };
 const entryIcons = { informatique: 'code', bois: 'flame' };
@@ -16,6 +17,19 @@ function entryCard(entry, sector) {
         <span class="entry-cta">${esc(entry.cta)}${icon('plus')}</span>
         </span>
       </a>`;
+}
+
+const heroPhotos = { informatique: 'logiciel-metier', bois: 'bois-de-chauffage' };
+
+/** Visuel du héros : une photo encadrée par activité, au cadre des cartes d'entrée. */
+function heroVisual(site) {
+  const frames = site.home.entries.filter(e => heroPhotos[e.key]).map((e, i) => `<figure class="home-frame home-frame-${esc(e.key)} tilt-card">
+          <div class="home-frame-photo">${photoMarkup(heroPhotos[e.key], i === 0 ? '(max-width: 767px) 60vw, 440px' : '(max-width: 767px) 45vw, 300px', { eager: true })}</div>
+          <figcaption><span class="home-frame-icon">${icon(entryIcons[e.key] || 'layers')}</span>${esc(e.label)}</figcaption>
+        </figure>`);
+  return when(frames, list => `<div class="hero-visual home-visual">
+        ${list.join('\n        ')}
+      </div>`);
 }
 
 function otherActivities(site) {
@@ -46,6 +60,7 @@ export function homePage(site, jsonLd = '') {
         <h1 id="hero-title">Des outils numériques pour les pros. Du bois de chauffage pour chez vous.</h1>
         <p class="hero-description">Un seul interlocuteur, basé à Rennes, en Ille-et-Vilaine.</p>
       </div>
+      ${heroVisual(site)}
     </section>
     <section class="entry-section container" aria-label="Choisir une activité">
       <div class="entry-grid">

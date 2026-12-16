@@ -264,7 +264,7 @@
 
         dialogTitle.textContent = service.title;
         if (dialogPhoto) {
-          const cardPhoto = trigger.closest('.service-card')?.querySelector('.editorial-photo');
+          const cardPhoto = trigger.closest('.service-card, .photo-card')?.querySelector('.editorial-photo');
           const photo = cardPhoto?.cloneNode();
           dialogPhoto.hidden = !photo;
           if (photo) {

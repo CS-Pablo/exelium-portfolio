@@ -1,13 +1,14 @@
 import { layout, esc } from './layout.mjs';
-import { stepsBlock, faqSection, contactSection, heroAmbience, heroScene } from '../components.mjs';
+import { stepsBlock, faqSection, contactSection, heroAmbience, heroScene, serviceGrid, serviceDialog } from '../components.mjs';
 
 const formTitles = { 'espaces-verts': 'Décrivez votre extérieur', construction: 'Décrivez votre projet' };
 
 function prestationsSection(sector) {
   return `<section id="prestations" class="offer-section section-pad container" aria-labelledby="services-title">
       <h2 id="services-title" data-reveal>Prestations</h2>
-      <ul class="offer-list">${sector.services.map(s => `<li class="offer-card tilt-card" data-reveal><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></li>`).join('')}</ul>
-    </section>`;
+      ${serviceGrid(sector)}
+    </section>
+    ${serviceDialog(sector)}`;
 }
 
 function secondaryContact(site, sector, key) {

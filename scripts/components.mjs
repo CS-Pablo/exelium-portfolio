@@ -1,5 +1,6 @@
 import { icon as pageIcon } from './pages/layout.mjs';
 import { illustration } from './illustrations.mjs';
+import { photoMarkup } from './photos.mjs';
 import { legalData } from '../legal-data.mjs';
 import { contactSuccessPath, fieldLimits, honeypotField } from './contact.mjs';
 
@@ -35,6 +36,58 @@ export function heroScene(key) {
 /** Même illustration, sans cadre ni légende, pour une carte (dans un lien). */
 export function cardScene(key) {
   return `<span class="card-scene scene-canvas" data-scene aria-hidden="true">${illustration(key)}</span>`;
+}
+
+const plain = (html) => String(html ?? '').replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+const checkList = (items, cls) => when(items, list => `<ul class="${cls}">${list.map(t => `<li>${pageIcon('check')}<span>${esc(t)}</span></li>`).join('')}</ul>`);
+const cardSizes = { 1: '(max-width: 900px) calc(100vw - 40px), 570px', 2: '(max-width: 900px) calc(100vw - 40px), 570px', 3: '(max-width: 900px) calc(100vw - 40px), 380px' };
+
+/**
+ * Carte photo d'une prestation (reprise de l'ancien site) : photo, catégorie, texte, bénéfices,
+ * exemples et bouton vers la fenêtre de détail (#service-dialog, rempli par app.js depuis site-data.js).
+ * Sans JavaScript, le lien mène au formulaire de contact.
+ */
+export function serviceCard(service, columns = 2) {
+  return `<li class="offer-card photo-card tilt-card" data-category="${esc(service.category)}" data-reveal>
+        <div class="photo-card-media" data-photo="${esc(service.photo)}">${photoMarkup(service.photo, cardSizes[columns] || cardSizes[2])}</div>
+        <div class="photo-card-content">
+          <p class="service-category">${esc(service.category)}</p>
+          <h3>${esc(service.title)}</h3>
+          <p>${esc(service.text)}</p>
+          ${checkList(service.benefits, 'service-benefits')}
+          ${when(service.tags, tags => `<ul class="tags" aria-label="Exemples de besoins">${tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul>`)}
+          ${when(service.detail, () => `<a href="#contact" class="service-details" data-service="${esc(service.id)}">Voir le détail de la prestation<span class="sr-only"> : ${esc(service.title)}</span>${pageIcon('plus')}</a>`)}
+        </div>
+      </li>`;
+}
+
+/** Carte photo tirée de la vitrine d'un secteur (`showcase` de site-data.js), pour compléter une grille. */
+export function showcaseCard(sector) {
+  const s = sector.showcase;
+  return `<li class="offer-card photo-card tilt-card" data-reveal>
+        <div class="photo-card-media" data-photo="${esc(s.photo)}">${photoMarkup(s.photo, cardSizes[2])}</div>
+        <div class="photo-card-content">
+          <p class="service-category">${esc(s.eyebrow)}</p>
+          <h3>${esc(plain(s.title))}</h3>
+          <p>${esc(s.text)}</p>
+          ${checkList(s.points, 'service-benefits')}
+          <a href="#contact" class="service-details service-details-contact">${esc(sector.cta)}${pageIcon('plus')}</a>
+        </div>
+      </li>`;
+}
+
+/** Grille de prestations : cartes photo, colonnes adaptées au nombre ; une carte seule est complétée par la vitrine. */
+export function serviceGrid(sector, id = '') {
+  const list = sector.services || [];
+  const cards = list.length === 1 && sector.showcase?.photo
+    ? [serviceCard(list[0], 2), showcaseCard(sector)]
+    : list.map(s => serviceCard(s, list.length === 3 ? 3 : 2));
+  return `<ul${id ? ` id="${id}"` : ''} class="offer-list photo-grid photo-grid-${cards.length}">${cards.join('')}</ul>`;
+}
+
+/** Fenêtre de détail d'une prestation (dialogue natif, contenu injecté par app.js depuis site-data.js). */
+export function serviceDialog(sector) {
+  return `<dialog id="service-dialog" class="service-dialog" aria-labelledby="dialog-title"><button type="button" class="dialog-close" aria-label="Fermer la prestation">${pageIcon('close')}</button><p class="eyebrow">${esc(sector.fullName)}</p><h2 id="dialog-title"></h2><p id="dialog-audience" class="dialog-audience"></p><div id="dialog-photo" class="dialog-photo" hidden></div><div id="dialog-description"></div><h3>Ce que cette prestation peut vous apporter</h3><ul id="dialog-benefits" class="dialog-benefits"></ul><h3>Un périmètre à définir ensemble</h3><ul id="dialog-includes"></ul><aside class="dialog-example"><p id="dialog-example"></p></aside><h3>Pour préparer votre demande</h3><ul id="dialog-questions"></ul><button id="dialog-contact" type="button" class="button button-primary">Parlons de cette prestation</button></dialog>`;
 }
 
 /** FAQ en <details> ; rien si la liste est vide. */

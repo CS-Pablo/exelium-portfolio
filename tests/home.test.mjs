@@ -30,3 +30,16 @@ test('home-not-a-copy', () => {
   assert.match(html, /Des outils numériques pour les pros\. Du bois de chauffage pour chez vous\./);
   assert.match(html, /name="contact-accueil"/);
 });
+
+test('home-hero-visual', () => {
+  const hero = html.match(/<section class="hero home-hero[\s\S]*?<\/section>/)[0];
+  assert.match(hero, /class="hero-visual home-visual"/);
+  const imgs = [...hero.matchAll(/<img\b[^>]*>/g)].map(m => m[0]);
+  assert.equal(imgs.length, 2);
+  for (const img of imgs) {
+    assert.match(img, /alt="[^"]{8,}"/);
+    assert.match(img, /loading="eager"/);
+  }
+  assert.match(hero, /<figcaption>[\s\S]*Informatique<\/figcaption>/);
+  assert.match(hero, /<figcaption>[\s\S]*Bois de chauffage<\/figcaption>/);
+});

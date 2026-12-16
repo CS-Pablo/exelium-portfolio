@@ -105,9 +105,9 @@ const widths = [600, 1200];
 const photoPath = (name, width) => `img/photo-${name}-${width}.webp`;
 export const photoFiles = Object.keys(photos).flatMap(name => widths.map(width => photoPath(name, width)));
 
-export function photoMarkup(name, sizes) {
+export function photoMarkup(name, sizes, { eager = false } = {}) {
   const { alt, height } = photos[name];
   const srcset = widths.map(width => `${photoPath(name, width)} ${width}w`).join(', ');
   return `<img class="editorial-photo" src="${photoPath(name, 600)}" srcset="${srcset}" sizes="${sizes}"
-      width="1200" height="${height}" alt="${alt}" loading="lazy" decoding="async">`;
+      width="1200" height="${height}" alt="${alt}" loading="${eager ? 'eager' : 'lazy'}" decoding="async">`;
 }

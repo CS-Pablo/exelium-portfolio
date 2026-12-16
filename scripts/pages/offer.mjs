@@ -1,5 +1,5 @@
 import { layout, esc } from './layout.mjs';
-import { priceBlock, stepsBlock, proofBlock, contactSection, faqSection, stickyActions, heroAmbience, heroScene } from '../components.mjs';
+import { priceBlock, stepsBlock, proofBlock, contactSection, faqSection, stickyActions, heroAmbience, heroScene, serviceGrid, serviceDialog } from '../components.mjs';
 import { photoMarkup } from '../photos.mjs';
 import { legalData } from '../../legal-data.mjs';
 
@@ -28,8 +28,9 @@ const formFields = {
 function offerSection(sector) {
   return `<section id="offre" class="offer-section section-pad container" aria-labelledby="offer-title">
       <h2 id="offer-title" data-reveal>Ce que vous obtenez</h2>
-      <ul id="prestations" class="offer-list">${sector.services.map(s => `<li class="offer-card tilt-card" data-reveal><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></li>`).join('')}</ul>
-    </section>`;
+      ${serviceGrid(sector, 'prestations')}
+    </section>
+    ${serviceDialog(sector)}`;
 }
 
 function stepsSection(sector) {

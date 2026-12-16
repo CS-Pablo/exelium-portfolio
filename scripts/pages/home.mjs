@@ -34,7 +34,7 @@ function homeContact(site) {
       ] } });
 }
 
-export function homePage(site) {
+export function homePage(site, jsonLd = '') {
   const { home, about } = site;
   const body = `<section class="hero home-hero container" aria-labelledby="hero-title">
       <div class="hero-copy">
@@ -59,6 +59,7 @@ export function homePage(site) {
     key: 'home',
     title: `${site.brand} — Informatique et bois de chauffage`,
     description: 'Prestations informatiques pour les professionnels et bois de chauffage pour les particuliers, en Ille-et-Vilaine (35). Un seul interlocuteur, basé à Rennes.',
-    body
+    body,
+    jsonLd
   });
 }

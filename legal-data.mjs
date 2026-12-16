@@ -12,6 +12,7 @@ export const legalData = {
     siren: '985369545',
     headOfficeSiret: '98536954500019',
     address: '53 QUAI DE LA PREVALAYE, 35000 RENNES, France',
+    addressParts: { street: '53 quai de la Prévalaye', postalCode: '35000', locality: 'Rennes', country: 'FR' },
     administrativeStatus: 'Actif',
     apeCode: '62.01Z',
     apeLabel: 'Programmation informatique',

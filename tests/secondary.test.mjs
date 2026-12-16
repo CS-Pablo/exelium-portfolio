@@ -20,8 +20,18 @@ test('bois-left-espaces-verts', () => {
   assert.match(html, /href="bois-de-chauffage\.html"/);
 });
 
-test('espaces-verts-keeps-local-business', () => {
-  assert.match(readPage('espaces-verts.html'), /"@type":"LocalBusiness"/);
+test('local-business-jsonld-on-home-only', () => {
+  const m = readPage('index.html').match(/<script type="application\/ld\+json">([^<]*)<\/script>/);
+  assert.ok(m);
+  const d = JSON.parse(m[1]);
+  assert.equal(d['@type'], 'LocalBusiness');
+  assert.equal(d.name, 'EXELIUM CORP.');
+  assert.equal(d.url, 'https://exe-porfolio.netlify.app/');
+  assert.equal(d.address.postalCode, '35000');
+  assert.equal(d.address.addressLocality, 'Rennes');
+  assert.match(d.address.streetAddress, /^53 quai de la Prévalaye$/);
+  assert.equal(d.identifier.value, '98536954500019');
+  assert.doesNotMatch(readPage('espaces-verts.html'), /ld\+json/);
 });
 
 test('legacy-urls', () => {

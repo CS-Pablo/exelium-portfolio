@@ -1,20 +1,32 @@
 import { layout, esc } from './layout.mjs';
 import { legalData } from '../../legal-data.mjs';
+import { when } from '../components.mjs';
 
-/** Version minimale : Task 5 l'enrichira. */
+/** Page « Qui suis-je » : aucun bloc photo ou texte tant que le titulaire ne les a pas fournis. */
 export function aboutPage(site) {
   const o = legalData.owner;
   const ready = Object.values(site.sectors).filter(s => s.tier === 'ready');
+  const photo = when(site.about.photo, p => `<figure class="about-photo"><img src="${esc(p.src)}" alt="${esc(p.alt)}" width="320" height="400" loading="lazy" decoding="async"></figure>`);
+  const story = when(site.about.text, t => `<div class="about-story"><p>${esc(t)}</p></div>`);
   const body = `<section class="about-section section-pad container" aria-labelledby="about-title">
       <h1 id="about-title">Un interlocuteur unique, à Rennes.</h1>
-      <dl class="identity">
-        <dt>Interlocuteur</dt><dd>Cyril Sauron</dd>
-        <dt>Entreprise</dt><dd>${esc(site.owner)}</dd>
-        <dt>SIRET</dt><dd>${esc(o.headOfficeSiret)}</dd>
-        <dt>Zone d’intervention</dt><dd>${esc(site.about.zone)}</dd>
-      </dl>
+      <div class="about-layout">
+        ${photo}
+        <dl class="identity">
+          <dt>Interlocuteur</dt><dd>Cyril Sauron</dd>
+          <dt>Statut</dt><dd>Entrepreneur individuel (EI)</dd>
+          <dt>Entreprise</dt><dd>${esc(site.owner)}</dd>
+          <dt>SIRET</dt><dd>${esc(o.headOfficeSiret)}</dd>
+          <dt>Zone d’intervention</dt><dd>${esc(site.about.zone)}</dd>
+        </dl>
+      </div>
+      ${story}
+      <h2>Mes offres</h2>
       <ul class="about-offers">${ready.map(s => `<li><a href="${esc(s.file)}">${esc(s.label)}</a></li>`).join('')}</ul>
-    </section>`;
+    </section>
+    <section id="contact" class="contact-section section-pad" aria-labelledby="contact-title"><div class="container contact-layout"><div class="contact-copy"><h2 id="contact-title">Un message suffit pour commencer.</h2><div class="contact-methods"><a href="tel:${legalData.contact.phoneHref}"><span><small>Appelez</small><strong>${legalData.contact.phone}</strong></span></a><a href="mailto:${esc(site.email)}"><span><small>Écrivez</small><strong>${esc(site.email)}</strong></span></a></div></div>
+      <p class="about-contact-link"><a class="button button-primary" href="index.html#contact">Demander un devis</a></p>
+    </div></section>`;
   return layout({
     key: 'qui-suis-je',
     title: `${site.about.title} — ${site.brand}`,

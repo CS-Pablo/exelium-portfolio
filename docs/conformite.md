@@ -18,7 +18,7 @@ Ce document distingue les informations établies des éléments encore inconnus.
 | Nom présenté et pôles | EXELIUM CORP. / EI SAURON CYRIL ; « Exelium Corp - Prestations Informatiques », « Exelium Corp - Espaces Verts » et « Exelium Corp - Construction » sont les intitulés confirmés par le titulaire. Les trois pôles sont présentés sous la même entreprise individuelle. |
 | Email | `csauron.exelium@gmail.com`, corrigé et confirmé par le titulaire. |
 | Dépôt de sources | `CS-Pablo/exelium-portfolio`. L’API GitHub contrôlée par l’agent principal indique `has_pages: false` et `homepage: null`. L’URL GitHub Pages testée renvoie 404 : aucun hébergement public actif n’est établi. |
-| Contact applicatif | Les formulaires de la refonte sont configurés pour transmettre les demandes à Netlify Forms. L’aperçu local simule la confirmation sans conserver les champs. L’activation de la réception en production reste à vérifier. |
+| Contact applicatif | Les cinq formulaires de la refonte 2027 (`contact-accueil`, `contact-informatique`, `contact-bois`, `contact-espaces-verts`, `contact-construction`) sont configurés pour transmettre les demandes à Netlify Forms. L’aperçu local simule la confirmation sans conserver les champs. L’activation de la réception en production reste à vérifier. |
 | Traceurs applicatifs | Le code examiné ne met en place ni cookies, ni mesure d’audience, ni publicité, ni traceur ajouté par le formulaire. Ce constat ne couvre pas les traitements futurs de l’hébergement, de la messagerie ou d’un service ajouté. |
 
 Sources d’identification : [API officielle de recherche d’entreprises](https://recherche-entreprises.api.gouv.fr/search?q=985369545), [Annuaire des entreprises](https://annuaire-entreprises.data.gouv.fr/entreprise/985369545), [fiche Pappers communiquée](https://www.pappers.fr/entreprise/sauron-cyril-985369545). La lecture directe de Pappers par l’outil de recherche n’était pas disponible ; les éléments RNE/RCS sont ceux de la consultation navigateur de l’agent principal.
@@ -74,6 +74,10 @@ Références : [CNIL — transparence et information](https://www.cnil.fr/fr/con
 Aucun bandeau de consentement n’est ajouté pour des traceurs qui n’existent pas dans le code contrôlé. Si la publication ou une évolution ajoute une mesure d’audience, des contenus intégrés, de la publicité ou un autre traceur, vérifier les traitements réellement réalisés et les exigences d’information et de consentement avant activation. Contrôler aussi les requêtes et traceurs du site effectivement déployé.
 
 Référence : [CNIL — cookies et traceurs](https://www.cnil.fr/fr/cookies-et-autres-traceurs/que-dit-la-loi).
+
+## Contenus factuels de la refonte 2027
+
+Prix, délais, réalisations, avis clients, photo et texte de la page « Qui suis-je » valent `null` (ou une liste vide) dans [site-data.js](../site-data.js) tant que le titulaire ne les a pas fournis ; les blocs correspondants ne sont alors pas affichés. Les saisir seulement s’ils sont réels, vérifiables et autorisés (avis : accord de l’auteur ; photo : droit à l’image). Les pages « offre prête » (informatique, bois de chauffage) et « en retrait » (espaces verts, construction) ne promettent ni assurance, ni qualification, ni tarif non fournis. Le médiateur reste `null`. La zone d’intervention affichée est « Ille-et-Vilaine (35) ».
 
 ## Configuration et génération
 

@@ -40,3 +40,7 @@ test('contrast', () => {
     assert.ok(contrastRatio(accent, '#ffffff') >= 4.5, `${sector} ${contrastRatio(accent, '#ffffff')}`);
   }
 });
+
+test('theme-color-light', () => {
+  for (const name of pages) assert.match(fs.readFileSync(path.join(root, name), 'utf8'), /<meta name="theme-color" content="#fafaf7">/, name);
+});

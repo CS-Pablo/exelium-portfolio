@@ -24,7 +24,6 @@ const paths = {
 };
 export function icon(name, className = '') { return `<svg class="icon ${className}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name] || paths.layers}</svg>`; }
 
-const themeColors = { construction: '#17191d', 'espaces-verts': '#112d23' };
 const navLinks = [
   ['informatique.html', 'Informatique', 'informatique'],
   ['bois-de-chauffage.html', 'Bois de chauffage', 'bois'],
@@ -41,7 +40,7 @@ export function layout({ key, title, description, body, jsonLd = '' }) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="${themeColors[key] || '#0b1c2d'}">
+  <meta name="theme-color" content="#fafaf7">
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
   <meta property="og:title" content="${esc(title)}">

@@ -54,6 +54,7 @@ test('sticky-bar-hidden-near-contact', () => {
   const js = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
   assert.match(js, /sticky-actions/);
   assert.match(js, /is-hidden/);
+  assert.match(js, /toggleAttribute\('inert'/);
 });
 
 test('bois-photo-alt', () => {

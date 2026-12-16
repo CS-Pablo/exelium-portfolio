@@ -48,7 +48,7 @@ export function legalPage(site, data = legalData) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b1c2d">
+  <meta name="theme-color" content="#fafaf7">
   ${draft ? '<meta name="robots" content="noindex">' : ''}
   <title>Informations légales et confidentialité — ${esc(brand)}</title>
   <meta name="description" content="Identité de l’éditeur EI SAURON CYRIL, coordonnées, fonctionnement du formulaire et informations sur les données personnelles. Informations vérifiées et points à compléter.">

@@ -4,9 +4,9 @@ Cette revue concerne le code statique du site et son serveur d’aperçu local. 
 
 ## Architecture et données
 
-Les pages, images, illustrations, feuilles de style et scripts sont livrés localement avec le site. Le navigateur n’a besoin d’aucune dépendance distante, API, police tierce, bibliothèque téléchargée ou outil de mesure d’audience. Les liens ordinaires vers des sources externes ne chargent ces destinations qu’en cas de navigation volontaire.
+Les pages, images, feuille de style unique (`theme.css`) et scripts sont livrés localement avec le site, produits par le générateur Node à partir de gabarits (`scripts/pages/`) et de composants partagés (`scripts/components.mjs`). Le navigateur n’a besoin d’aucune dépendance distante, API, police tierce, bibliothèque téléchargée ou outil de mesure d’audience. Les liens ordinaires vers des sources externes ne chargent ces destinations qu’en cas de navigation volontaire.
 
-Les formulaires font un POST natif vers leur page de confirmation de même origine. Netlify Forms doit être activé sur le projet pour détecter les quatre formulaires et recevoir leurs demandes. Chaque formulaire inclut un champ piège et s’appuie sur le filtre anti-spam de Netlify. Les données ne figurent ni dans l’URL ni dans la confirmation. Aucune clé secrète ou pièce jointe n’est utilisée. [Configuration Netlify Forms](https://docs.netlify.com/manage/forms/setup/) · [Filtres anti-spam](https://docs.netlify.com/manage/forms/spam-filters/).
+Les formulaires font un POST natif vers leur page de confirmation de même origine. Netlify Forms doit être activé sur le projet pour détecter les cinq formulaires (`contact-accueil`, `contact-informatique`, `contact-bois`, `contact-espaces-verts`, `contact-construction`) et recevoir leurs demandes. Chaque formulaire inclut un champ piège (`website`), des limites de longueur et s’appuie sur le filtre anti-spam de Netlify. Les données ne figurent ni dans l’URL ni dans la confirmation. Aucune clé secrète ou pièce jointe n’est utilisée. [Configuration Netlify Forms](https://docs.netlify.com/manage/forms/setup/) · [Filtres anti-spam](https://docs.netlify.com/manage/forms/spam-filters/).
 
 Les données visibles du catalogue sont des contenus éditoriaux du dépôt, considérés comme de confiance. Les valeurs manipulées dans les dialogues et la demande de contact sont insérées avec `textContent` ou des nœuds DOM, sans `innerHTML`, `eval` ni exécution de code fourni par un visiteur. Le générateur Node utilise un contexte `vm` uniquement pour lire le catalogue local ; il ne s’exécute pas chez le visiteur et n’accepte pas de contenu réseau ou de formulaire.
 
@@ -31,6 +31,8 @@ Les fichiers cachés, le dépôt Git, la documentation, les scripts de construct
 
 Tous les statuts applicatifs reçoivent les en-têtes de sécurité et `Cache-Control: no-store`. Il n’y a pas de CORS permissif ni d’en-tête HSTS sur cet aperçu HTTP. Ce serveur est un outil local de prévisualisation, sans authentification ni fonction d’administration ; il n’est pas destiné à être exposé sur le réseau. Les fichiers du dépôt et le compte local sont des éléments de confiance.
 
+La barre d’actions collante mobile est retirée de l’ordre de tabulation quand elle est masquée (attribut `inert` posé par `app.js` avec la classe `is-hidden`).
+
 ## Contrôles reproductibles
 
 Depuis la racine du dépôt, avec Node.js, sans installation de dépendances :
@@ -38,6 +40,7 @@ Depuis la racine du dépôt, avec Node.js, sans installation de dépendances :
 ```sh
 node scripts/check-site.mjs
 node scripts/check-security.mjs
+node --test tests/
 ```
 
 [check-security.mjs](../scripts/check-security.mjs) utilise uniquement les modules intégrés à Node. Il vérifie la politique et sa présence sur les pages, les ressources locales, l’absence des puits DOM et appels réseau/stockage ciblés dans les scripts navigateur, l’adresse email confirmée, les en-têtes et types MIME, `GET`/`HEAD`, le refus des autres méthodes, les chemins internes et traversées, ainsi qu’une jonction ou un lien symbolique vers un dossier temporaire extérieur. Les essais HTTP utilisent exclusivement l’interface de boucle locale et des ports éphémères. Le dossier temporaire est contrôlé puis supprimé après le test.

@@ -352,7 +352,9 @@
   const contactSection = document.getElementById('contact');
   if (stickyBar && contactSection && 'IntersectionObserver' in window) {
     new IntersectionObserver(([entry]) => {
+      // Masquée : retirée aussi de l'ordre de tabulation et de l'arbre d'accessibilité.
       stickyBar.classList.toggle('is-hidden', entry.isIntersecting);
+      stickyBar.toggleAttribute('inert', entry.isIntersecting);
     }).observe(contactSection);
   }
 })();

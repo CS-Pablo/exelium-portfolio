@@ -1,5 +1,5 @@
-import { layout, esc, icon } from './layout.mjs';
-import { when, priceBlock, stepsBlock, proofBlock, shortForm, stickyActions } from '../components.mjs';
+import { layout, esc } from './layout.mjs';
+import { priceBlock, stepsBlock, proofBlock, contactSection, faqSection, stickyActions } from '../components.mjs';
 import { photoMarkup } from '../photos.mjs';
 import { legalData } from '../../legal-data.mjs';
 
@@ -39,15 +39,9 @@ function stepsSection(sector) {
     </section>`;
 }
 
-function faqShort(sector) {
-  return when(sector.faq?.slice(0, 3), list => `<section class="faq-section section-pad container" aria-labelledby="faq-title"><h2 id="faq-title">Questions fréquentes</h2><div class="faq-list">${list.map(q => `<details class="faq-item"><summary>${esc(q.question)}${icon('plus')}</summary><div class="faq-answer"><p>${esc(q.answer)}</p></div></details>`).join('')}</div></section>`);
-}
-
-function contactSection(site, sector, key) {
+function offerContact(site, sector, key) {
   const { title, fields } = formFields[key];
-  return `<section id="contact" class="contact-section section-pad" aria-labelledby="contact-title"><div class="container contact-layout"><div class="contact-copy"><h2 id="contact-title">${esc(sector.quote)}</h2><div class="contact-methods"><a href="tel:${legalData.contact.phoneHref}">${icon('phone')}<span><small>Appelez</small><strong>${legalData.contact.phone}</strong></span></a><a href="mailto:${site.email}">${icon('mail')}<span><small>Écrivez</small><strong>${site.email}</strong></span></a></div></div>
-      ${shortForm({ name: `contact-${key}`, title, fields, cta: 'Envoyer ma demande' })}
-    </div></section>`;
+  return contactSection(site, { heading: esc(sector.quote), form: { name: `contact-${key}`, title, fields, cta: 'Envoyer ma demande' } });
 }
 
 /** Page d'un secteur « offre prête » : héros, offre, tarif, étapes, preuves, FAQ, contact. */
@@ -66,8 +60,8 @@ export function offerPage(site, key) {
     ${priceBlock(sector.price)}
     ${stepsSection(sector)}
     ${proofBlock(sector.proofs)}
-    ${faqShort(sector)}
-    ${contactSection(site, sector, key)}
+    ${faqSection(sector.faq?.slice(0, 3))}
+    ${offerContact(site, sector, key)}
     ${stickyActions({ phoneHref: legalData.contact.phoneHref, cta: sector.cta })}`;
   return layout({ key, title: sector.fullName, description: sector.meta, body });
 }

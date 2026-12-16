@@ -1,5 +1,5 @@
 import { layout, esc, icon } from './layout.mjs';
-import { when, shortForm } from '../components.mjs';
+import { when, contactSection } from '../components.mjs';
 import { legalData } from '../../legal-data.mjs';
 
 const audiences = { informatique: 'Entreprise', bois: 'Particulier' };
@@ -24,16 +24,14 @@ function otherActivities(site) {
     </section>`);
 }
 
-function contactSection(site) {
+function homeContact(site) {
   const ready = Object.values(site.sectors).filter(s => s.tier === 'ready');
-  return `<section id="contact" class="contact-section section-pad" aria-labelledby="contact-title"><div class="container contact-layout"><div class="contact-copy"><p class="eyebrow">Parlons de votre besoin</p><h2 id="contact-title">Un message suffit<br><em>pour commencer.</em></h2><div class="contact-methods"><a href="tel:${legalData.contact.phoneHref}">${icon('phone')}<span><small>Appelez</small><strong>${legalData.contact.phone}</strong></span></a><a href="mailto:${site.email}">${icon('mail')}<span><small>Écrivez</small><strong>${site.email}</strong></span></a></div></div>
-      ${shortForm({ name: 'contact-accueil', title: 'Décrivez votre besoin', fields: [
+  return contactSection(site, { eyebrow: 'Parlons de votre besoin', heading: 'Un message suffit<br><em>pour commencer.</em>', form: { name: 'contact-accueil', title: 'Décrivez votre besoin', fields: [
         [{ name: 'name', label: 'Nom', required: true, autocomplete: 'name', placeholder: 'Prénom et nom' }, { name: 'email', label: 'Adresse email', required: true, type: 'email', autocomplete: 'email', placeholder: 'vous@exemple.fr' }],
         [{ name: 'phone', label: 'Téléphone', type: 'tel', autocomplete: 'tel' }, { name: 'location', label: 'Commune', autocomplete: 'address-level2' }],
         { name: 'service', label: 'Votre besoin concerne', options: ready.map(s => ({ value: s.label, label: s.label })) },
         { name: 'message', label: 'Votre demande', required: true, type: 'textarea', placeholder: 'Expliquez votre besoin en quelques lignes.' },
-      ] })}
-    </div></section>`;
+      ] } });
 }
 
 export function homePage(site) {
@@ -56,7 +54,7 @@ export function homePage(site) {
       <p>Zone d’intervention : ${esc(about.zone)}.</p>
       <a class="text-link" href="qui-suis-je.html">Qui suis-je</a>
     </section>
-    ${contactSection(site)}`;
+    ${homeContact(site)}`;
   return layout({
     key: 'home',
     title: `${site.brand} — Informatique et bois de chauffage`,

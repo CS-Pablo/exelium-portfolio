@@ -1,14 +1,22 @@
 # EXELIUM CORP. — site vitrine
 
-Site statique consacré aux prestations publiques d’EXELIUM CORP., titulaire EI SAURON CYRIL, indépendant du Business OS qui reste local. La refonte est préparée sur la branche `refonte/trois-activites`.
+Site statique consacré aux prestations publiques d’EXELIUM CORP., titulaire EI SAURON CYRIL, indépendant du Business OS qui reste local. La refonte 2027 est préparée sur la branche `refonte/2027`.
 
-## Trois activités
+## Pages et architecture
 
-- **Exelium Corp - Prestations Informatiques** : logiciels métier, robotique et automates, sites web et accompagnement, dans un univers bleu.
-- **Exelium Corp - Espaces Verts** : élagage, bois, entretien, jardins et maçonneries extérieures, dans un univers vert.
-- **Exelium Corp - Construction** : petit et gros œuvre, sur devis uniquement, dans un univers blanc et doré.
+Le site présente deux offres prêtes et deux activités en retrait, sous une seule entreprise individuelle.
 
-La navigation relie les pages de chaque activité. Les anciennes adresses du site sont conservées sous forme de pages de redirection.
+- `index.html` : accueil à deux entrées (informatique, bois de chauffage), formulaire `contact-accueil`.
+- `informatique.html` et `bois-de-chauffage.html` : pages « offre prête » (héros, offre, tarif, étapes, preuves, FAQ, contact, barre d’actions collante mobile).
+- `espaces-verts.html` et `construction.html` : pages « en retrait » (prestations, étapes, FAQ, contact, sans prix ni barre collante).
+- `qui-suis-je.html` : présentation du titulaire ; `mentions-legales.html` et `demande-recue.html` : pages légale et de confirmation.
+- Anciennes adresses conservées en redirection : `home.html`, `services.html`, `about.html`, `contact.html`, `web.html`, `development.html`, `security.html`, `consulting.html`.
+
+Le générateur `scripts/generate-pages.mjs` s’appuie sur quatre gabarits dans `scripts/pages/` (`home.mjs`, `offer.mjs`, `secondary.mjs`, `about.mjs`), le gabarit commun `layout.mjs` et les composants partagés de `scripts/components.mjs` (tarif, étapes, preuves, FAQ, formulaire court, section contact, barre collante). Un bloc dont la valeur vaut `null` ou une liste vide n’est pas affiché. Toute l’apparence tient dans la feuille `theme.css` (thème clair, couleur d’accent par activité).
+
+### Cinq formulaires Netlify
+
+`contact-accueil`, `contact-informatique`, `contact-bois`, `contact-espaces-verts`, `contact-construction`. Tous sont en POST natif, avec champ piège `website` et limites de longueur, et sont déclarés dans `scripts/contact.mjs`.
 
 ## Modifier et prévisualiser
 
@@ -18,9 +26,7 @@ Les textes, prestations, visuels et coordonnées sont centralisés dans [site-da
 node scripts/generate-pages.mjs
 ```
 
-Le générateur se trouve dans [scripts/generate-pages.mjs](./scripts/generate-pages.mjs), avec les composants dans [scripts/components.mjs](./scripts/components.mjs). L’apparence est définie dans une seule feuille, [theme.css](./theme.css) (thème clair, couleur d’accent par activité), les interactions dans [app.js](./app.js).
-
-La seconde version ajoute des filtres de prestations, des descriptions détaillées, des bénéfices et des exemples de besoins, des FAQ et des illustrations animées. Le logo source conserve sa forme ; sa colorimétrie est adaptée par des filtres CSS. Les animations respectent le mouvement réduit du système et peuvent être mises en pause depuis le pied de page.
+Le générateur se trouve dans [scripts/generate-pages.mjs](./scripts/generate-pages.mjs), les composants dans [scripts/components.mjs](./scripts/components.mjs), l’apparence dans [theme.css](./theme.css) et les interactions dans [app.js](./app.js). Les animations respectent le mouvement réduit du système et peuvent être mises en pause depuis le pied de page. Lancer aussi `node --test tests/` avant tout commit.
 
 Pour une prévisualisation HTTP locale, depuis ce dossier, avec Node.js disponible :
 
@@ -41,13 +47,28 @@ Les scripts utilisent uniquement Node.js et ses modules natifs : aucune installa
 
 ## Contact et éléments à confirmer
 
-Les formulaires transmettent les demandes à Netlify Forms. L’aperçu local simule l’envoi et affiche une confirmation sans conserver les champs. Pour recevoir les demandes en ligne, activer la détection dans le tableau de bord Netlify, redéployer la branche avec son build, puis vérifier les quatre formulaires détectés. Les notifications email se configurent séparément dans Netlify. [Configuration Netlify Forms](https://docs.netlify.com/manage/forms/setup/).
+Les formulaires transmettent les demandes à Netlify Forms. L’aperçu local simule l’envoi et affiche une confirmation sans conserver les champs. Pour recevoir les demandes en ligne, activer la détection dans le tableau de bord Netlify, redéployer la branche avec son build, puis vérifier les cinq formulaires détectés. Les notifications email se configurent séparément dans Netlify. [Configuration Netlify Forms](https://docs.netlify.com/manage/forms/setup/).
 
 L’email `csauron.exelium@gmail.com`, le nom `EXELIUM CORP.`, le titulaire `EI SAURON CYRIL` et les trois intitulés d’activité sont confirmés par le titulaire. L’adresse et les identifiants administratifs rapprochés des sources le 9 décembre 2026 figurent dans [legal-data.mjs](./legal-data.mjs). Le téléphone professionnel a été confirmé par le titulaire. Avant publication, préciser la zone d’intervention et compléter les éléments ouverts du [relevé juridique](./docs/conformite.md), notamment le médiateur et la conservation des données. Après modification des données, régénérer les pages et actualiser la documentation.
 
+## Valeurs à fournir par le titulaire
+
+Aucune valeur factuelle n’est inventée : tant qu’elle vaut `null` (ou une liste vide), le bloc correspondant n’est pas affiché. Les saisir dans [site-data.js](./site-data.js), puis lancer `node scripts/generate-pages.mjs`.
+
+| Valeur | Où la saisir | Forme |
+| --- | --- | --- |
+| Prix | `sectors.informatique.price`, `sectors.bois.price` | `{ label, amount, unit, note }` (`note` facultatif) ; `null` sinon |
+| Délais | `sectors.<activité>.steps[].delay` | texte court, ex. « sous 48 h » ; `null` sinon |
+| Réalisations | `sectors.<activité>.proofs` | `[{ title, text }]` (`text` facultatif) |
+| Avis clients | `sectors.<activité>.testimonials` | liste, vide tant qu’aucun avis authentique et autorisé n’est fourni (pas encore affichée) |
+| Photo « Qui suis-je » | `about.photo` | `{ src, alt }`, ex. `{ src: 'img/portrait.webp', alt: 'Portrait de Cyril Sauron' }` |
+| Texte « Qui suis-je » | `about.text` | texte de présentation ; `null` sinon |
+
+Déposer la photo dans [img/](./img/) puis l’ajouter à la liste des fichiers publics de [scripts/build-netlify.mjs](./scripts/build-netlify.mjs), sans quoi elle manquerait dans `dist/`. Ne publier un prix, un délai, un avis ou une réalisation que s’il est réel et autorisé.
+
 ## Illustrations
 
-Le logo est repris du site existant. Les trois photographies suivantes sont enregistrées localement dans [img/](./img/) et utilisées pour les cartes des trois activités :
+Le logo est repris du site existant. Les photographies sont enregistrées localement dans [img/](./img/). Les trois sources d’origine des cartes d’activité :
 
 - [Carte électronique — informatique](https://images.unsplash.com/photo-1518770660439-4636190af475?w=1400&q=85&fit=crop).
 - [Outils de jardinage et terreau — espaces verts](https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=1400&q=85&fit=crop).

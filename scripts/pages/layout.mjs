@@ -49,9 +49,7 @@ export function layout({ key, title, description, body, jsonLd = '' }) {
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
   <link rel="icon" href="img/logo.png" type="image/png">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="enhancements.css">
-  <link rel="stylesheet" href="refresh2027.css">
+  <link rel="stylesheet" href="theme.css">
   <script src="site-data.js" defer></script>
   <script src="app.js" defer></script>${jsonLd}
 </head>

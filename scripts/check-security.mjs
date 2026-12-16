@@ -205,7 +205,7 @@ check('Serveur et politique n’importent que Node ou les modules locaux contrô
 check('HTTP local : loopback, en-têtes, types MIME, GET et HEAD sans corps', async () => {
   await withServer(undefined, async server => {
     assert.equal(server.address().address, '127.0.0.1');
-    for (const [url, type] of [['/', 'text/html'], ['/app.js', 'text/javascript'], ['/styles.css', 'text/css'], ['/img/logo.png', 'image/png'], ['/robots.txt', 'text/plain']]) {
+    for (const [url, type] of [['/', 'text/html'], ['/app.js', 'text/javascript'], ['/theme.css', 'text/css'], ['/img/logo.png', 'image/png'], ['/robots.txt', 'text/plain']]) {
       const get = await request(server, url);
       assert.equal(get.status, 200, url);
       assert.ok(get.headers['content-type'].startsWith(type), `Type MIME de ${url}`);

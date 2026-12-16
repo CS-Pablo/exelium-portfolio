@@ -12,7 +12,7 @@ const files = [
   'index.html', 'informatique.html', 'bois-de-chauffage.html', 'espaces-verts.html', 'construction.html',
   contactSuccessPath.slice(1), 'mentions-legales.html', 'qui-suis-je.html', 'home.html', 'services.html', 'about.html', 'contact.html',
   'web.html', 'development.html', 'security.html', 'consulting.html',
-  'app.js', 'site-data.js', 'scenes.js', 'styles.css', 'enhancements.css', 'refresh2027.css',
+  'app.js', 'site-data.js', 'theme.css',
   'favicon.ico', 'robots.txt',
   'img/logo.png', 'img/univers-informatique.jpg', 'img/univers-espaces-verts.jpg',
   'img/univers-construction.jpg',

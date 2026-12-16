@@ -18,7 +18,7 @@ Les textes, prestations, visuels et coordonnées sont centralisés dans [site-da
 node scripts/generate-pages.mjs
 ```
 
-Le générateur se trouve dans [scripts/generate-pages.mjs](./scripts/generate-pages.mjs), avec les composants dans [scripts/components.mjs](./scripts/components.mjs). L’apparence est définie dans [styles.css](./styles.css), [enhancements.css](./enhancements.css) et [refresh2027.css](./refresh2027.css), les interactions dans [app.js](./app.js), les illustrations SVG originales dans [illustrations.mjs](./illustrations.mjs).
+Le générateur se trouve dans [scripts/generate-pages.mjs](./scripts/generate-pages.mjs), avec les composants dans [scripts/components.mjs](./scripts/components.mjs). L’apparence est définie dans une seule feuille, [theme.css](./theme.css) (thème clair, couleur d’accent par activité), les interactions dans [app.js](./app.js).
 
 La seconde version ajoute des filtres de prestations, des descriptions détaillées, des bénéfices et des exemples de besoins, des FAQ et des illustrations animées. Le logo source conserve sa forme ; sa colorimétrie est adaptée par des filtres CSS. Les animations respectent le mouvement réduit du système et peuvent être mises en pause depuis le pied de page.
 
@@ -57,7 +57,7 @@ La sauvegarde des sources sur la branche Git de refonte est distincte de la publ
 
 ## Vérifications et déploiement
 
-Les trois scènes animées représentent un bras robot, le démontage d’un arbre et un chantier. La scène de démontage utilise une chronologie commune définie dans [scenes.js](./scenes.js). Les scènes se mettent en pause hors écran et respectent le réglage de réduction des mouvements.
+Les anciennes scènes animées (`scenes.js`) ont été retirées lors de la refonte 2027 : aucune page ne les utilisait plus. Les apparitions au défilement durent au plus 0,3 s et respectent le réglage de réduction des mouvements et le bouton « Animations ».
 
 Consulter [le relevé juridique](./docs/conformite.md) et [le relevé de sécurité](./docs/securite.md). Les protections de la prévisualisation HTTP ne prouvent pas la configuration du futur hébergement. Le dépôt GitHub a été vérifié avec Pages désactivé ; ne pas annoncer un hébergeur de production sans le confirmer.
 

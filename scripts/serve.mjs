@@ -7,7 +7,7 @@ import { contactSuccessPath, renderContactPreview, validateContactPreview } from
 
 const siteRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const publicAssets = new Set([
-  'app.js', 'site-data.js', 'scenes.js', 'styles.css', 'enhancements.css', 'refresh2027.css', 'favicon.ico', 'robots.txt'
+  'app.js', 'site-data.js', 'theme.css', 'favicon.ico', 'robots.txt'
 ]);
 const types = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8',

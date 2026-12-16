@@ -53,11 +53,9 @@ export function legalPage(site, data = legalData) {
   <title>Informations légales et confidentialité — ${esc(brand)}</title>
   <meta name="description" content="Identité de l’éditeur EI SAURON CYRIL, coordonnées, fonctionnement du formulaire et informations sur les données personnelles. Informations vérifiées et points à compléter.">
   <link rel="icon" href="img/logo.png" type="image/png">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="enhancements.css">
-  <link rel="stylesheet" href="refresh2027.css">
+  <link rel="stylesheet" href="theme.css">
 </head>
-<body data-sector="informatique">
+<body data-sector="home">
   <a class="skip-link" href="#contenu">Aller au contenu</a>
   <header class="site-header"><div class="container header-inner">
     <a class="brand" href="index.html" aria-label="${esc(brand)} — Accueil"><img src="img/logo.png" width="42" height="42" alt=""><span>${esc(brand)}<small>${esc(owner.displayName)}</small></span></a>

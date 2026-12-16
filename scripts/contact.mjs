@@ -12,9 +12,7 @@ export function contactConfirmation(brand) {
   <meta name="robots" content="noindex">
   <title>Demande reçue — ${brand}</title>
   <link rel="icon" href="img/logo.png" type="image/png">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="enhancements.css">
-  <link rel="stylesheet" href="refresh2027.css">
+  <link rel="stylesheet" href="theme.css">
 </head>
 <body>
   <main class="container confirmation-layout" id="contenu">

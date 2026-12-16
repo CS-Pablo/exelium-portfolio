@@ -99,6 +99,17 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .main-nav a:hover { color: var(--text); background: rgba(28, 28, 26, .05); }
 .main-nav a[aria-current="page"] { color: var(--text); background: rgba(28, 28, 26, .07); }
 .menu-toggle { display: none; }
+/* Téléphone d'en-tête : écrans de 900 px et plus (la barre collante le couvre sur mobile). */
+.header-phone { display: none; }
+@media (min-width: 900px) {
+  .main-nav { margin-left: auto; }
+  .header-phone {
+    display: inline-flex; align-items: center; gap: .45em; padding: .45em .9em; white-space: nowrap;
+    border: 1px solid var(--line); border-radius: 999px; color: var(--text); font-weight: 600; font-size: .9rem; text-decoration: none;
+  }
+  .header-phone:hover { border-color: var(--accent); }
+  .header-phone .icon { width: 16px; height: 16px; color: var(--accent); }
+}
 
 /* Héros */
 .hero { position: relative; isolation: isolate; padding-block: clamp(64px, 10vw, 128px) clamp(48px, 7vw, 96px); }
@@ -269,6 +280,21 @@ body:has(dialog[open]) { overflow: hidden; }
 
 .secondary-note { color: var(--muted); max-width: 60ch; }
 
+/* Engagements écrits et lots de bois : rendus seulement quand le titulaire les renseigne. */
+.commitments-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 2rem 0 0; }
+.commitment { padding: 22px 24px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-small); }
+.commitment dt { color: var(--muted); font-size: .9rem; }
+.commitment dd { margin: .35rem 0 0; font-weight: 600; overflow-wrap: anywhere; }
+.commitment-zones { display: grid; gap: 4px; }
+.commitment-zones span { color: var(--muted); font-weight: 400; }
+.lots-note { max-width: 60ch; color: var(--muted); }
+.lots-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-top: 2rem; }
+.lot-card { padding: 24px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.lot-card h3 { margin: 0 0 1rem; }
+.lot-card dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; margin: 0; }
+.lot-card dt { color: var(--muted); font-size: .9rem; }
+.lot-card dd { margin: 0; overflow-wrap: anywhere; }
+
 /* FAQ */
 .faq-layout { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(32px, 6vw, 80px); align-items: start; }
 .faq-list { display: grid; gap: 12px; margin-top: 1.5rem; }
@@ -366,6 +392,7 @@ body:has(dialog[open]) { overflow: hidden; }
   margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--line); font-size: .875rem;
 }
 .footer-bottom p { margin: 0; }
+.footer-identity { display: block; margin-top: .25rem; }
 .footer-bottom nav { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; }
 .footer-bottom a { text-decoration: none; }
 .footer-bottom a:hover { color: var(--text); text-decoration: underline; }

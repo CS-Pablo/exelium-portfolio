@@ -15,7 +15,7 @@ export function aboutPage(site) {
       <div class="about-layout">
         ${photo}
         <dl class="identity tilt-card" data-reveal>
-          <dt>Interlocuteur</dt><dd>Cyril Sauron</dd>
+          <dt>Interlocuteur</dt><dd>${esc(o.publicationDirector)}</dd>
           <dt>Statut</dt><dd>Entrepreneur individuel (EI)</dd>
           <dt>Entreprise</dt><dd>${esc(site.owner)}</dd>
           <dt>SIRET</dt><dd>${esc(o.headOfficeSiret)}</dd>
@@ -32,7 +32,7 @@ export function aboutPage(site) {
   return layout({
     key: 'qui-suis-je',
     title: `${site.about.title} — ${site.brand}`,
-    description: 'Cyril Sauron, EI SAURON CYRIL : un interlocuteur unique pour l’informatique et le bois de chauffage, à Rennes, en Ille-et-Vilaine (35).',
+    description: `${o.publicationDirector}, ${o.displayName} : un interlocuteur unique pour l’informatique et le bois de chauffage, à Rennes, en Ille-et-Vilaine (35).`,
     body
   });
 }

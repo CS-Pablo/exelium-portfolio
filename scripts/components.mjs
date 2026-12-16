@@ -95,6 +95,52 @@ export function faqSection(list) {
   return when(list, items => `<section class="faq-section section-pad container" aria-labelledby="faq-title"><h2 id="faq-title" data-reveal>Questions fréquentes</h2><div class="faq-list">${items.map(q => `<details class="faq-item" data-reveal><summary>${esc(q.question)}${pageIcon('plus')}</summary><div class="faq-answer"><p>${esc(q.answer)}</p></div></details>`).join('')}</div></section>`);
 }
 
+const workingDays = n => `${n} jour${n > 1 ? 's' : ''} ouvré${n > 1 ? 's' : ''}`;
+const isDays = n => Number.isInteger(n) && n > 0;
+const filled = v => typeof v === 'string' ? v.trim() !== '' : v !== null && v !== undefined;
+
+/**
+ * Engagements écrits (`site.commitments`) : seuls les champs renseignés par le titulaire
+ * apparaissent ; rien du tout si tous sont vides.
+ */
+export function commitmentsSection(c) {
+  if (!c) return '';
+  const rows = [];
+  if (isDays(c.responseDelay)) rows.push(['Délai de réponse', esc(workingDays(c.responseDelay))]);
+  const free = c.proposalFree === true ? 'sans frais' : c.proposalFree === false ? 'payante' : '';
+  if (isDays(c.proposalDelay)) rows.push(['Délai de proposition écrite', esc(workingDays(c.proposalDelay) + (free ? `, ${free}` : ''))]);
+  else if (free) rows.push(['Proposition écrite', esc(free.charAt(0).toUpperCase() + free.slice(1))]);
+  if (filled(c.availability)) rows.push(['Disponibilité', esc(c.availability)]);
+  const zones = (Array.isArray(c.zones) ? c.zones : []).filter(z => z && filled(z.commune));
+  if (zones.length) rows.push(['Zones d’intervention', `<ul class="commitment-zones">${zones.map(z => `<li>${esc(z.commune)}${filled(z.mode) ? ` <span>(${esc(z.mode)})</span>` : ''}</li>`).join('')}</ul>`]);
+  if (filled(c.ownership)) rows.push(['Propriété du code et des données', esc(c.ownership)]);
+  if (filled(c.backup)) rows.push(['Sauvegardes', esc(c.backup)]);
+  if (filled(c.maintenanceScope)) rows.push(['Périmètre de la maintenance', esc(c.maintenanceScope)]);
+  if (!rows.length) return '';
+  return `<section id="engagements" class="commitments-section section-pad container" aria-labelledby="commitments-title"><h2 id="commitments-title" data-reveal>Engagements écrits</h2><dl class="commitments-list" data-reveal>${rows.map(([label, value]) => `<div class="commitment"><dt>${label}</dt><dd>${value}</dd></div>`).join('')}</dl></section>`;
+}
+
+/** Date AAAA-MM-JJ en JJ/MM/AAAA ; toute autre forme est reprise telle quelle. */
+const frDate = d => /^\d{4}-\d{2}-\d{2}$/.test(String(d)) ? String(d).split('-').reverse().join('/') : String(d);
+
+function lotCard(lot) {
+  const h = lot.humidity;
+  const humidity = h && filled(h.value)
+    ? `${esc(h.value)} %${filled(h.date) ? ` mesurée le ${esc(frDate(h.date))}` : ''}${filled(h.method) ? ` (${esc(h.method)})` : ''}`
+    : 'Humidité non mesurée';
+  const rows = [
+    ['Longueur', lot.length], ['Unité de vente', lot.unit], ['Quantité', lot.quantity],
+    ['Début du séchage', filled(lot.dryingStart) ? frDate(lot.dryingStart) : ''], ['Disponibilité', lot.availability],
+  ].filter(([, v]) => filled(v)).map(([label, v]) => `<dt>${label}</dt><dd>${esc(v)}</dd>`);
+  rows.push(`<dt>Humidité</dt><dd>${humidity}</dd>`);
+  return `<li class="lot-card" data-reveal><h3>${esc(lot.species || 'Lot')}</h3><dl>${rows.join('')}</dl></li>`;
+}
+
+/** Lots de bois réellement disponibles (`sector.lots`) ; rien si la liste est vide. */
+export function lotsSection(lots) {
+  return when(lots, list => `<section id="lots" class="lots-section section-pad container" aria-labelledby="lots-title"><h2 id="lots-title" data-reveal>Lots disponibles</h2><p class="lots-note" data-reveal>La date de début du séchage est indicative : elle ne renseigne pas le taux d’humidité, seule une mesure le fait.</p><ul class="lots-list">${list.map(lotCard).join('')}</ul></section>`);
+}
+
 /** Bloc tarif : rien tant que le prix n'est pas fourni (`price` null). */
 export function priceBlock(price) {
   return when(price, p => `<section class="price-block" aria-label="Tarif" data-reveal>

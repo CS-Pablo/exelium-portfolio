@@ -64,12 +64,13 @@ export function layout({ key, title, description, body, jsonLd = '' }) {
       <nav id="main-nav" class="main-nav" aria-label="Navigation principale">
         ${navLinks.map(([href, label, id]) => `<a href="${href}"${key === id ? ' aria-current="page"' : ''}>${label}</a>`).join('')}
       </nav>
+      ${legalData.contact.phoneConfirmedByOwner ? `<a class="header-phone" href="tel:${esc(legalData.contact.phoneHref)}" aria-label="Appeler le ${esc(legalData.contact.phone)}">${icon('phone')}<span>${esc(legalData.contact.phone)}</span></a>` : ''}
     </div>
   </header>
   <main id="contenu">
     ${body}
   </main>
-  <footer class="site-footer"><div class="container footer-top"><a class="brand" href="index.html"><img class="brand-logo" src="img/logo.png" alt="" width="42" height="42"><span>${brand}<small>${owner}</small></span></a><p>Informatique et bois de chauffage.<br>Ille-et-Vilaine (35).</p><a class="text-link" href="#contenu">Retour en haut</a></div><div class="container footer-bottom"><p>© <span data-year>2026</span> ${brand} · ${owner}</p><nav aria-label="Informations du site"><button id="motion-toggle" class="motion-toggle" type="button" aria-pressed="false">Animations : actives</button><a href="mentions-legales.html">Informations légales & confidentialité</a><a href="mailto:${legalData.contact.email}">Contact</a></nav></div></footer>
+  <footer class="site-footer"><div class="container footer-top"><a class="brand" href="index.html"><img class="brand-logo" src="img/logo.png" alt="" width="42" height="42"><span>${brand}<small>${owner}</small></span></a><p>Informatique et bois de chauffage.<br>Ille-et-Vilaine (35).</p><a class="text-link" href="#contenu">Retour en haut</a></div><div class="container footer-bottom"><p>© <span data-year>2026</span> ${brand} · ${owner}<span class="footer-identity">${esc(legalData.owner.legalForm)} · SIRET ${esc(legalData.owner.headOfficeSiret)}</span></p><nav aria-label="Informations du site"><button id="motion-toggle" class="motion-toggle" type="button" aria-pressed="false">Animations : actives</button><a href="mentions-legales.html">Informations légales & confidentialité</a><a href="mailto:${legalData.contact.email}">Contact</a></nav></div></footer>
 </body>
 </html>`;
 }

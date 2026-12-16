@@ -151,7 +151,7 @@ export function legalPage(site, data = legalData) {
     </section>
     <p><a class="button button-primary" href="index.html">Revenir aux activités</a></p>
   </main>
-  <footer class="site-footer"><div class="container footer-bottom"><p>© ${esc(data.updatedAt.slice(0, 4))} ${esc(brand)} — ${esc(owner.displayName)}</p><a href="mailto:${esc(email)}">Contact</a></div></footer>
+  <footer class="site-footer"><div class="container footer-bottom"><p>© ${esc(data.updatedAt.slice(0, 4))} ${esc(brand)} — ${esc(owner.displayName)}<span class="footer-identity">${esc(owner.legalForm)} · SIRET ${esc(owner.headOfficeSiret)}</span></p><a href="mailto:${esc(email)}">Contact</a></div></footer>
 </body>
 </html>`;
 }

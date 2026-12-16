@@ -1,5 +1,5 @@
 import { layout, esc } from './layout.mjs';
-import { priceBlock, stepsBlock, proofBlock, contactSection, faqSection, stickyActions, heroAmbience, heroScene, serviceGrid, serviceDialog } from '../components.mjs';
+import { priceBlock, stepsBlock, proofBlock, contactSection, faqSection, stickyActions, heroAmbience, heroScene, serviceGrid, serviceDialog, commitmentsSection, lotsSection } from '../components.mjs';
 import { photoMarkup } from '../photos.mjs';
 import { legalData } from '../../legal-data.mjs';
 
@@ -63,8 +63,10 @@ export function offerPage(site, key) {
     </section>
     ${offerSection(sector)}
     ${priceBlock(sector.price)}
+    ${lotsSection(sector.lots)}
     ${stepsSection(sector)}
     ${proofBlock(sector.proofs)}
+    ${commitmentsSection(site.commitments)}
     ${faqSection(sector.faq?.slice(0, 3))}
     ${offerContact(site, sector, key)}
     ${stickyActions({ phoneHref: legalData.contact.phoneHref, cta: sector.cta })}`;

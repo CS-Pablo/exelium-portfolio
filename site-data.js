@@ -12,6 +12,20 @@ window.EXELIUM_SITE = {
     ]
   },
   about: { title: 'Qui suis-je', photo: null, text: null, zone: 'Ille-et-Vilaine (35)' },
+  /* Engagements écrits : à remplir uniquement par le titulaire. Tant qu'un champ est vide,
+     il n'apparaît pas ; si tous sont vides, la section entière est absente.
+     responseDelay, proposalDelay : nombre entier de jours ouvrés ; proposalFree : true/false ;
+     zones : [{ commune, mode }] (mode : ex. « retrait », « livraison », « sur place »). */
+  commitments: {
+    responseDelay: null,
+    proposalDelay: null,
+    proposalFree: null,
+    availability: '',
+    zones: [],
+    ownership: '',
+    backup: '',
+    maintenanceScope: ''
+  },
   sectors: {
     informatique: {
       label: 'Informatique', short: 'Le numérique', icon: 'code', file: 'informatique.html',
@@ -103,6 +117,9 @@ window.EXELIUM_SITE = {
     bois: {
       label: 'Bois de chauffage', short: 'Le chauffage', icon: 'flame', file: 'bois-de-chauffage.html', accent: 'wood',
       tier: 'ready', cta: 'Commander du bois', price: null,
+      /* Lots réels uniquement : { species, length, unit, dryingStart (AAAA-MM-JJ), quantity,
+         humidity: { value, date, method } ou null, availability }. Tableau vide : aucune section. */
+      lots: [],
       steps: [
         { title: 'Vous indiquez quantité et commune', text: 'Quantité recherchée, format de bûches et commune de livraison ou de retrait.', delay: null },
         { title: 'Je confirme disponibilité et prix', text: 'Les essences, disponibilités et conditions sont confirmées lors de l’échange.', delay: null },

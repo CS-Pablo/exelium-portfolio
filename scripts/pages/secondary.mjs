@@ -1,5 +1,5 @@
 import { layout, esc } from './layout.mjs';
-import { stepsBlock, faqSection, contactSection, heroAmbience, heroScene, serviceGrid, serviceDialog } from '../components.mjs';
+import { stepsBlock, faqSection, contactSection, heroAmbience, heroScene, serviceGrid, serviceDialog, commitmentsSection } from '../components.mjs';
 
 const formTitles = { 'espaces-verts': 'Décrivez votre extérieur', construction: 'Décrivez votre projet' };
 
@@ -38,6 +38,7 @@ export function secondaryPage(site, key, jsonLd = '') {
     ${prestationsSection(sector)}
     ${woodLink}
     <section id="etapes" class="steps-section section-pad container" aria-labelledby="steps-title"><h2 id="steps-title" data-reveal>Comment ça se passe</h2>${stepsBlock(sector.steps)}</section>
+    ${commitmentsSection(site.commitments)}
     ${faqSection(sector.faq)}
     ${secondaryContact(site, sector, key)}`;
   return layout({ key, title: sector.fullName, description: sector.meta, body, jsonLd });

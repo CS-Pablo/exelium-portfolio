@@ -44,13 +44,13 @@ export function homePage(site) {
         <p class="hero-description">Un seul interlocuteur, basé à Rennes, en Ille-et-Vilaine.</p>
       </div>
     </section>
-    <section id="prestations" class="entry-section container" aria-label="Choisir une activité">
+    <section class="entry-section container" aria-label="Choisir une activité">
       <div class="entry-grid">
       ${home.entries.map(e => entryCard(e, site.sectors[e.key])).join('\n      ')}
       </div>
     </section>
     ${otherActivities(site)}
-    <section id="approche" class="trust-block container" aria-labelledby="trust-title">
+    <section class="trust-block container" aria-labelledby="trust-title">
       <h2 id="trust-title">Un interlocuteur unique</h2>
       <p>${esc(home.lead.replace(/<[^>]+>/g, ''))}</p>
       <p>Zone d’intervention : ${esc(about.zone)}.</p>

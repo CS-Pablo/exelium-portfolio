@@ -42,5 +42,7 @@ test('contrast', () => {
 });
 
 test('theme-color-light', () => {
-  for (const name of pages) assert.match(fs.readFileSync(path.join(root, name), 'utf8'), /<meta name="theme-color" content="#fafaf7">/, name);
+  for (const name of ['index.html', 'informatique.html', 'bois-de-chauffage.html', 'espaces-verts.html', 'construction.html', 'qui-suis-je.html', 'mentions-legales.html']) {
+    assert.match(fs.readFileSync(path.join(root, name), 'utf8'), /<meta name="theme-color" content="#fafaf7">/, name);
+  }
 });

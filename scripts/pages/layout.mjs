@@ -49,11 +49,14 @@ export function layout({ key, title, description, body, jsonLd = '' }) {
   <meta property="og:locale" content="fr_FR">
   <link rel="icon" href="img/logo.png" type="image/png">
   <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="motion.css">
   <script src="site-data.js" defer></script>
-  <script src="app.js" defer></script>${jsonLd}
+  <script src="app.js" defer></script>
+  <script src="motion.js" defer></script>${jsonLd}
 </head>
 <body data-sector="${esc(key)}">
   <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <div class="reading-progress" aria-hidden="true"></div>
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="index.html" aria-label="${brand} — Accueil"><img class="brand-logo" src="img/logo.png" width="48" height="48" alt=""><span>${brand}<small>${owner}</small></span></a>

@@ -1,26 +1,29 @@
 import { layout, esc, icon } from './layout.mjs';
-import { when, contactSection } from '../components.mjs';
+import { when, contactSection, heroAmbience, cardScene } from '../components.mjs';
 import { legalData } from '../../legal-data.mjs';
 
 const audiences = { informatique: 'Entreprise', bois: 'Particulier' };
 const entryIcons = { informatique: 'code', bois: 'flame' };
 
 function entryCard(entry, sector) {
-  return `<a class="entry-card" href="${esc(sector.file)}" data-reveal>
+  return `<a class="entry-card tilt-card" href="${esc(sector.file)}" data-reveal>
+        ${cardScene(entry.key)}
+        <span class="entry-body">
         <span class="entry-icon">${icon(entryIcons[entry.key] || 'layers')}</span>
         <span class="entry-audience">${esc(audiences[entry.key] || '')} · ${esc(entry.audience)}</span>
         <strong class="entry-label">${esc(entry.label)}</strong>
         <span class="entry-text">${esc(entry.text)}</span>
         <span class="entry-cta">${esc(entry.cta)}${icon('plus')}</span>
+        </span>
       </a>`;
 }
 
 function otherActivities(site) {
   const others = Object.values(site.sectors).filter(s => s.tier !== 'ready');
   return when(others, list => `<section class="other-activities container" aria-labelledby="other-title">
-      <h2 id="other-title">Autres activités</h2>
-      <p>Réalisées au cas par cas, sur étude de votre projet.</p>
-      <ul>${list.map(s => `<li><a href="${esc(s.file)}">${esc(s.label)}</a></li>`).join('')}</ul>
+      <h2 id="other-title" data-reveal>Autres activités</h2>
+      <p data-reveal>Réalisées au cas par cas, sur étude de votre projet.</p>
+      <ul data-reveal>${list.map(s => `<li><a href="${esc(s.file)}">${esc(s.label)}</a></li>`).join('')}</ul>
     </section>`);
 }
 
@@ -37,7 +40,9 @@ function homeContact(site) {
 export function homePage(site, jsonLd = '') {
   const { home, about } = site;
   const body = `<section class="hero home-hero container" aria-labelledby="hero-title">
+      ${heroAmbience()}
       <div class="hero-copy">
+        <p class="activity-name"><span class="eyebrow-line" aria-hidden="true"></span>${esc(site.brand)} · ${esc(about.zone)}</p>
         <h1 id="hero-title">Des outils numériques pour les pros. Du bois de chauffage pour chez vous.</h1>
         <p class="hero-description">Un seul interlocuteur, basé à Rennes, en Ille-et-Vilaine.</p>
       </div>
@@ -48,7 +53,7 @@ export function homePage(site, jsonLd = '') {
       </div>
     </section>
     ${otherActivities(site)}
-    <section class="trust-block container" aria-labelledby="trust-title">
+    <section class="trust-block container" aria-labelledby="trust-title" data-reveal>
       <h2 id="trust-title">Un interlocuteur unique</h2>
       <p>${esc(home.lead.replace(/<[^>]+>/g, ''))}</p>
       <p>Zone d’intervention : ${esc(about.zone)}.</p>

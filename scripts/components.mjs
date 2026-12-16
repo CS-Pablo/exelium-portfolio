@@ -1,4 +1,5 @@
 import { icon as pageIcon } from './pages/layout.mjs';
+import { illustration } from './illustrations.mjs';
 import { legalData } from '../legal-data.mjs';
 import { contactSuccessPath, fieldLimits, honeypotField } from './contact.mjs';
 
@@ -11,14 +12,39 @@ export function when(value, render) {
   return render(value);
 }
 
+const sceneTitles = {
+  informatique: 'L’atelier numérique',
+  bois: 'Du bois à la bûche',
+  'espaces-verts': 'Un extérieur entretenu',
+  construction: 'Votre projet prend forme',
+};
+
+/** Ambiance de héros : halos lumineux et trame, purement décoratifs. */
+export function heroAmbience() {
+  return `<div class="hero-ambience" aria-hidden="true"><span class="ambient-orb orb-one"></span><span class="ambient-orb orb-two"></span><span class="hero-grid"></span></div>`;
+}
+
+/** Scène illustrée animée (cadre, légende, SVG). Décorative : animée par motion.css et motion.js. */
+export function heroScene(key) {
+  return `<figure class="hero-scene tilt-card" data-scene>
+        <figcaption class="scene-topline"><span>${esc(sceneTitles[key] || '')}</span><span class="scene-dots" aria-hidden="true"><i></i><i></i><i></i></span></figcaption>
+        <div class="scene-canvas">${illustration(key)}</div>
+      </figure>`;
+}
+
+/** Même illustration, sans cadre ni légende, pour une carte (dans un lien). */
+export function cardScene(key) {
+  return `<span class="card-scene scene-canvas" data-scene aria-hidden="true">${illustration(key)}</span>`;
+}
+
 /** FAQ en <details> ; rien si la liste est vide. */
 export function faqSection(list) {
-  return when(list, items => `<section class="faq-section section-pad container" aria-labelledby="faq-title"><h2 id="faq-title">Questions fréquentes</h2><div class="faq-list">${items.map(q => `<details class="faq-item"><summary>${esc(q.question)}${pageIcon('plus')}</summary><div class="faq-answer"><p>${esc(q.answer)}</p></div></details>`).join('')}</div></section>`);
+  return when(list, items => `<section class="faq-section section-pad container" aria-labelledby="faq-title"><h2 id="faq-title" data-reveal>Questions fréquentes</h2><div class="faq-list">${items.map(q => `<details class="faq-item" data-reveal><summary>${esc(q.question)}${pageIcon('plus')}</summary><div class="faq-answer"><p>${esc(q.answer)}</p></div></details>`).join('')}</div></section>`);
 }
 
 /** Bloc tarif : rien tant que le prix n'est pas fourni (`price` null). */
 export function priceBlock(price) {
-  return when(price, p => `<section class="price-block" aria-label="Tarif">
+  return when(price, p => `<section class="price-block" aria-label="Tarif" data-reveal>
       <p class="price-label">${esc(p.label)}</p>
       <p class="price-amount"><strong>${esc(p.amount)}</strong> <span>${esc(p.unit)}</span></p>
       ${when(p.note, note => `<p class="price-note">${esc(note)}</p>`)}
@@ -27,12 +53,12 @@ export function priceBlock(price) {
 
 /** Étapes numérotées ; le délai n'apparaît que s'il est renseigné. */
 export function stepsBlock(steps) {
-  return when(steps, list => `<ol class="steps-list">${list.map((s, i) => `<li class="step"><span class="step-number" aria-hidden="true">${i + 1}</span><div><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p>${when(s.delay, d => `<p class="step-delay">${esc(d)}</p>`)}</div></li>`).join('')}</ol>`);
+  return when(steps, list => `<ol class="steps-list">${list.map((s, i) => `<li class="step" data-reveal><span class="step-number" aria-hidden="true">${i + 1}</span><div><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p>${when(s.delay, d => `<p class="step-delay">${esc(d)}</p>`)}</div></li>`).join('')}</ol>`);
 }
 
 /** Preuves (réalisations, avis) : rien tant qu'aucune n'est fournie. */
 export function proofBlock(proofs) {
-  return when(proofs, list => `<section class="proof-block container" aria-labelledby="proof-title"><h2 id="proof-title">Ils en parlent</h2><ul>${list.map(p => `<li><strong>${esc(p.title)}</strong>${when(p.text, t => ` <span>${esc(t)}</span>`)}</li>`).join('')}</ul></section>`);
+  return when(proofs, list => `<section class="proof-block container" aria-labelledby="proof-title"><h2 id="proof-title">Ils en parlent</h2><ul>${list.map(p => `<li class="tilt-card" data-reveal><strong>${esc(p.title)}</strong>${when(p.text, t => ` <span>${esc(t)}</span>`)}</li>`).join('')}</ul></section>`);
 }
 
 function fieldMarkup(f) {
@@ -71,7 +97,7 @@ export function stickyActions({ phoneHref, cta }) {
  * `heading` est du HTML de confiance (titre h2), `eyebrow` facultatif.
  */
 export function contactSection(site, { heading, eyebrow = '', form }) {
-  return `<section id="contact" class="contact-section section-pad" aria-labelledby="contact-title"><div class="container contact-layout"><div class="contact-copy">${eyebrow ? `<p class="eyebrow">${esc(eyebrow)}</p>` : ''}<h2 id="contact-title">${heading}</h2><div class="contact-methods"><a href="tel:${legalData.contact.phoneHref}">${pageIcon('phone')}<span><small>Appelez</small><strong>${legalData.contact.phone}</strong></span></a><a href="mailto:${site.email}">${pageIcon('mail')}<span><small>Écrivez</small><strong>${site.email}</strong></span></a></div></div>
+  return `<section id="contact" class="contact-section section-pad" aria-labelledby="contact-title"><div class="container contact-layout"><div class="contact-copy" data-reveal>${eyebrow ? `<p class="eyebrow">${esc(eyebrow)}</p>` : ''}<h2 id="contact-title">${heading}</h2><div class="contact-methods"><a href="tel:${legalData.contact.phoneHref}">${pageIcon('phone')}<span><small>Appelez</small><strong>${legalData.contact.phone}</strong></span></a><a href="mailto:${site.email}">${pageIcon('mail')}<span><small>Écrivez</small><strong>${site.email}</strong></span></a></div></div>
       ${shortForm(form)}
     </div></section>`;
 }

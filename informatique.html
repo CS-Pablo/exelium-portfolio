@@ -14,12 +14,15 @@
   <meta property="og:locale" content="fr_FR">
   <link rel="icon" href="img/logo.png" type="image/png">
   <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="motion.css">
   <script src="site-data.js" defer></script>
   <script src="app.js" defer></script>
+  <script src="motion.js" defer></script>
 </head>
 <body data-sector="informatique">
 <svg class="logo-filter-defs" xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false"><defs><filter id="exelium-champagne" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.08 0 0.92 0 0  0.16 0.80 0.04 0 0  0.78 0 0.22 0 0  0 0 0 1 0"/></filter></defs></svg>
   <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <div class="reading-progress" aria-hidden="true"></div>
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="index.html" aria-label="EXELIUM CORP. — Accueil"><img class="brand-logo" src="img/logo.png" width="48" height="48" alt=""><span>EXELIUM CORP.<small>EI SAURON CYRIL</small></span></a>
@@ -31,27 +34,96 @@
   </header>
   <main id="contenu">
     <section class="hero offer-hero container" aria-labelledby="hero-title">
+      <div class="hero-ambience" aria-hidden="true"><span class="ambient-orb orb-one"></span><span class="ambient-orb orb-two"></span><span class="hero-grid"></span></div>
       <div class="hero-copy">
-        <p class="activity-name">Exelium Corp - Prestations Informatiques</p>
+        <p class="activity-name"><span class="eyebrow-line" aria-hidden="true"></span>Exelium Corp - Prestations Informatiques</p>
         <h1 id="hero-title">Le numérique,<br><em>à votre mesure.</em></h1>
         <p class="hero-description">Des outils adaptés à votre métier, des automatismes pensés pour vos usages et des sites web qui donnent une place claire à votre activité.</p>
         <div class="hero-actions"><a class="button button-primary" href="#contact">Demander un devis</a></div>
       </div>
-      <div class="hero-photo"><img class="editorial-photo" src="img/photo-preparation-logiciel-600.webp" srcset="img/photo-preparation-logiciel-600.webp 600w, img/photo-preparation-logiciel-1200.webp 1200w" sizes="(max-width: 900px) calc(100vw - 40px), 560px"
+      <div class="hero-visual">
+        <figure class="hero-scene tilt-card" data-scene>
+        <figcaption class="scene-topline"><span>L’atelier numérique</span><span class="scene-dots" aria-hidden="true"><i></i><i></i><i></i></span></figcaption>
+        <div class="scene-canvas"><svg class="sector-illustration illustration-informatique" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" fill="none">
+    <defs>
+      <radialGradient id="informatique-halo"><stop stop-color="var(--accent)" stop-opacity=".2"/><stop offset="1" stop-color="var(--accent)" stop-opacity="0"/></radialGradient>
+      <linearGradient id="informatique-panel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="var(--surface)"/><stop offset="1" stop-color="var(--accent)" stop-opacity=".13"/></linearGradient>
+      <linearGradient id="informatique-accent" x1="0" y1="0" x2="1" y2="1"><stop stop-color="var(--accent)" stop-opacity=".65"/><stop offset="1" stop-color="var(--accent)" stop-opacity=".12"/></linearGradient>
+      <linearGradient id="informatique-glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="var(--accent)" stop-opacity=".18"/><stop offset="1" stop-color="var(--accent)" stop-opacity=".03"/></linearGradient>
+    </defs>
+    <ellipse cx="405" cy="270" rx="360" ry="245" fill="url(#informatique-halo)"/>
+
+    <g stroke="var(--muted)" stroke-opacity=".14" stroke-width="1"><path d="M68 425H733M97 405v39m26-39v39m26-39v39m26-39v39m26-39v39m26-39v39m26-39v39m26-39v39m26-39v39"/><circle cx="259" cy="256" r="180" stroke-dasharray="3 12"/><path d="M72 112h84m-42-17v34M650 61h75m-15-13v26"/></g>
+    <ellipse cx="240" cy="423" rx="171" ry="29" fill="var(--accent)" opacity=".075"/>
+    <path class="illustration-draw" d="M81 373v-48l31-31h43M86 200h53l26 26m-67-40h36l41 40M332 419h54l27-27h30" stroke="var(--accent)" stroke-opacity=".4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <g fill="var(--accent)" opacity=".6"><circle cx="81" cy="377" r="3"/><circle cx="86" cy="200" r="3"/><circle cx="98" cy="186" r="3"/><circle cx="443" cy="392" r="3"/></g>
+    <path d="M139 396h119l18 13v13H121v-13l18-13Z" fill="var(--surface)" stroke="var(--accent)" stroke-opacity=".65" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M139 396h119l18 13H121l18-13Z" fill="url(#informatique-glass)"/>
+    <path d="M157 344h83l10 53h-103l10-53Z" fill="var(--surface)" stroke="var(--accent)" stroke-opacity=".55" stroke-width="1.8" stroke-linejoin="round"/>
+    <rect x="157" y="365" width="84" height="12" rx="6" fill="var(--accent)" opacity=".13"/>
+    <path d="M168 370h35m-35 5h23" stroke="var(--accent)" stroke-opacity=".45" stroke-linecap="round"/>
+    <g fill="var(--accent)" opacity=".6"><circle cx="139" cy="414" r="2.5"/><circle cx="259" cy="414" r="2.5"/><circle cx="172" cy="388" r="2"/><circle cx="225" cy="388" r="2"/></g>
+    <g class="robot-upper-arm">
+      <path d="m175 317 59-112c7-13 25-18 37-9s15 24 7 37l-64 110c-8 12-24 15-35 6s-11-23-4-32Z" fill="var(--surface)" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round"/>
+      <path d="m188 319 57-108c3-6 10-8 15-5s7 10 3 16l-60 105c-3 6-10 8-14 4s-4-7-1-12Z" fill="url(#informatique-accent)"/>
+      <path d="m185 301 29 15m-4-63 28 15m-14-42 27 15" stroke="var(--accent)" stroke-opacity=".4" stroke-width="1.6"/>
+      <path d="m180 324 61-115" stroke="var(--text)" stroke-opacity=".12" stroke-width="2" stroke-linecap="round"/>
+      <g class="robot-forearm">
+        <path d="m264 194 106 36c12 5 17 17 12 28s-16 16-28 11l-105-39c-12-5-17-16-12-27s16-14 27-9Z" fill="var(--surface)" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round"/>
+        <path d="m270 207 92 31c6 2 9 7 7 12s-7 7-13 5l-93-34c-6-2-9-6-7-11s8-5 14-3Z" fill="url(#informatique-accent)"/>
+        <path d="m305 212-10 27m33-19-10 28m32-20-10 27" stroke="var(--accent)" stroke-opacity=".3" stroke-width="1.5"/>
+        <path d="m283 204 65 21" stroke="var(--text)" stroke-opacity=".14" stroke-width="2" stroke-linecap="round"/>
+        <g class="robot-gripper">
+          <path d="m369 237 29 9-7 25-29-9 7-25Z" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="m396 246 16-12h14v10h-10l-13 12m-12 15 13 13h14v-10h-10l-9-10" fill="var(--surface)" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M420 244v-9m-8 39v9" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="381" cy="254" r="7" fill="url(#informatique-glass)" stroke="var(--accent)" stroke-opacity=".65"/>
+        </g>
+        <circle cx="365" cy="250" r="18" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>
+        <circle cx="365" cy="250" r="10" fill="url(#informatique-accent)" stroke="var(--accent)" stroke-opacity=".6"/>
+        <path d="m362 247 6 6m0-6-6 6" stroke="var(--accent)" stroke-width="1.3"/>
+      </g>
+      <circle cx="255" cy="213" r="24" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>
+      <circle cx="255" cy="213" r="15" fill="url(#informatique-glass)" stroke="var(--accent)" stroke-opacity=".65" stroke-width="1.5"/>
+      <circle cx="255" cy="213" r="5" fill="var(--accent)" opacity=".6"/>
+      <path d="M255 186v7m0 40v7m-27-27h7m40 0h7" stroke="var(--accent)" stroke-opacity=".4" stroke-width="1.5"/>
+    </g>
+    <circle cx="195" cy="330" r="30" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>
+    <circle cx="195" cy="330" r="21" fill="url(#informatique-glass)" stroke="var(--accent)" stroke-opacity=".65" stroke-width="1.5"/>
+    <circle cx="195" cy="330" r="10" fill="url(#informatique-accent)"/>
+    <path d="M195 307v7m0 32v7m-23-23h7m32 0h7" stroke="var(--accent)" stroke-opacity=".5" stroke-width="1.5"/>
+    <g stroke="var(--accent)" stroke-opacity=".28" stroke-width="1.5"><path d="M434 110v300m-13-287 13-13 13 13m-26 274 13 13 13-13"/></g>
+    <path class="robot-signal" d="m405 259 15 0 15-23h47" stroke="var(--accent)" stroke-opacity=".8" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 8"/>
+    <g stroke="var(--accent)" stroke-linejoin="round">
+      <path d="M470 316h240v25H470z" fill="var(--surface)" stroke-opacity=".6"/>
+      <path d="M502 341v77m177-77v77M487 418h31m146 0h31" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"/>
+      <rect x="474" y="130" width="228" height="149" rx="12" fill="var(--surface)" stroke-opacity=".7" stroke-width="2"/>
+      <rect x="488" y="144" width="200" height="116" rx="6" fill="url(#informatique-glass)" stroke-opacity=".25"/>
+      <path d="M490 183h196m-196 38h196m-150-75v112m52-112v112m51-112v112" stroke-opacity=".16"/>
+      <path d="M502 224h34l17-33 20 47 26-61 16 24h59" stroke-opacity=".8" stroke-width="3" stroke-linecap="round"/>
+      <path class="robot-screen-scan" d="M498 151v102" stroke-width="3" stroke-linecap="round"/>
+      <path d="M577 279h22v24h31v13h-84v-13h31Z" fill="url(#informatique-glass)" stroke-opacity=".55"/>
+    </g>
+    <g fill="var(--accent)" opacity=".45"><circle cx="377" cy="87" r="3"/><circle cx="689" cy="455" r="3"/></g>
+
+  </svg></div>
+      </figure>
+        <div class="hero-photo"><img class="editorial-photo" src="img/photo-preparation-logiciel-600.webp" srcset="img/photo-preparation-logiciel-600.webp 600w, img/photo-preparation-logiciel-1200.webp 1200w" sizes="(max-width: 767px) 45vw, 260px"
       width="1200" height="676" alt="Prise de notes devant un écran affichant du code" loading="lazy" decoding="async"></div>
+      </div>
     </section>
     <section id="offre" class="offer-section section-pad container" aria-labelledby="offer-title">
-      <h2 id="offer-title">Ce que vous obtenez</h2>
-      <ul id="prestations" class="offer-list"><li class="offer-card"><h3>Logiciels métier sur mesure</h3><p>Gestion de dossiers, suivi d’activité, informations partagées : un logiciel pensé autour de vos méthodes, de vos utilisateurs et de vos priorités.</p></li><li class="offer-card"><h3>Robotique &amp; automates</h3><p>Étudier une tâche répétitive, relier un équipement ou concevoir un automatisme : des solutions définies selon votre matériel et son environnement.</p></li><li class="offer-card"><h3>Sites web &amp; vitrines</h3><p>Création ou refonte d’un site vitrine, de pages de services ou d’une application web pour présenter votre activité et guider vos visiteurs vers le contact.</p></li><li class="offer-card"><h3>Évolution &amp; accompagnement</h3><p>Adapter un logiciel, corriger une difficulté ou étudier la connexion de vos outils pour faire évoluer votre environnement numérique selon vos besoins.</p></li></ul>
+      <h2 id="offer-title" data-reveal>Ce que vous obtenez</h2>
+      <ul id="prestations" class="offer-list"><li class="offer-card tilt-card" data-reveal><h3>Logiciels métier sur mesure</h3><p>Gestion de dossiers, suivi d’activité, informations partagées : un logiciel pensé autour de vos méthodes, de vos utilisateurs et de vos priorités.</p></li><li class="offer-card tilt-card" data-reveal><h3>Robotique &amp; automates</h3><p>Étudier une tâche répétitive, relier un équipement ou concevoir un automatisme : des solutions définies selon votre matériel et son environnement.</p></li><li class="offer-card tilt-card" data-reveal><h3>Sites web &amp; vitrines</h3><p>Création ou refonte d’un site vitrine, de pages de services ou d’une application web pour présenter votre activité et guider vos visiteurs vers le contact.</p></li><li class="offer-card tilt-card" data-reveal><h3>Évolution &amp; accompagnement</h3><p>Adapter un logiciel, corriger une difficulté ou étudier la connexion de vos outils pour faire évoluer votre environnement numérique selon vos besoins.</p></li></ul>
     </section>
 
     <section id="etapes" class="steps-section section-pad container" aria-labelledby="steps-title">
-      <h2 id="steps-title">Comment ça se passe</h2>
-      <ol class="steps-list"><li class="step"><span class="step-number" aria-hidden="true">1</span><div><h3>Vous décrivez votre besoin</h3><p>Votre activité, les utilisateurs concernés et ce que vous souhaitez simplifier.</p></div></li><li class="step"><span class="step-number" aria-hidden="true">2</span><div><h3>Je vous propose une solution chiffrée</h3><p>Une proposition adaptée à votre demande, avant de démarrer.</p></div></li><li class="step"><span class="step-number" aria-hidden="true">3</span><div><h3>On construit, vous validez à chaque étape</h3><p>Le projet avance par étapes que vous validez.</p></div></li></ol>
+      <h2 id="steps-title" data-reveal>Comment ça se passe</h2>
+      <ol class="steps-list"><li class="step" data-reveal><span class="step-number" aria-hidden="true">1</span><div><h3>Vous décrivez votre besoin</h3><p>Votre activité, les utilisateurs concernés et ce que vous souhaitez simplifier.</p></div></li><li class="step" data-reveal><span class="step-number" aria-hidden="true">2</span><div><h3>Je vous propose une solution chiffrée</h3><p>Une proposition adaptée à votre demande, avant de démarrer.</p></div></li><li class="step" data-reveal><span class="step-number" aria-hidden="true">3</span><div><h3>On construit, vous validez à chaque étape</h3><p>Le projet avance par étapes que vous validez.</p></div></li></ol>
     </section>
 
-    <section class="faq-section section-pad container" aria-labelledby="faq-title"><h2 id="faq-title">Questions fréquentes</h2><div class="faq-list"><details class="faq-item"><summary>Faut-il déjà disposer d’un cahier des charges ?<svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="faq-answer"><p>Non. Vous pouvez commencer par décrire votre activité, une difficulté ou une idée. Des exemples de documents, des captures de votre outil actuel ou un parcours utilisateur aident ensuite à préciser le besoin.</p></div></details><details class="faq-item"><summary>Peut-on faire évoluer un outil déjà en place ?<svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="faq-answer"><p>Oui, le besoin peut porter sur un logiciel ou un site existant. Les possibilités dépendent de son fonctionnement, de sa documentation et des accès disponibles ; le périmètre est précisé après examen.</p></div></details><details class="faq-item"><summary>Un site web peut-il accompagner une activité locale ?<svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="faq-answer"><p>Un site vitrine peut présenter vos prestations, expliquer votre façon de travailler et proposer des moyens de contact. Les pages, les contenus et les fonctionnalités sont définis selon votre public et vos objectifs.</p></div></details></div></section>
-    <section id="contact" class="contact-section section-pad" aria-labelledby="contact-title"><div class="container contact-layout"><div class="contact-copy"><h2 id="contact-title">Une idée de logiciel, un outil à améliorer ou une tâche à automatiser ?</h2><div class="contact-methods"><a href="tel:+33751014594"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3-4 1c-3 5 11 19 16 16l1-4-5-2-2 2-6-6 2-2-2-5Z"/></svg><span><small>Appelez</small><strong>+33 7 51 01 45 94</strong></span></a><a href="mailto:csauron.exelium@gmail.com"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg><span><small>Écrivez</small><strong>csauron.exelium@gmail.com</strong></span></a></div></div>
+    <section class="faq-section section-pad container" aria-labelledby="faq-title"><h2 id="faq-title" data-reveal>Questions fréquentes</h2><div class="faq-list"><details class="faq-item" data-reveal><summary>Faut-il déjà disposer d’un cahier des charges ?<svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="faq-answer"><p>Non. Vous pouvez commencer par décrire votre activité, une difficulté ou une idée. Des exemples de documents, des captures de votre outil actuel ou un parcours utilisateur aident ensuite à préciser le besoin.</p></div></details><details class="faq-item" data-reveal><summary>Peut-on faire évoluer un outil déjà en place ?<svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="faq-answer"><p>Oui, le besoin peut porter sur un logiciel ou un site existant. Les possibilités dépendent de son fonctionnement, de sa documentation et des accès disponibles ; le périmètre est précisé après examen.</p></div></details><details class="faq-item" data-reveal><summary>Un site web peut-il accompagner une activité locale ?<svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="faq-answer"><p>Un site vitrine peut présenter vos prestations, expliquer votre façon de travailler et proposer des moyens de contact. Les pages, les contenus et les fonctionnalités sont définis selon votre public et vos objectifs.</p></div></details></div></section>
+    <section id="contact" class="contact-section section-pad" aria-labelledby="contact-title"><div class="container contact-layout"><div class="contact-copy" data-reveal><h2 id="contact-title">Une idée de logiciel, un outil à améliorer ou une tâche à automatiser ?</h2><div class="contact-methods"><a href="tel:+33751014594"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3-4 1c-3 5 11 19 16 16l1-4-5-2-2 2-6-6 2-2-2-5Z"/></svg><span><small>Appelez</small><strong>+33 7 51 01 45 94</strong></span></a><a href="mailto:csauron.exelium@gmail.com"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg><span><small>Écrivez</small><strong>csauron.exelium@gmail.com</strong></span></a></div></div>
       <form id="quote-form" class="contact-form" name="contact-informatique" method="post" action="/demande-recue.html" data-netlify="true" netlify-honeypot="website" aria-describedby="quote-privacy">
         <div class="form-title"><h3>Décrivez votre besoin</h3></div>
         <p class="contact-preview-note" data-contact-preview hidden>Aperçu local. Aucun message ne sera transmis.</p>

@@ -1,9 +1,9 @@
 import { layout, esc } from './layout.mjs';
-import { priceBlock, stepsBlock, proofBlock, contactSection, faqSection, stickyActions } from '../components.mjs';
+import { priceBlock, stepsBlock, proofBlock, contactSection, faqSection, stickyActions, heroAmbience, heroScene } from '../components.mjs';
 import { photoMarkup } from '../photos.mjs';
 import { legalData } from '../../legal-data.mjs';
 
-const heroSizes = '(max-width: 900px) calc(100vw - 40px), 560px';
+const heroSizes = '(max-width: 767px) 45vw, 260px';
 
 /** Champs courts par secteur : au plus quatre champs visibles. */
 const formFields = {
@@ -27,14 +27,14 @@ const formFields = {
 
 function offerSection(sector) {
   return `<section id="offre" class="offer-section section-pad container" aria-labelledby="offer-title">
-      <h2 id="offer-title">Ce que vous obtenez</h2>
-      <ul id="prestations" class="offer-list">${sector.services.map(s => `<li class="offer-card"><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></li>`).join('')}</ul>
+      <h2 id="offer-title" data-reveal>Ce que vous obtenez</h2>
+      <ul id="prestations" class="offer-list">${sector.services.map(s => `<li class="offer-card tilt-card" data-reveal><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></li>`).join('')}</ul>
     </section>`;
 }
 
 function stepsSection(sector) {
   return `<section id="etapes" class="steps-section section-pad container" aria-labelledby="steps-title">
-      <h2 id="steps-title">Comment ça se passe</h2>
+      <h2 id="steps-title" data-reveal>Comment ça se passe</h2>
       ${stepsBlock(sector.steps)}
     </section>`;
 }
@@ -48,13 +48,17 @@ function offerContact(site, sector, key) {
 export function offerPage(site, key) {
   const sector = site.sectors[key];
   const body = `<section class="hero offer-hero container" aria-labelledby="hero-title">
+      ${heroAmbience()}
       <div class="hero-copy">
-        <p class="activity-name">${esc(sector.fullName)}</p>
+        <p class="activity-name"><span class="eyebrow-line" aria-hidden="true"></span>${esc(sector.fullName)}</p>
         <h1 id="hero-title">${sector.title}</h1>
         <p class="hero-description">${esc(sector.description)}</p>
         <div class="hero-actions"><a class="button button-primary" href="#contact">${esc(sector.cta)}</a></div>
       </div>
-      <div class="hero-photo">${photoMarkup(sector.showcase.photo, heroSizes)}</div>
+      <div class="hero-visual">
+        ${heroScene(key)}
+        <div class="hero-photo">${photoMarkup(sector.showcase.photo, heroSizes)}</div>
+      </div>
     </section>
     ${offerSection(sector)}
     ${priceBlock(sector.price)}

@@ -12,7 +12,7 @@ Le site présente deux offres prêtes et deux activités en retrait, sous une se
 - `qui-suis-je.html` : présentation du titulaire ; `mentions-legales.html` et `demande-recue.html` : pages légale et de confirmation.
 - Anciennes adresses conservées en redirection : `home.html`, `services.html`, `about.html`, `contact.html`, `web.html`, `development.html`, `security.html`, `consulting.html`.
 
-Le générateur `scripts/generate-pages.mjs` s’appuie sur quatre gabarits dans `scripts/pages/` (`home.mjs`, `offer.mjs`, `secondary.mjs`, `about.mjs`), le gabarit commun `layout.mjs` et les composants partagés de `scripts/components.mjs` (tarif, étapes, preuves, FAQ, formulaire court, section contact, barre collante). Un bloc dont la valeur vaut `null` ou une liste vide n’est pas affiché. Toute l’apparence tient dans la feuille `theme.css` (thème clair, couleur d’accent par activité).
+Le générateur `scripts/generate-pages.mjs` s’appuie sur quatre gabarits dans `scripts/pages/` (`home.mjs`, `offer.mjs`, `secondary.mjs`, `about.mjs`), le gabarit commun `layout.mjs` et les composants partagés de `scripts/components.mjs` (tarif, étapes, preuves, FAQ, formulaire court, section contact, barre collante). Un bloc dont la valeur vaut `null` ou une liste vide n’est pas affiché. L’apparence tient dans `theme.css` (thème clair, couleur d’accent par activité) ; le mouvement et la matière (scènes illustrées de `scripts/illustrations.mjs`, halos, cartes inclinables, reflets, barre de lecture) dans `motion.css`, et l’animation des scènes dans `motion.js` (suspendue hors écran, en pause ou en mouvement réduit).
 
 ### Cinq formulaires Netlify
 

@@ -15,3 +15,6 @@ exelium-netlify.zip
 *.p12
 *.pfx
 .netlify/
+
+rendus/sortie/
+rendus/outils/

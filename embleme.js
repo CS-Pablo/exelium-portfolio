@@ -103,7 +103,7 @@
         peindre(prete('f' + choix) || plusProche(choix * PAS), k, d);
         if (d) { const g = dessin.createLinearGradient(L * .42, 0, L * .62, 0); g.addColorStop(0, '#00071200'); g.addColorStop(1, '#000712'); dessin.globalAlpha = k; dessin.fillStyle = g; dessin.fillRect(L * .42, 0, L * .58, H); }
       }
-      if (images.size) racine.classList.add('anime');
+      if (!racine.classList.contains('anime') && [...images.keys()].some(prete)) racine.classList.add('anime');
       const sens = but >= tc ? 1 : -1; for (let k = 1; k < 4; k++) prete('t' + (bas + sens * k))?.decode?.().catch(() => {});
     }
     if (mouvant && !document.hidden) reveiller();
@@ -116,7 +116,12 @@
   document.documentElement.addEventListener('pointerleave', () => { souris = null; });
   debout.addEventListener('change', () => { charger(); reveiller(); });
   let etait = calme();
-  new MutationObserver(() => { if (calme() !== etait) { etait = calme(); if (!etait && !images.has('t1')) charger(); if (etait) ETAPES.forEach((_, i) => { if (!images.has('f' + i)) charger(); }); } dernier = ''; reveiller(); }).observe(racine, { attributes: true, attributeFilter: ['class'] });
+  new MutationObserver(() => {
+    if (calme() === etait) return;
+    etait = calme();
+    if ((!etait && !images.has('t1')) || (etait && ETAPES.some((_, i) => !images.has('f' + i)))) charger();
+    dernier = ''; reveiller();
+  }).observe(racine, { attributes: true, attributeFilter: ['class'] });
   new MutationObserver(reveiller).observe(demande, { attributes: true, attributeFilter: ['data-choix'] });
   mesurer(); charger(); reveiller();
 })();

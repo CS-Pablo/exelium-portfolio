@@ -53,7 +53,7 @@ function guidedForm() {
             </fieldset>
             <fieldset data-pour="bois">
               <legend>Quelle quantité de bois ?</legend>
-              ${[['Environ 1 stère', 5], ['2 à 3 stères', 11], ['4 stères ou plus', 18], ['À définir ensemble', 9]].map(([v, n]) => choice('details', v, ` data-buches="${n}"`)).join('\n              ')}
+              ${[['Environ 1 m³', 5], ['2 à 3 m³', 11], ['4 m³ ou plus', 18], ['À définir ensemble', 9]].map(([v, n]) => choice('details', v, ` data-buches="${n}"`)).join('\n              ')}
             </fieldset>
           </div>
           <fieldset class="etape">

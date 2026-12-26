@@ -224,7 +224,7 @@
   };
   const souris = { x: 0, y: 0, a: 0, b: 0 };
   // caméra : cadre amorti, pour que défilement et choix de la demande s'enchaînent sans saut
-  const cadre = {}, viseCadre = (s, dem) => { const q = vueDe(s); return { tx: q.t[0], ty: q.t[1], tz: q.t[2], a: q.a * Math.PI / 180, e: q.e * Math.PI / 180, l: q.l, h: q.h, dx: debout ? 0 : dem ? -.22 : .21, dy: debout ? (dem ? .33 : .235) : -.02, place: dem && debout ? .3 : .44 }; };
+  const cadre = {}, viseCadre = (s, dem) => { const q = vueDe(s); return { tx: q.t[0], ty: q.t[1], tz: q.t[2], a: q.a * Math.PI / 180, e: q.e * Math.PI / 180, l: q.l, h: q.h, dx: debout ? 0 : dem ? -.22 : .21, dy: debout ? (dem ? .33 : .26 - 36 / HY) : -.02, place: dem && debout ? .3 : .45 - 72 / HY }; };
 
   const bout = V(1.3, 2.5, 1.3), dir = BAS.clone(), depart = V(), dirDepart = BAS.clone(), A = V(), B = V(), D = V();
   let serre = 0, encours = '', p = 0, raf = 0, avant = 0, lent = 0;

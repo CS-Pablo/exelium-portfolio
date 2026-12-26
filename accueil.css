@@ -76,7 +76,7 @@ html { scroll-padding-top: 72px; }
   .decor::before { background-image: radial-gradient(90vmax 60vmax at 50% 30%, #ee8a35, #b4470f 46%, #581d07 100%); background-position: 0 0; }
   .decor { background-position: 0 0; }
   .decor-image { top: 72px; width: 100%; translate: none; }
-  .pose { align-items: flex-start; min-height: 112svh; padding-block: 58svh 28px; }
+  .pose { align-items: flex-start; min-height: 112svh; padding-block: 61svh 28px; }
   .home-hero { min-height: calc(100svh - 72px); padding-top: calc(50svh - 72px); padding-bottom: 20px; }
   .pose-texte, .home-hero .pose-texte { width: 100%; max-width: 620px; }
   .pose h1 { font-size: clamp(1.9rem, min(9.2vw, 4.9svh), 4.4rem); }

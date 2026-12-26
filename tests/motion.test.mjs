@@ -39,16 +39,21 @@ test('no-inline-style-or-script', () => {
   }
 });
 
-test('hero-scenes-on-home-and-offers', () => {
-  const home = readPage('index.html');
-  assert.match(home, /<canvas id="scene">/);
-  assert.match(read('scene.js'), /motion-paused/); // l'atelier 3D suit la même pause
-  assert.match(home, /class="entry-card tilt-card"/);
-  for (const [name, scene] of [['informatique.html', 'informatique'], ['bois-de-chauffage.html', 'tree-dismantling'], ['espaces-verts.html', 'espaces-verts'], ['construction.html', 'construction']]) {
-    const html = readPage(name);
-    assert.match(html, /<figure class="hero-scene tilt-card" data-scene>/, name);
-    assert.match(html, new RegExp(`class="sector-illustration illustration-${scene}"[^>]*aria-hidden="true"`), name);
-    assert.match(html, /class="offer-card photo-card tilt-card"[^>]*data-reveal/, name);
+test('hero-images-on-home-and-offers', () => {
+  assert.match(readPage('index.html'), /<canvas id="scene">/);
+  assert.match(read('embleme.js'), /motion-paused/); // l'emblème suit la même pause
+  for (const [name, image] of [['informatique.html', 'e-l-f02'], ['bois-de-chauffage.html', 'e-l-f04'], ['qui-suis-je.html', 'e-l-f00'], ['espaces-verts.html', 'photo-jardin-entretenu-600'], ['construction.html', 'photo-gros-oeuvre-600']]) {
+    const fond = readPage(name).match(/<div class="hero-fond[^"]*" aria-hidden="true">[\s\S]*?<\/div>/);
+    assert.ok(fond, `${name} : image de héros absente`);
+    assert.match(fond[0], new RegExp(`src="img/${image}\\.webp"[\\s\\S]*alt=""`), name);
+  }
+});
+
+// Suite complète des rendus : une image manquante ferait sauter l'animation.
+test('emblem-frames-complete', () => {
+  for (const cadre of ['l', 'p']) for (const [genre, total] of [['t', 81], ['o', 13], ['g', 12], ['b', 8], ['f', 6]]) for (let n = 0; n < total; n++) {
+    const f = `img/e-${cadre}-${genre}${String(n).padStart(2, '0')}.webp`;
+    assert.ok(fs.existsSync(path.join(root, f)), f);
   }
 });
 
@@ -59,10 +64,7 @@ test('motion-toggle-present', () => {
   const app = read('app.js');
   assert.match(app, /motion-paused/);
   assert.match(app, /aria-pressed/);
-  // motion.js suit la pause posée par app.js et met les scènes à l'arrêt.
-  const motion = read('motion.js');
-  assert.match(motion, /motion-paused/);
-  assert.match(motion, /scene-offscreen/);
+  assert.match(read('motion.js'), /motion-paused/); // transition entre pages sautée en pause
 });
 
 test('reduced-motion-respected', () => {
@@ -72,10 +74,7 @@ test('reduced-motion-respected', () => {
   assert.match(reduced[1], /animation: none !important/);
   assert.match(reduced[1], /transition: none !important/);
   assert.match(reduced[1], /\[data-reveal\]/);
-  assert.match(reduced[1], /\.tilt-card:hover/);
-  const motion = read('motion.js');
-  assert.match(motion, /prefers-reduced-motion: reduce/);
-  assert.match(motion, /reducedMotion\.matches/);
+  assert.match(read('embleme.js'), /prefers-reduced-motion: reduce/);
   assert.match(read('app.js'), /prefers-reduced-motion: reduce/);
   // Les animations au défilement ne sont actives que sans préférence de mouvement réduit.
   assert.match(read('motion.css'), /@media \(prefers-reduced-motion: no-preference\)/);

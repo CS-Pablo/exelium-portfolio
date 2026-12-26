@@ -5,12 +5,13 @@
   const demande = document.getElementById('contact');
   const debout = matchMedia('(max-width: 760px), (orientation: portrait)'), textes = [...document.querySelectorAll('.pose:not(.demande) .pose-texte > *')];
 
-  // Bleu pour l'informatique, braise pour le bois ; en portrait, le texte s'efface avant de passer sur l'atelier.
+  // Bleu pour l'informatique, braise pour le bois ; en portrait, le texte s'efface avant de passer sur l'emblème.
   let attente = 0;
   const suivre = () => {
     attente = 0;
     const milieu = innerHeight / 2, s = sections.find(q => q.getBoundingClientRect().bottom > milieu) || demande;
     racine.dataset.ambiance = (s === demande ? demande.dataset.choix : s.dataset.vue) === 'bois' ? 'bois' : 'bleu';
+    racine.dataset.etape = s === demande ? 'demande' : 'recit';
     textes.forEach(t => { t.style.opacity = debout.matches ? Math.min(1, Math.max(0, (t.getBoundingClientRect().top / innerHeight - .36) / .12)) : ''; });
   };
   const planifier = () => { attente ||= requestAnimationFrame(suivre); };
@@ -28,7 +29,6 @@
   const accorder = () => {
     const service = choisi('service'), vue = service?.dataset.scene || '';
     demande.dataset.choix = vue;
-    demande.dataset.buches = choisi('details')?.dataset.buches || '';
     const bois = vue === 'bois';
     groupes.forEach(g => {
       const actif = (g.dataset.pour === 'bois') === bois;

@@ -69,7 +69,7 @@ window.EXELIUM_SITE = {
       ],
       services: [
         {
-          id: 'logiciel', icon: 'layers', title: 'Logiciels métier sur mesure', category: 'Logiciels', photo: 'tableau-de-bord',
+          id: 'logiciel', icon: 'layers', title: 'Logiciels métier sur mesure', category: 'Logiciels', photo: 'logiciel-metier',
           text: 'Gestion de dossiers, suivi d’activité, informations partagées : un logiciel pensé autour de vos méthodes, de vos utilisateurs et de vos priorités.',
           tags: ['Outils internes', 'Gestion', 'Applications'],
           detail: 'Votre activité a ses habitudes, ses documents et ses étapes de travail. Un logiciel métier peut réunir les informations utiles, structurer le suivi de vos dossiers ou donner à chacun une vue adaptée à son rôle. Je pars de vos usages réels pour définir les fonctions attendues.\n\nLe projet est ensuite précisé selon les appareils utilisés, les données à reprendre et les échanges nécessaires avec vos autres outils. Les priorités, les conditions de mise en place et les besoins de prise en main sont à convenir pour disposer d’un périmètre compréhensible avant le développement.',

@@ -40,7 +40,7 @@ export function layout({ key, title, description, body, jsonLd = '', styles = []
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#062c4c">
+  <meta name="theme-color" content="#000712">
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
   <meta property="og:title" content="${esc(title)}">

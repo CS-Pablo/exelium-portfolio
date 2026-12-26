@@ -4,18 +4,13 @@
   const site = window.EXELIUM_SITE || {};
   const sector = site.sectors?.[document.body.dataset.sector];
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const wideScreen = window.matchMedia('(min-width: 900px)');
-  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
   const root = document.documentElement;
   const motionToggle = document.getElementById('motion-toggle');
   const revealElements = [...document.querySelectorAll('[data-reveal]')];
-  const tiltCards = [...document.querySelectorAll('.tilt-card')];
   const nativeScrollProgress = CSS.supports('animation-timeline', 'scroll(root block)');
   let motionPaused = false;
   let revealObserver = null;
   let scrollFrame = 0;
-  let tiltFrame = 0;
-  const pendingTilts = new Map();
   const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
   const motionAllowed = () => !reducedMotion.matches && !motionPaused;
 
@@ -32,21 +27,10 @@
     }
   });
 
-  function resetTilt(card) {
-    pendingTilts.delete(card);
-    ['--tilt-x', '--tilt-y', '--shine-x', '--shine-y'].forEach((property) => {
-      card.style.removeProperty(property);
-    });
-  }
-
   function resetMovement() {
     if (scrollFrame) cancelAnimationFrame(scrollFrame);
-    if (tiltFrame) cancelAnimationFrame(tiltFrame);
     scrollFrame = 0;
-    tiltFrame = 0;
-    pendingTilts.clear();
     root.style.removeProperty('--scroll-progress');
-    tiltCards.forEach(resetTilt);
   }
 
   function updateScrollMovement() {
@@ -107,41 +91,11 @@
   }
 
   onMediaChange(reducedMotion, syncMotion);
-  onMediaChange(wideScreen, syncMotion);
-  onMediaChange(finePointer, syncMotion);
   if (!nativeScrollProgress) {
     window.addEventListener('scroll', requestScrollMovement, { passive: true });
     window.addEventListener('resize', requestScrollMovement, { passive: true });
     window.addEventListener('load', requestScrollMovement, { once: true });
   }
-
-  tiltCards.forEach((card) => {
-    card.addEventListener('pointermove', (event) => {
-      if (!motionAllowed() || !finePointer.matches || !wideScreen.matches || event.pointerType !== 'mouse') return;
-      const bounds = card.getBoundingClientRect();
-      if (!bounds.width || !bounds.height) return;
-      const x = clamp((event.clientX - bounds.left) / bounds.width, 0, 1);
-      const y = clamp((event.clientY - bounds.top) / bounds.height, 0, 1);
-      pendingTilts.set(card, { x, y });
-      if (tiltFrame) return;
-      tiltFrame = requestAnimationFrame(() => {
-        tiltFrame = 0;
-        if (!motionAllowed() || !finePointer.matches || !wideScreen.matches) {
-          tiltCards.forEach(resetTilt);
-          return;
-        }
-        pendingTilts.forEach(({ x, y }, element) => {
-          element.style.setProperty('--tilt-x', `${((0.5 - y) * 6).toFixed(2)}deg`);
-          element.style.setProperty('--tilt-y', `${((x - 0.5) * 6).toFixed(2)}deg`);
-          element.style.setProperty('--shine-x', `${(x * 100).toFixed(1)}%`);
-          element.style.setProperty('--shine-y', `${(y * 100).toFixed(1)}%`);
-        });
-        pendingTilts.clear();
-      });
-    }, { passive: true });
-    card.addEventListener('pointerleave', () => resetTilt(card));
-    card.addEventListener('pointercancel', () => resetTilt(card));
-  });
 
   syncMotion();
 

@@ -33,16 +33,17 @@ test('sticky-mobile-only', () => {
 });
 
 test('contrast', () => {
-  assert.ok(contrastRatio('#0a1a28', '#f3f6f9') >= 4.5);
+  assert.ok(contrastRatio('#a9bccb', '#0a1624') >= 4.5);
   const css = readTheme();
-  for (const [sector, accent] of Object.entries({ informatique: '#0b6cae', bois: '#a8480f', 'espaces-verts': '#2f7d4f', construction: '#8a6a2a', home: '#0b4a78' })) {
+  for (const [sector, accent] of Object.entries({ informatique: '#45baff', bois: '#ff9a4d', 'espaces-verts': '#7ed39a', construction: '#e6bd62', home: '#45baff' })) {
     assert.ok(css.includes(`body[data-sector="${sector}"] { --accent: ${accent}`), sector);
-    assert.ok(contrastRatio(accent, '#ffffff') >= 4.5, `${sector} ${contrastRatio(accent, '#ffffff')}`);
+    // liens sur la surface la plus claire, puis texte des boutons pleins
+    for (const fond of ['#0a1624', '#00121f']) assert.ok(contrastRatio(accent, fond) >= 4.5, `${sector} ${contrastRatio(accent, fond)}`);
   }
 });
 
 test('theme-color', () => {
   for (const name of ['index.html', 'informatique.html', 'bois-de-chauffage.html', 'espaces-verts.html', 'construction.html', 'qui-suis-je.html', 'mentions-legales.html']) {
-    assert.match(fs.readFileSync(path.join(root, name), 'utf8'), /<meta name="theme-color" content="#062c4c">/, name);
+    assert.match(fs.readFileSync(path.join(root, name), 'utf8'), /<meta name="theme-color" content="#000712">/, name);
   }
 });

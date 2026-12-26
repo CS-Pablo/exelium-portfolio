@@ -1,4 +1,4 @@
-import { copyFileSync, lstatSync, mkdirSync, mkdtempSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, readdirSync, lstatSync, mkdirSync, mkdtempSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { securityHeaders } from './security-policy.mjs';
@@ -12,9 +12,9 @@ const files = [
   'index.html', 'informatique.html', 'bois-de-chauffage.html', 'espaces-verts.html', 'construction.html',
   contactSuccessPath.slice(1), 'mentions-legales.html', 'qui-suis-je.html', 'home.html', 'services.html', 'about.html', 'contact.html',
   'web.html', 'development.html', 'security.html', 'consulting.html',
-  'app.js', 'motion.js', 'accueil.js', 'scene.js', 'site-data.js', 'theme.css', 'motion.css', 'accueil.css',
-  'vendor/three.min.js', 'vendor/LICENSE-three.txt', 'fonts/geist.woff2', 'fonts/OFL-Geist.txt',
-  'img/atelier.webp', 'img/partage.jpg',
+  'app.js', 'motion.js', 'accueil.js', 'embleme.js', 'site-data.js', 'theme.css', 'motion.css', 'accueil.css',
+  'fonts/geist.woff2', 'fonts/OFL-Geist.txt',
+  'img/partage.jpg', ...readdirSync(path.join(root, 'img')).filter(f => /^e-[lp]-[a-z]\d\d\.webp$/.test(f)).map(f => `img/${f}`),
   'favicon.ico', 'robots.txt',
   'img/logo.png', 'img/univers-informatique.jpg', 'img/univers-espaces-verts.jpg',
   'img/univers-construction.jpg',
@@ -24,7 +24,7 @@ const files = [
 const staging = mkdtempSync(path.join(root, 'dist-netlify-'));
 try {
   if (!lstatSync(path.join(root, 'img')).isDirectory()) throw new Error('Dossier img non régulier');
-  for (const folder of ['img', 'vendor', 'fonts']) mkdirSync(path.join(staging, folder));
+  for (const folder of ['img', 'fonts']) mkdirSync(path.join(staging, folder));
   for (const relativePath of files) {
     const source = path.join(root, relativePath);
     if (!lstatSync(source).isFile()) throw new Error(`Fichier public non régulier : ${relativePath}`);

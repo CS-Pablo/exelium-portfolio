@@ -33,10 +33,10 @@ test('home-not-a-copy', () => {
   assert.match(html, /name="contact-accueil"/);
 });
 
-test('home-atelier', () => {
+test('home-embleme', () => {
   const decor = html.match(/<div class="decor" aria-hidden="true">[\s\S]*?<\/div>/)[0];
   assert.match(decor, /<canvas id="scene">/);
-  assert.match(decor, /<img[^>]*src="img\/atelier\.webp"[^>]*alt=""/); // image de repli sans WebGL
+  assert.match(decor, /<source[^>]*srcset="img\/e-p-f00\.webp"><img[^>]*src="img\/e-l-f00\.webp"[^>]*alt=""/); // image fixe sans script
   assert.deepEqual([...html.matchAll(/data-vue="(\w+)"/g)].map(m => m[1]), ['accueil', 'logiciel', 'auto', 'web', 'bois', 'demande']);
 });
 

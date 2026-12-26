@@ -7,7 +7,7 @@ import { contactSuccessPath, fieldLimits, honeypotField } from '../contact.mjs';
 const audiences = { informatique: 'Entreprise', bois: 'Particulier' };
 const entryPhotos = { informatique: 'logiciel-metier', bois: 'bois-de-chauffage' };
 
-/** Sections racontées par l'atelier 3D (scene.js lit data-vue). */
+/** Sections racontées par l'emblème (embleme.js lit data-vue). */
 const chapters = [
   { view: 'logiciel', sector: 'informatique', service: 'logiciel', heading: 'Un logiciel fait pour votre métier', text: 'Dossiers, suivi, informations partagées : je pars de votre façon de travailler et j’assemble l’outil autour.' },
   { view: 'auto', sector: 'informatique', service: 'automatisation', heading: 'La tâche répétitive, confiée à la machine', text: 'Robotique et automates : j’étudie la tâche, votre matériel et son environnement avant de proposer une solution.' },
@@ -26,6 +26,14 @@ function chapterSection(site, c, first) {
         </div>
       </section>`;
 }
+
+/** Besoins types, illustrés par des photos libres : aucun n'est présenté comme une réalisation. */
+const needs = [
+  { photo: 'preparation-logiciel', sector: 'informatique', title: 'Réunir vos dossiers', text: 'Contacts, documents et suivi dans un seul outil.', sizes: '(max-width: 767px) 92vw, 780px' },
+  { photo: 'robotique-industrielle', sector: 'informatique', title: 'Automatiser un geste', text: 'Une opération répétée, étudiée avec votre matériel.', sizes: '(max-width: 767px) 92vw, 480px' },
+  { photo: 'transport-bois', sector: 'bois', title: 'Recevoir votre bois', text: 'Quantité, format et livraison à convenir ensemble.', sizes: '(max-width: 767px) 92vw, 480px' },
+  { photo: 'site-vitrine', sector: 'informatique', title: 'Être trouvé et compris', text: 'Un site clair, lisible sur téléphone.', sizes: '(max-width: 767px) 92vw, 780px' },
+];
 
 const choice = (name, value, data = '', required = false) => `<label class="choix"><input type="radio" name="${name}" value="${esc(value)}"${data}${required ? ' required' : ''}><span>${esc(value)}</span></label>`;
 
@@ -53,7 +61,7 @@ function guidedForm() {
             </fieldset>
             <fieldset data-pour="bois">
               <legend>Quelle quantité de bois ?</legend>
-              ${[['Environ 1 m³', 5], ['2 à 3 m³', 11], ['4 m³ ou plus', 18], ['À définir ensemble', 9]].map(([v, n]) => choice('details', v, ` data-buches="${n}"`)).join('\n              ')}
+              ${['Environ 1 m³', '2 à 3 m³', '4 m³ ou plus', 'À définir ensemble'].map(v => choice('details', v)).join('\n              ')}
             </fieldset>
           </div>
           <fieldset class="etape">
@@ -71,8 +79,8 @@ function guidedForm() {
 }
 
 function entryCard(entry, sector) {
-  return `<a class="entry-card tilt-card" href="${esc(sector.file)}" data-reveal>
-        <span class="entry-photo">${photoMarkup(entryPhotos[entry.key], '(max-width: 767px) 92vw, 570px')}</span>
+  return `<a class="entry-card" href="${esc(sector.file)}" data-reveal>
+        <span class="entry-photo">${photoMarkup(entryPhotos[entry.key], '(max-width: 767px) 92vw, 620px')}</span>
         <span class="entry-body">
         <span class="entry-audience">${esc(audiences[entry.key] || '')}</span>
         <strong class="entry-label">${esc(entry.label)}</strong>
@@ -93,13 +101,13 @@ function otherActivities(site) {
 export function homePage(site, jsonLd = '') {
   const { home, about } = site;
   const { phone, phoneHref } = legalData.contact;
-  const body = `<div class="decor" aria-hidden="true"><img class="decor-image" src="img/atelier.webp" width="1600" height="1100" alt="" decoding="async"><canvas id="scene"></canvas></div>
-    <div id="atelier">
+  const body = `<div class="decor" aria-hidden="true"><picture><source media="(max-width: 760px), (orientation: portrait)" srcset="img/e-p-f00.webp"><img class="decor-image" src="img/e-l-f00.webp" width="2560" height="1440" alt="" fetchpriority="high"></picture><canvas id="scene"></canvas></div>
+    <div id="recit">
       <section class="pose home-hero" data-vue="accueil" aria-labelledby="hero-title">
         <div class="pose-texte">
           <h1 id="hero-title">Des outils numériques pour les pros. Du bois de chauffage pour chez vous.</h1>
           <p>Un seul interlocuteur, basé à Rennes, en Ille-et-Vilaine.</p>
-          <p class="pose-actions"><a class="button button-light" href="#contact">Décrire mon besoin</a> <a class="pose-link" href="#prestations">Voir l’atelier au travail</a></p>
+          <p class="pose-actions"><a class="button button-light" href="#contact">Décrire mon besoin</a> <a class="pose-link" href="#prestations">Voir ce que je fais</a></p>
         </div>
       </section>
       ${chapters.map((c, i) => chapterSection(site, c, i === 0)).join('\n      ')}
@@ -114,13 +122,24 @@ export function homePage(site, jsonLd = '') {
         ${home.entries.map(e => entryCard(e, site.sectors[e.key])).join('\n        ')}
         </div>
       </section>
-      ${otherActivities(site)}
-      <section class="trust-block container" aria-labelledby="trust-title">
-        <h2 id="trust-title">Vous parlez directement à ${esc(legalData.owner.publicationDirector)}</h2>
-        <p>Zone d’intervention : ${esc(about.zone)}. <a class="text-link" href="qui-suis-je.html">Qui suis-je</a></p>
-        <a class="trust-phone" href="tel:${esc(phoneHref)}">${esc(phone)}</a>
-        <p><a class="text-link" href="mailto:${esc(site.email)}">${esc(site.email)}</a></p>
+      <section class="mosaique container" aria-labelledby="mosaique-title">
+        <h2 id="mosaique-title">Des besoins très concrets</h2>
+        <ul>${needs.map(n => `<li class="besoin" data-reveal>${photoMarkup(n.photo, n.sizes)}<a href="${esc(site.sectors[n.sector].file)}"><strong>${esc(n.title)}</strong><span>${esc(n.text)}</span></a></li>`).join('')}</ul>
       </section>
+      <section class="trust-block" aria-labelledby="trust-title">
+        <div class="container trust-grid">
+          <div>
+            <h2 id="trust-title">Vous parlez directement à ${esc(legalData.owner.publicationDirector)}</h2>
+            <p>Un seul interlocuteur, de votre première question à la fin du projet. <a class="text-link" href="qui-suis-je.html">Qui suis-je</a></p>
+          </div>
+          <dl class="coordonnees">
+            <div><dt>Téléphone</dt><dd><a href="tel:${esc(phoneHref)}">${esc(phone)}</a></dd></div>
+            <div><dt>Email</dt><dd><a href="mailto:${esc(site.email)}">${esc(site.email)}</a></dd></div>
+            <div><dt>Zone</dt><dd>${esc(about.zone)}</dd></div>
+          </dl>
+        </div>
+      </section>
+      ${otherActivities(site)}
     </div>`;
   return layout({
     key: 'home',
@@ -129,7 +148,7 @@ export function homePage(site, jsonLd = '') {
     body,
     jsonLd,
     styles: ['accueil.css'],
-    scripts: ['vendor/three.min.js', 'accueil.js', 'scene.js'],
+    scripts: ['accueil.js', 'embleme.js'],
     image: 'img/partage.jpg'
   });
 }

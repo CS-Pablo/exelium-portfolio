@@ -1,5 +1,5 @@
 import { layout, esc } from './layout.mjs';
-import { stepsBlock, faqSection, contactSection, heroAmbience, heroScene, serviceGrid, serviceDialog, commitmentsSection } from '../components.mjs';
+import { stepsBlock, faqSection, contactSection, heroImage, serviceGrid, serviceDialog, commitmentsSection } from '../components.mjs';
 
 const formTitles = { 'espaces-verts': 'Décrivez votre extérieur', construction: 'Décrivez votre projet' };
 
@@ -26,14 +26,12 @@ export function secondaryPage(site, key, jsonLd = '') {
   const woodLink = key === 'espaces-verts'
     ? `<p class="secondary-note">Du bois de chauffage ? <a class="text-link" href="bois-de-chauffage.html">Voir la page Bois de chauffage</a></p>` : '';
   const body = `<section class="hero secondary-hero container" aria-labelledby="hero-title">
-      ${heroAmbience()}
+      ${heroImage(key)}
       <div class="hero-copy">
-        <p class="activity-name"><span class="eyebrow-line" aria-hidden="true"></span>${esc(sector.fullName)}</p>
         <h1 id="hero-title">${sector.title}</h1>
         <p class="hero-description">${esc(sector.description)}</p>
         <div class="hero-actions"><a class="button button-primary" href="#contact">${esc(sector.cta)}</a></div>
       </div>
-      <div class="hero-visual">${heroScene(key)}</div>
     </section>
     ${prestationsSection(sector)}
     ${woodLink}

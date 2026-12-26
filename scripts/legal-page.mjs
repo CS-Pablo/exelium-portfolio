@@ -48,7 +48,7 @@ export function legalPage(site, data = legalData) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#062c4c">
+  <meta name="theme-color" content="#000712">
   ${draft ? '<meta name="robots" content="noindex">' : ''}
   <title>Informations légales et confidentialité — ${esc(brand)}</title>
   <meta name="description" content="Identité de l’éditeur EI SAURON CYRIL, coordonnées, fonctionnement du formulaire et informations sur les données personnelles. Informations vérifiées et points à compléter.">
@@ -62,7 +62,6 @@ export function legalPage(site, data = legalData) {
     <a class="button button-small" href="index.html">Retour au site</a>
   </div></header>
   <main id="contenu" class="container legal-page">
-    <p class="eyebrow">Informations du site</p>
     <h1>Informations légales<br><em>&amp; confidentialité.</em></h1>
     <p>Dernière vérification des éléments indiqués : <time datetime="${esc(data.updatedAt)}">${esc(data.updatedLabel)}</time>.</p>
     ${draft ? `<aside class="legal-notice" aria-label="État de cette version"><p><strong>Mise à jour en cours.</strong> L’identité de l’entreprise a été rapprochée des registres officiels cités. La désignation du médiateur de la consommation et quelques points signalés ci-dessous sont en cours de finalisation.</p></aside>` : ''}

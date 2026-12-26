@@ -1,9 +1,6 @@
 import { layout, esc } from './layout.mjs';
-import { priceBlock, stepsBlock, proofBlock, contactSection, faqSection, stickyActions, heroAmbience, heroScene, serviceGrid, serviceDialog, commitmentsSection, lotsSection } from '../components.mjs';
-import { photoMarkup } from '../photos.mjs';
+import { priceBlock, stepsBlock, proofBlock, contactSection, faqSection, stickyActions, heroImage, serviceGrid, serviceDialog, commitmentsSection, lotsSection } from '../components.mjs';
 import { legalData } from '../../legal-data.mjs';
-
-const heroSizes = '(max-width: 767px) 45vw, 260px';
 
 /** Champs courts par secteur : au plus quatre champs visibles. */
 const formFields = {
@@ -49,16 +46,11 @@ function offerContact(site, sector, key) {
 export function offerPage(site, key) {
   const sector = site.sectors[key];
   const body = `<section class="hero offer-hero container" aria-labelledby="hero-title">
-      ${heroAmbience()}
+      ${heroImage(key)}
       <div class="hero-copy">
-        <p class="activity-name"><span class="eyebrow-line" aria-hidden="true"></span>${esc(sector.fullName)}</p>
         <h1 id="hero-title">${sector.title}</h1>
         <p class="hero-description">${esc(sector.description)}</p>
         <div class="hero-actions"><a class="button button-primary" href="#contact">${esc(sector.cta)}</a></div>
-      </div>
-      <div class="hero-visual">
-        ${heroScene(key)}
-        <div class="hero-photo">${photoMarkup(sector.showcase.photo, heroSizes)}</div>
       </div>
     </section>
     ${offerSection(sector)}

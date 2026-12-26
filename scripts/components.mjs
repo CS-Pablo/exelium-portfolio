@@ -1,5 +1,4 @@
 import { icon as pageIcon } from './pages/layout.mjs';
-import { illustration } from './illustrations.mjs';
 import { photoMarkup } from './photos.mjs';
 import { legalData } from '../legal-data.mjs';
 import { contactSuccessPath, fieldLimits, honeypotField } from './contact.mjs';
@@ -13,29 +12,12 @@ export function when(value, render) {
   return render(value);
 }
 
-const sceneTitles = {
-  informatique: 'L’atelier numérique',
-  bois: 'Du bois à la bûche',
-  'espaces-verts': 'Un extérieur entretenu',
-  construction: 'Votre projet prend forme',
-};
-
-/** Ambiance de héros : halos lumineux et trame, purement décoratifs. */
-export function heroAmbience() {
-  return `<div class="hero-ambience" aria-hidden="true"><span class="ambient-orb orb-one"></span><span class="ambient-orb orb-two"></span><span class="hero-grid"></span></div>`;
-}
-
-/** Scène illustrée animée (cadre, légende, SVG). Décorative : animée par motion.css et motion.js. */
-export function heroScene(key) {
-  return `<figure class="hero-scene tilt-card" data-scene>
-        <figcaption class="scene-topline"><span>${esc(sceneTitles[key] || '')}</span><span class="scene-dots" aria-hidden="true"><i></i><i></i><i></i></span></figcaption>
-        <div class="scene-canvas">${illustration(key)}</div>
-      </figure>`;
-}
-
-/** Même illustration, sans cadre ni légende, pour une carte (dans un lien). */
-export function cardScene(key) {
-  return `<span class="card-scene scene-canvas" data-scene aria-hidden="true">${illustration(key)}</span>`;
+/** Fond de héros : rendu de l'emblème (numéro d'étape) ou photo, en décor. */
+const heroImages = { informatique: 2, bois: 4, 'qui-suis-je': 0, 'espaces-verts': 'jardin-entretenu', construction: 'gros-oeuvre' };
+export function heroImage(key) {
+  const image = heroImages[key];
+  if (typeof image === 'string') return `<div class="hero-fond hero-fond-photo" aria-hidden="true">${photoMarkup(image, '(max-width: 900px) 100vw, 60vw', { eager: true }).replace(/alt="[^"]*"/, 'alt=""')}</div>`;
+  return `<div class="hero-fond" aria-hidden="true"><picture><source media="(max-width: 760px), (orientation: portrait)" srcset="img/e-p-f0${image}.webp"><img src="img/e-l-f0${image}.webp" width="2560" height="1440" alt="" fetchpriority="high"></picture></div>`;
 }
 
 const plain = (html) => String(html ?? '').replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
@@ -48,14 +30,12 @@ const cardSizes = { 1: '(max-width: 900px) calc(100vw - 40px), 570px', 2: '(max-
  * Sans JavaScript, le lien mène au formulaire de contact.
  */
 export function serviceCard(service, columns = 2) {
-  return `<li class="offer-card photo-card tilt-card" data-category="${esc(service.category)}" data-reveal>
+  return `<li class="offer-card photo-card" data-category="${esc(service.category)}" data-reveal>
         <div class="photo-card-media" data-photo="${esc(service.photo)}">${photoMarkup(service.photo, cardSizes[columns] || cardSizes[2])}</div>
         <div class="photo-card-content">
-          <p class="service-category">${esc(service.category)}</p>
           <h3>${esc(service.title)}</h3>
           <p>${esc(service.text)}</p>
           ${checkList(service.benefits, 'service-benefits')}
-          ${when(service.tags, tags => `<ul class="tags" aria-label="Exemples de besoins">${tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul>`)}
           ${when(service.detail, () => `<a href="#contact" class="service-details" data-service="${esc(service.id)}">Voir le détail de la prestation<span class="sr-only"> : ${esc(service.title)}</span>${pageIcon('plus')}</a>`)}
         </div>
       </li>`;
@@ -64,10 +44,9 @@ export function serviceCard(service, columns = 2) {
 /** Carte photo tirée de la vitrine d'un secteur (`showcase` de site-data.js), pour compléter une grille. */
 export function showcaseCard(sector) {
   const s = sector.showcase;
-  return `<li class="offer-card photo-card tilt-card" data-reveal>
+  return `<li class="offer-card photo-card" data-reveal>
         <div class="photo-card-media" data-photo="${esc(s.photo)}">${photoMarkup(s.photo, cardSizes[2])}</div>
         <div class="photo-card-content">
-          <p class="service-category">${esc(s.eyebrow)}</p>
           <h3>${esc(plain(s.title))}</h3>
           <p>${esc(s.text)}</p>
           ${checkList(s.points, 'service-benefits')}
@@ -157,7 +136,7 @@ export function stepsBlock(steps) {
 
 /** Preuves (réalisations, avis) : rien tant qu'aucune n'est fournie. */
 export function proofBlock(proofs) {
-  return when(proofs, list => `<section class="proof-block container" aria-labelledby="proof-title"><h2 id="proof-title">Ils en parlent</h2><ul>${list.map(p => `<li class="tilt-card" data-reveal><strong>${esc(p.title)}</strong>${when(p.text, t => ` <span>${esc(t)}</span>`)}</li>`).join('')}</ul></section>`);
+  return when(proofs, list => `<section class="proof-block container" aria-labelledby="proof-title"><h2 id="proof-title">Ils en parlent</h2><ul>${list.map(p => `<li data-reveal><strong>${esc(p.title)}</strong>${when(p.text, t => ` <span>${esc(t)}</span>`)}</li>`).join('')}</ul></section>`);
 }
 
 export function fieldMarkup(f) {

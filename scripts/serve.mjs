@@ -7,13 +7,14 @@ import { contactSuccessPath, renderContactPreview, validateContactPreview } from
 
 const siteRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const publicAssets = new Set([
-  'app.js', 'motion.js', 'site-data.js', 'theme.css', 'motion.css', 'favicon.ico', 'robots.txt'
+  'app.js', 'motion.js', 'accueil.js', 'scene.js', 'site-data.js', 'theme.css', 'motion.css', 'accueil.css', 'favicon.ico', 'robots.txt',
+  'vendor/three.min.js', 'vendor/LICENSE-three.txt', 'fonts/geist.woff2', 'fonts/OFL-Geist.txt'
 ]);
 const types = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8', '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg', '.png': 'image/png', '.svg': 'image/svg+xml',
-  '.webp': 'image/webp', '.avif': 'image/avif', '.gif': 'image/gif',
+  '.webp': 'image/webp', '.woff2': 'font/woff2', '.avif': 'image/avif', '.gif': 'image/gif',
   '.ico': 'image/x-icon', '.txt': 'text/plain; charset=utf-8'
 };
 

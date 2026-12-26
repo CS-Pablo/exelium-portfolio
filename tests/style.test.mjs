@@ -33,16 +33,16 @@ test('sticky-mobile-only', () => {
 });
 
 test('contrast', () => {
-  assert.ok(contrastRatio('#1c1c1a', '#fafaf7') >= 4.5);
+  assert.ok(contrastRatio('#0a1a28', '#f3f6f9') >= 4.5);
   const css = readTheme();
-  for (const [sector, accent] of Object.entries({ informatique: '#2563eb', bois: '#9a5b2e', 'espaces-verts': '#2f7d4f', construction: '#8a6a2a', home: '#1f2937' })) {
+  for (const [sector, accent] of Object.entries({ informatique: '#0b6cae', bois: '#a8480f', 'espaces-verts': '#2f7d4f', construction: '#8a6a2a', home: '#0b4a78' })) {
     assert.ok(css.includes(`body[data-sector="${sector}"] { --accent: ${accent}`), sector);
     assert.ok(contrastRatio(accent, '#ffffff') >= 4.5, `${sector} ${contrastRatio(accent, '#ffffff')}`);
   }
 });
 
-test('theme-color-light', () => {
+test('theme-color', () => {
   for (const name of ['index.html', 'informatique.html', 'bois-de-chauffage.html', 'espaces-verts.html', 'construction.html', 'qui-suis-je.html', 'mentions-legales.html']) {
-    assert.match(fs.readFileSync(path.join(root, name), 'utf8'), /<meta name="theme-color" content="#fafaf7">/, name);
+    assert.match(fs.readFileSync(path.join(root, name), 'utf8'), /<meta name="theme-color" content="#062c4c">/, name);
   }
 });

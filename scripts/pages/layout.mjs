@@ -32,7 +32,7 @@ const navLinks = [
 ];
 
 /** Gabarit commun : <head>, en-tête, pied de page. `body` est le contenu de <main>. */
-export function layout({ key, title, description, body, jsonLd = '' }) {
+export function layout({ key, title, description, body, jsonLd = '', styles = [], scripts = [], image = '' }) {
   const brand = 'EXELIUM CORP.';
   const owner = 'EI SAURON CYRIL';
   return `<!doctype html>
@@ -40,19 +40,21 @@ export function layout({ key, title, description, body, jsonLd = '' }) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fafaf7">
+  <meta name="theme-color" content="#062c4c">
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
   <meta property="og:title" content="${esc(title)}">
   <meta property="og:description" content="${esc(description)}">
   <meta property="og:type" content="website">
-  <meta property="og:locale" content="fr_FR">
+  <meta property="og:locale" content="fr_FR">${image ? `
+  <meta property="og:image" content="https://exe-porfolio.netlify.app/${esc(image)}">
+  <meta name="twitter:card" content="summary_large_image">` : ''}
   <link rel="icon" href="img/logo.png" type="image/png">
   <link rel="stylesheet" href="theme.css">
-  <link rel="stylesheet" href="motion.css">
+  <link rel="stylesheet" href="motion.css">${styles.map(f => `\n  <link rel="stylesheet" href="${esc(f)}">`).join('')}
   <script src="site-data.js" defer></script>
   <script src="app.js" defer></script>
-  <script src="motion.js" defer></script>${jsonLd}
+  <script src="motion.js" defer></script>${scripts.map(f => `\n  <script src="${esc(f)}" defer></script>`).join('')}${jsonLd}
 </head>
 <body data-sector="${esc(key)}">
   <a class="skip-link" href="#contenu">Aller au contenu</a>

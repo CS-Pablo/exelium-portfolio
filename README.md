@@ -12,11 +12,13 @@ Le site présente deux offres prêtes et deux activités en retrait, sous une se
 - `qui-suis-je.html` : présentation du titulaire ; `mentions-legales.html` et `demande-recue.html` : pages légale et de confirmation.
 - Anciennes adresses conservées en redirection : `home.html`, `services.html`, `about.html`, `contact.html`, `web.html`, `development.html`, `security.html`, `consulting.html`.
 
-Le générateur `scripts/generate-pages.mjs` s’appuie sur quatre gabarits dans `scripts/pages/` (`home.mjs`, `offer.mjs`, `secondary.mjs`, `about.mjs`), le gabarit commun `layout.mjs` et les composants partagés de `scripts/components.mjs` (tarif, étapes, preuves, FAQ, formulaire court, section contact, barre collante). Un bloc dont la valeur vaut `null` ou une liste vide n’est pas affiché. L’apparence tient dans `theme.css` (thème clair, couleur d’accent par activité) ; le mouvement et la matière (scènes illustrées de `scripts/illustrations.mjs`, halos, cartes inclinables, reflets, barre de lecture) dans `motion.css`, et l’animation des scènes dans `motion.js` (suspendue hors écran, en pause ou en mouvement réduit).
+Le générateur `scripts/generate-pages.mjs` s’appuie sur quatre gabarits dans `scripts/pages/` (`home.mjs`, `offer.mjs`, `secondary.mjs`, `about.mjs`), le gabarit commun `layout.mjs` et les composants partagés de `scripts/components.mjs` (tarif, étapes, preuves, FAQ, formulaire court, section contact, barre collante). Un bloc dont la valeur vaut `null` ou une liste vide n’est pas affiché. L’apparence tient dans `theme.css` (thème clair, couleur d’accent par activité) ; le mouvement et la matière (scènes illustrées de `scripts/illustrations.mjs`, halos, cartes inclinables, reflets, barre de lecture) dans `motion.css`, et l’animation des scènes dans `motion.js` (suspendue hors écran, en pause ou en mouvement réduit). La police Geist (licence OFL) est servie depuis `fonts/`.
+
+L’accueil a son propre décor : `scene.js` dessine l’atelier 3D illustratif (three.js 0.147, licence MIT, copie locale dans `vendor/`), `accueil.js` gère l’ambiance et la demande en trois étapes, `accueil.css` la mise en page. Sans WebGL, `img/atelier.webp` remplace la scène ; sans JavaScript, le formulaire complet s’affiche. `img/partage.jpg` est l’image des liens partagés.
 
 ### Cinq formulaires Netlify
 
-`contact-accueil`, `contact-informatique`, `contact-bois`, `contact-espaces-verts`, `contact-construction`. Tous sont en POST natif, avec champ piège `website` et limites de longueur, et sont déclarés dans `scripts/contact.mjs`.
+`contact-accueil`, `contact-informatique`, `contact-bois`, `contact-espaces-verts`, `contact-construction`. Tous sont en POST natif, avec champ piège `website` et limites de longueur, et sont déclarés dans `scripts/contact.mjs`. `contact-accueil` exige `service` (au lieu de `message`) et ajoute le champ `details`.
 
 ## Modifier et prévisualiser
 

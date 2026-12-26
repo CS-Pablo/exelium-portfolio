@@ -12,7 +12,9 @@ const files = [
   'index.html', 'informatique.html', 'bois-de-chauffage.html', 'espaces-verts.html', 'construction.html',
   contactSuccessPath.slice(1), 'mentions-legales.html', 'qui-suis-je.html', 'home.html', 'services.html', 'about.html', 'contact.html',
   'web.html', 'development.html', 'security.html', 'consulting.html',
-  'app.js', 'motion.js', 'site-data.js', 'theme.css', 'motion.css',
+  'app.js', 'motion.js', 'accueil.js', 'scene.js', 'site-data.js', 'theme.css', 'motion.css', 'accueil.css',
+  'vendor/three.min.js', 'vendor/LICENSE-three.txt', 'fonts/geist.woff2', 'fonts/OFL-Geist.txt',
+  'img/atelier.webp', 'img/partage.jpg',
   'favicon.ico', 'robots.txt',
   'img/logo.png', 'img/univers-informatique.jpg', 'img/univers-espaces-verts.jpg',
   'img/univers-construction.jpg',
@@ -22,7 +24,7 @@ const files = [
 const staging = mkdtempSync(path.join(root, 'dist-netlify-'));
 try {
   if (!lstatSync(path.join(root, 'img')).isDirectory()) throw new Error('Dossier img non régulier');
-  mkdirSync(path.join(staging, 'img'));
+  for (const folder of ['img', 'vendor', 'fonts']) mkdirSync(path.join(staging, folder));
   for (const relativePath of files) {
     const source = path.join(root, relativePath);
     if (!lstatSync(source).isFile()) throw new Error(`Fichier public non régulier : ${relativePath}`);

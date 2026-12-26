@@ -1,7 +1,7 @@
 export const contactSuccessPath = '/demande-recue.html';
 export const honeypotField = 'website';
 export const contactFormNames = ['contact-accueil', 'contact-informatique', 'contact-bois', 'contact-espaces-verts', 'contact-construction'];
-export const fieldLimits = { name: 100, company: 100, email: 254, phone: 30, location: 100, service: 50, message: 3000 };
+export const fieldLimits = { name: 100, company: 100, email: 254, phone: 30, location: 100, service: 50, details: 60, message: 3000 };
 
 export function contactConfirmation(brand) {
   return `<!doctype html>
@@ -20,7 +20,7 @@ export function contactConfirmation(brand) {
       <img src="img/logo.png" width="56" height="56" alt="">
       <div data-contact-live>
         <h1 id="confirmation-title">Merci pour votre demande.</h1>
-        <p>Votre formulaire a été envoyé. Nous vous répondrons à l’adresse indiquée.</p>
+        <p>Votre formulaire a été envoyé. Je vous répondrai à l’adresse indiquée.</p>
       </div>
       <div data-contact-preview hidden>
         <h1>Aperçu de la confirmation</h1>
@@ -65,7 +65,7 @@ export async function validateContactPreview(request) {
     if (!allowedFields.has(name) || seen.has(name) || (fieldLimits[name] && value.length > fieldLimits[name])) return 422;
     seen.add(name);
   }
-  const required = ['name', 'email', 'message'];
+  const required = ['name', 'email', formName === 'contact-accueil' ? 'service' : 'message'];
   if (['contact-bois', 'contact-espaces-verts', 'contact-construction'].includes(formName)) required.push('location');
   if (required.some(name => !fields.get(name)?.trim()) || !/^[^@\s]+@[^@\s]+$/.test(fields.get('email'))) return 422;
   return 303;

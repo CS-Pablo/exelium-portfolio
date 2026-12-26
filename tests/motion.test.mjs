@@ -41,8 +41,8 @@ test('no-inline-style-or-script', () => {
 
 test('hero-scenes-on-home-and-offers', () => {
   const home = readPage('index.html');
-  assert.equal((home.match(/class="card-scene scene-canvas" data-scene aria-hidden="true"/g) || []).length, 2);
-  assert.match(home, /class="hero-ambience" aria-hidden="true"/);
+  assert.match(home, /<canvas id="scene">/);
+  assert.match(read('scene.js'), /motion-paused/); // l'atelier 3D suit la même pause
   assert.match(home, /class="entry-card tilt-card"/);
   for (const [name, scene] of [['informatique.html', 'informatique'], ['bois-de-chauffage.html', 'tree-dismantling'], ['espaces-verts.html', 'espaces-verts'], ['construction.html', 'construction']]) {
     const html = readPage(name);

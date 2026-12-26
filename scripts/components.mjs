@@ -160,7 +160,7 @@ export function proofBlock(proofs) {
   return when(proofs, list => `<section class="proof-block container" aria-labelledby="proof-title"><h2 id="proof-title">Ils en parlent</h2><ul>${list.map(p => `<li class="tilt-card" data-reveal><strong>${esc(p.title)}</strong>${when(p.text, t => ` <span>${esc(t)}</span>`)}</li>`).join('')}</ul></section>`);
 }
 
-function fieldMarkup(f) {
+export function fieldMarkup(f) {
   const limit = fieldLimits[f.limit || f.name];
   const label = `<label for="${f.name}">${esc(f.label)} <span>${f.required ? '(requis)' : '(facultatif)'}</span></label>`;
   const attrs = `${f.autocomplete ? ` autocomplete="${f.autocomplete}"` : ''}${f.required ? ' required' : ''} maxlength="${limit}"${f.placeholder ? ` placeholder="${esc(f.placeholder)}"` : ''}`;

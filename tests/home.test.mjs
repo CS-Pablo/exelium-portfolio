@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { Readable } from 'node:stream';
+import { validateContactPreview } from '../scripts/contact.mjs';
 import { readPage } from './helpers.mjs';
 
 const html = readPage('index.html');
@@ -31,15 +33,23 @@ test('home-not-a-copy', () => {
   assert.match(html, /name="contact-accueil"/);
 });
 
-test('home-hero-visual', () => {
-  const hero = html.match(/<section class="hero home-hero[\s\S]*?<\/section>/)[0];
-  assert.match(hero, /class="hero-visual home-visual"/);
-  const imgs = [...hero.matchAll(/<img\b[^>]*>/g)].map(m => m[0]);
-  assert.equal(imgs.length, 2);
-  for (const img of imgs) {
-    assert.match(img, /alt="[^"]{8,}"/);
-    assert.match(img, /loading="eager"/);
-  }
-  assert.match(hero, /<figcaption>[\s\S]*Informatique<\/figcaption>/);
-  assert.match(hero, /<figcaption>[\s\S]*Bois de chauffage<\/figcaption>/);
+test('home-atelier', () => {
+  const decor = html.match(/<div class="decor" aria-hidden="true">[\s\S]*?<\/div>/)[0];
+  assert.match(decor, /<canvas id="scene">/);
+  assert.match(decor, /<img[^>]*src="img\/atelier\.webp"[^>]*alt=""/); // image de repli sans WebGL
+  assert.deepEqual([...html.matchAll(/data-vue="(\w+)"/g)].map(m => m[1]), ['accueil', 'logiciel', 'auto', 'web', 'bois', 'demande']);
+});
+
+test('home-guided-form', async () => {
+  const post = fields => {
+    const body = Buffer.from(new URLSearchParams({ 'form-name': 'contact-accueil', website: '', ...fields }).toString());
+    return validateContactPreview(Object.assign(Readable.from([body]), { headers: { 'content-type': 'application/x-www-form-urlencoded', 'content-length': String(body.length) } }));
+  };
+  const base = { service: 'Site web', details: 'Je pars de zéro', name: 'Test', email: 'test@example.com' };
+  assert.equal(await post(base), 303);
+  assert.equal(await post({ ...base, service: '' }), 422);
+  assert.equal(await post({ ...base, email: 'invalide' }), 422);
+  // sans JavaScript, toutes les étapes et le bouton d'envoi restent visibles
+  assert.doesNotMatch(html, /class="etape"[^>]*hidden/);
+  assert.match(html, /<button class="button button-primary form-submit" type="submit">/);
 });

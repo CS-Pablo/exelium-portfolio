@@ -4,7 +4,7 @@ const metaPolicy = [
   "style-src 'self'",
   "style-src-attr 'none'",
   "img-src 'self'",
-  "font-src 'none'",
+  "font-src 'self'",
   "connect-src 'none'",
   "object-src 'none'",
   "base-uri 'none'",

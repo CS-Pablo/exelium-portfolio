@@ -67,7 +67,7 @@ check('Politique CSP partagée, sans JavaScript en ligne ni directives meta inop
   const csp = attributes(meta.match(/<meta[^>]+http-equiv[^>]+>/i)?.[0] || '').content;
   const expected = new Map([
     ['default-src', "'none'"], ['script-src', "'self'"], ['style-src', "'self'"],
-    ['style-src-attr', "'none'"], ['img-src', "'self'"], ['font-src', "'none'"],
+    ['style-src-attr', "'none'"], ['img-src', "'self'"], ['font-src', "'self'"],
     ['connect-src', "'none'"], ['object-src', "'none'"], ['base-uri', "'none'"],
     ['worker-src', "'none'"], ['media-src', "'none'"], ['form-action', "'none'"]
   ]);

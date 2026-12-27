@@ -219,7 +219,7 @@ def log(r, h, parent, loc=(0, 0, 0), seed=0, brand=False):
 main = log(R + .22, 1.5, gW, (0, 0, -.85), 3)
 char, ht, hb = mat('marque au fer', (.012, .007, .005), 0, .85)
 ev = coords(ht, (1, 1, 1)); emap = next(n for n in ht.nodes if n.type == 'MAPPING'); hn = noise(ht, ev, 3.2, 8, .7); bump(ht, hb, hn, .8, .05)
-ember = ramp(ht, hn, [(.56, (0, 0, 0)), (.66, (.8, .06, .002)), (.80, (1, .38, .01))]); ht.links.new(ember.outputs[0], hb.inputs['Emission Color'])
+ember = ramp(ht, hn, [(.56, (0, 0, 0)), (.66, (.7, .14, .002)), (.80, (1, .48, .02))]); ht.links.new(ember.outputs[0], hb.inputs['Emission Color'])
 brand = e_curve('marque', .012, .006, char, gW, -.09)
 # pile autour, visible au chapitre bois
 gP = empty('g pile'); gP.parent = root; sd = 20
@@ -290,11 +290,52 @@ def pose(t, phase=0, orbite=None, souffle=0):
 def kfs(t): f = t - 4; f = f * f * (3 - 2 * f); return 1 - 2 * f
 
 R_ = S.render; R_.engine = 'CYCLES'; R_.resolution_x, R_.resolution_y = W, H; R_.image_settings.file_format = 'PNG'
-p = bpy.context.preferences.addons['cycles'].preferences; p.compute_device_type = 'METAL'; p.get_devices()
-for d in p.devices: d.use = d.type == 'METAL'
-C = S.cycles; C.device = 'GPU'; C.samples = SPP; C.use_denoising = True; C.denoiser = 'OPENIMAGEDENOISE'; C.use_adaptive_sampling = True; C.adaptive_threshold = .03; C.max_bounces = 6; C.sample_clamp_indirect = 6
+C = S.cycles
+if sys.platform == 'darwin':
+    p = bpy.context.preferences.addons['cycles'].preferences; p.compute_device_type = 'METAL'; p.get_devices()
+    for d in p.devices: d.use = d.type == 'METAL'
+    C.device = 'GPU'
+else: C.device = 'CPU'
+C.samples = SPP; C.use_denoising = True; C.denoiser = 'OPENIMAGEDENOISE'; C.use_adaptive_sampling = True; C.adaptive_threshold = .03; C.max_bounces = 6; C.sample_clamp_indirect = 6
 R_.use_persistent_data = True; S.view_settings.view_transform = 'AgX'; S.view_settings.look = 'AgX - Medium High Contrast'
-import time
+import time, zlib, struct, numpy as np
+# Le débruitage d'une grande image dépasse la mémoire du Home Lab (4 Go) : au-delà de MPX_MAX pixels, l'image est calculée
+# en bandes qui se recouvrent, puis assemblée avec un fondu. Même taille et mêmes échantillons.
+MPX_MAX, RECOUVRE = int(os.environ.get('MPX_MAX', 1200000)), 64
+def bandes():
+    """découpe le grand côté : [(début, fin)] en pixels, recouvrement compris"""
+    long, court = max(W, H), min(W, H); n = 1
+    while True:
+        b = [(max(0, round(long * i / n) - RECOUVRE), min(long, round(long * (i + 1) / n) + RECOUVRE)) for i in range(n)]
+        if n == 1 and W * H <= MPX_MAX or n > 1 and max(z - a for a, z in b) * court <= MPX_MAX or n >= 12: return b
+        n += 1
+bord = lambda n, long: min(1, (n + .25) / long)            # Blender tronque au pixel : le quart évite un décalage d'arrondi
+def lire(f):
+    i = bpy.data.images.load(f); i.colorspace_settings.name = 'Non-Color'; w_, h_ = i.size
+    a = np.empty(w_ * h_ * 4, np.float32); i.pixels.foreach_get(a); bpy.data.images.remove(i)
+    return a.reshape(h_, w_, 4)[::-1, :, :3] * 255           # première ligne en haut
+def ecrire(f, a):
+    a = np.clip(np.rint(a), 0, 255).astype(np.uint8); h_, w_, _ = a.shape
+    bloc = lambda t, d: struct.pack('>I', len(d)) + t + d + struct.pack('>I', zlib.crc32(t + d))
+    brut = np.hstack([np.zeros((h_, 1), np.uint8), a.reshape(h_, -1)]).tobytes()
+    with open(f, 'wb') as o: o.write(b'\x89PNG\r\n\x1a\n' + bloc(b'IHDR', struct.pack('>IIBBBBB', w_, h_, 8, 2, 0, 0, 0)) + bloc(b'IDAT', zlib.compress(brut, 6)) + bloc(b'IEND', b''))
+def calculer(tmp):
+    bs = bandes()
+    if len(bs) == 1: R_.use_border = False; R_.filepath = tmp; bpy.ops.render.render(write_still=True); return
+    R_.use_border = R_.use_crop_to_border = True; axe = 1 if W >= H else 0; long = max(W, H)
+    total, poids = np.zeros((H, W, 3), np.float32), np.zeros(long, np.float32); morceau = tmp[:-4] + '.bande.png'
+    for k, (a, z) in enumerate(bs):
+        q = time.time()
+        R_.border_min_x, R_.border_max_x, R_.border_min_y, R_.border_max_y = (bord(a, W), bord(z, W), 0, 1) if axe else (0, 1, bord(H - z, H), bord(H - a, H))
+        R_.filepath = morceau; bpy.ops.render.render(write_still=True); im = lire(morceau); os.remove(morceau)
+        assert im.shape[axe] == z - a and im.shape[1 - axe] == min(W, H), ('taille de bande', im.shape, a, z)
+        x = np.arange(a, z) + .5; p = np.ones(z - a, np.float32)
+        if a > 0: p = np.minimum(p, np.clip((x - a) / (2 * RECOUVRE), 0, 1))
+        if z < long: p = np.minimum(p, np.clip((z - x) / (2 * RECOUVRE), 0, 1))
+        if axe: total[:, a:z] += im * p[None, :, None]
+        else: total[a:z] += im * p[:, None, None]
+        poids[a:z] += p; print('RENDU bande', f'{k + 1}/{len(bs)}', round(time.time() - q, 1), 's', flush=True)
+    ecrire(tmp, total / (poids[None, :, None] if axe else poids[:, None, None]))
 os.makedirs(OUT, exist_ok=True)
 for a in TS:
     kind, x = a.split(':') if ':' in a else ('t', a); x = float(x)
@@ -304,4 +345,6 @@ for a in TS:
     elif kind == 'g': pose(2, phase=x)
     elif kind == 'b': pose(4, souffle=x)
     else: pose(x)
-    R_.filepath = f; q = time.time(); bpy.ops.render.render(write_still=True); print('RENDU', a, round(time.time() - q, 1), 's', flush=True)
+    tmp = f[:-4] + '.part.png'; q = time.time(); calculer(tmp)
+    os.replace(tmp, f)   # une coupure ne laisse jamais une image incomplète sous son nom final
+    print('RENDU', a, round(time.time() - q, 1), 's', flush=True)

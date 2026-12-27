@@ -390,12 +390,14 @@ body:has(dialog[open]) { overflow: hidden; }
   .form-submit { justify-self: stretch; }
   .sticky-actions {
     position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 40;
-    display: grid; grid-template-columns: 1fr 1.4fr; gap: 8px; padding: 8px;
+    display: grid; grid-template-columns: auto 1fr; gap: 8px; padding: 8px;
     background: rgba(10, 22, 36, .94); backdrop-filter: blur(12px);
     border: 1px solid var(--line); border-radius: 999px; box-shadow: var(--shadow);
     transition: transform .25s var(--ease), opacity .25s var(--ease);
   }
-  .sticky-actions .button { min-height: 44px; padding-inline: .8em; }
+  .sticky-actions .button { min-height: 44px; padding-inline: .8em; white-space: nowrap; }
+  /* La barre porte déjà ce bouton et le recouvrait : il laisse sa place vide pour que le texte reste au-dessus. */
+  body:has(.sticky-actions) .offer-hero .hero-actions { visibility: hidden; padding-bottom: 24px; }
   .sticky-actions.is-hidden { transform: translateY(140%); opacity: 0; pointer-events: none; }
   body:has(.sticky-actions) .site-footer { padding-bottom: 96px; }
 }

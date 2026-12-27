@@ -30,6 +30,7 @@ test('sticky-mobile-only', () => {
   assert.match(media[1], /\.sticky-actions/);
   const outside = css.replace(media[0], '');
   assert.match(outside, /\.sticky-actions \{ display: none/);
+  assert.match(media[1], /body:has\(\.sticky-actions\) \.offer-hero \.hero-actions \{ visibility: hidden/);
 });
 
 test('contrast', () => {

@@ -62,5 +62,5 @@ export function offerPage(site, key) {
     ${faqSection(sector.faq?.slice(0, 3))}
     ${offerContact(site, sector, key)}
     ${stickyActions({ phoneHref: legalData.contact.phoneHref, cta: sector.cta })}`;
-  return layout({ key, title: sector.fullName, description: sector.meta, body });
+  return layout({ key, title: sector.fullName, description: sector.meta, body, scripts: ['heros.js'] });
 }

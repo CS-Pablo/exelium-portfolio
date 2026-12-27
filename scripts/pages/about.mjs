@@ -18,7 +18,9 @@ export function aboutPage(site) {
         <p class="hero-description">Informatique pour les professionnels, bois de chauffage pour les particuliers.</p>
       </div>
     </section>
-    <section class="about-section section-pad container" aria-labelledby="identity-title">
+    <section class="about-section section-pad container" aria-labelledby="offers-title">
+      <h2 id="offers-title" data-reveal>Mes offres</h2>
+      <ul class="about-offers" data-reveal>${ready.map(([key, s]) => `<li><a class="about-offer" href="${esc(s.file)}">${photoMarkup(offerPhotos[key], '(max-width: 767px) 92vw, 620px')}<span class="about-offer-label">${esc(s.label)}</span></a></li>`).join('')}</ul>
       <div class="about-layout">
         <h2 id="identity-title">L’entreprise</h2>
         ${photo}
@@ -31,16 +33,15 @@ export function aboutPage(site) {
         </dl>
       </div>
       ${story}
-      <h2 data-reveal>Mes offres</h2>
-      <ul class="about-offers" data-reveal>${ready.map(([key, s]) => `<li><a class="about-offer" href="${esc(s.file)}">${photoMarkup(offerPhotos[key], '(max-width: 767px) 92vw, 620px')}<span class="about-offer-label">${esc(s.label)}</span></a></li>`).join('')}</ul>
     </section>
-    <section id="contact" class="contact-section section-pad" aria-labelledby="contact-title"><div class="container contact-layout"><div class="contact-copy" data-reveal><h2 id="contact-title">Un message suffit pour commencer.</h2><div class="contact-methods"><a href="tel:${legalData.contact.phoneHref}"><span><small>Appelez</small><strong>${legalData.contact.phone}</strong></span></a><a href="mailto:${esc(site.email)}"><span><small>Écrivez</small><strong>${esc(site.email)}</strong></span></a></div></div>
-      <p class="about-contact-link"><a class="button button-primary" href="index.html#contact">Demander un devis</a></p>
+    <section id="contact" class="contact-section section-pad" aria-labelledby="contact-title"><div class="container contact-layout"><div class="contact-copy" data-reveal><h2 id="contact-title">Un message suffit pour commencer.</h2><p class="about-contact-link"><a class="button button-primary" href="index.html#contact">Demander un devis</a></p></div>
+      <div class="contact-methods" data-reveal><a href="tel:${legalData.contact.phoneHref}"><span><small>Appelez</small><strong>${legalData.contact.phone}</strong></span></a><a href="mailto:${esc(site.email)}"><span><small>Écrivez</small><strong>${esc(site.email)}</strong></span></a></div>
     </div></section>`;
   return layout({
     key: 'qui-suis-je',
     title: `${site.about.title} — ${site.brand}`,
     description: `${o.publicationDirector}, ${o.displayName} : un interlocuteur unique pour l’informatique et le bois de chauffage, à Rennes, en Ille-et-Vilaine (35).`,
-    body
+    body,
+    scripts: ['heros.js']
   });
 }

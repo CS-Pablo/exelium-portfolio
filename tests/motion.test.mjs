@@ -43,7 +43,7 @@ test('hero-images-on-home-and-offers', () => {
   assert.match(readPage('index.html'), /<canvas id="scene">/);
   assert.match(read('embleme.js'), /motion-paused/); // l'emblème suit la même pause
   for (const [name, image] of [['informatique.html', 'e-l-f02'], ['bois-de-chauffage.html', 'e-l-f04'], ['qui-suis-je.html', 'e-l-f00'], ['espaces-verts.html', 'photo-jardin-entretenu-600'], ['construction.html', 'photo-gros-oeuvre-600']]) {
-    const fond = readPage(name).match(/<div class="hero-fond[^"]*" aria-hidden="true">[\s\S]*?<\/div>/);
+    const fond = readPage(name).match(/<div class="hero-fond[^>]* aria-hidden="true">[\s\S]*?<\/div>/);
     assert.ok(fond, `${name} : image de héros absente`);
     assert.match(fond[0], new RegExp(`src="img/${image}\\.webp"[\\s\\S]*alt=""`), name);
   }

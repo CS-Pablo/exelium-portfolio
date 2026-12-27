@@ -13,11 +13,12 @@ export function when(value, render) {
 }
 
 /** Fond de héros : rendu de l'emblème (numéro d'étape) ou photo, en décor. */
+const boucles = { 0: 'o', 2: 'g', 4: 'b' }; // mouvement joué par heros.js
 const heroImages = { informatique: 2, bois: 4, 'qui-suis-je': 0, 'espaces-verts': 'jardin-entretenu', construction: 'gros-oeuvre' };
 export function heroImage(key) {
   const image = heroImages[key];
   if (typeof image === 'string') return `<div class="hero-fond hero-fond-photo" aria-hidden="true">${photoMarkup(image, '(max-width: 900px) 100vw, 60vw', { eager: true }).replace(/alt="[^"]*"/, 'alt=""')}</div>`;
-  return `<div class="hero-fond" aria-hidden="true"><picture><source media="(max-width: 760px), (orientation: portrait)" srcset="img/e-p-f0${image}.webp"><img src="img/e-l-f0${image}.webp" width="2560" height="1440" alt="" fetchpriority="high"></picture></div>`;
+  return `<div class="hero-fond" data-boucle="${boucles[image]}" aria-hidden="true"><picture><source media="(max-width: 760px), (orientation: portrait)" srcset="img/e-p-f0${image}.webp"><img src="img/e-l-f0${image}.webp" width="2560" height="1440" alt="" fetchpriority="high"></picture></div>`;
 }
 
 const plain = (html) => String(html ?? '').replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();

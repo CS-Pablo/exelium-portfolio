@@ -12,7 +12,7 @@ const files = [
   'index.html', 'informatique.html', 'bois-de-chauffage.html', 'espaces-verts.html', 'construction.html',
   contactSuccessPath.slice(1), 'mentions-legales.html', 'qui-suis-je.html', 'home.html', 'services.html', 'about.html', 'contact.html',
   'web.html', 'development.html', 'security.html', 'consulting.html',
-  'app.js', 'motion.js', 'accueil.js', 'embleme.js', 'site-data.js', 'theme.css', 'motion.css', 'accueil.css',
+  'app.js', 'motion.js', 'accueil.js', 'embleme.js', 'heros.js', 'site-data.js', 'theme.css', 'motion.css', 'accueil.css',
   'fonts/geist.woff2', 'fonts/OFL-Geist.txt',
   'img/partage.jpg', ...readdirSync(path.join(root, 'img')).filter(f => /^e-[lp]-[a-z]\d\d\.webp$/.test(f)).map(f => `img/${f}`),
   'favicon.ico', 'robots.txt',

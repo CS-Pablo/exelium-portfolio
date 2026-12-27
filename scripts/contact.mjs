@@ -1,7 +1,7 @@
 export const contactSuccessPath = '/demande-recue.html';
 export const honeypotField = 'website';
 export const contactFormNames = ['contact-accueil', 'contact-informatique', 'contact-bois', 'contact-espaces-verts', 'contact-construction'];
-export const fieldLimits = { name: 100, company: 100, email: 254, phone: 30, location: 100, service: 50, details: 60, message: 3000 };
+export const fieldLimits = { name: 100, company: 100, email: 254, phone: 30, location: 100, service: 50, details: 60, quantity: 30, length: 30, delivery: 30, message: 3000 };
 
 export function contactConfirmation(brand) {
   return `<!doctype html>
@@ -27,6 +27,31 @@ export function contactConfirmation(brand) {
         <p>L’essai du formulaire est terminé. Aucun message n’a été transmis ni enregistré.</p>
       </div>
       <a class="button button-primary" href="index.html">Revenir aux activités</a>
+    </article>
+  </main>
+</body>
+</html>`;
+}
+
+/** Page servie par Netlify pour toute adresse inconnue : chemins absolus, l'adresse demandée pouvant avoir des sous-dossiers. */
+export function notFoundPage(brand) {
+  return `<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Page introuvable — ${brand}</title>
+  <link rel="icon" href="/img/logo.png" type="image/png">
+  <link rel="stylesheet" href="/theme.css">
+</head>
+<body>
+  <main class="container confirmation-layout" id="contenu">
+    <article class="confirmation-card">
+      <img src="/img/logo.png" width="56" height="56" alt="">
+      <h1>Cette page n’existe pas.</h1>
+      <p>L’adresse a peut-être changé. Vous cherchez <a href="/informatique.html">l’informatique</a> ou <a href="/bois-de-chauffage.html">le bois de chauffage</a> ?</p>
+      <a class="button button-primary" href="/index.html">Retour à l’accueil</a>
     </article>
   </main>
 </body>
@@ -65,7 +90,8 @@ export async function validateContactPreview(request) {
     if (!allowedFields.has(name) || seen.has(name) || (fieldLimits[name] && value.length > fieldLimits[name])) return 422;
     seen.add(name);
   }
-  const required = ['name', 'email', formName === 'contact-accueil' ? 'service' : 'message'];
+  const required = ['name', 'email'];
+  if (formName !== 'contact-bois') required.push(formName === 'contact-accueil' ? 'service' : 'message');
   if (['contact-bois', 'contact-espaces-verts', 'contact-construction'].includes(formName)) required.push('location');
   if (required.some(name => !fields.get(name)?.trim()) || !/^[^@\s]+@[^@\s]+$/.test(fields.get('email'))) return 422;
   return 303;

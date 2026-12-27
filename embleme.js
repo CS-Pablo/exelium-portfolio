@@ -13,29 +13,33 @@
   const calme = () => economie || reduit.matches || racine.classList.contains('motion-paused');
   const borne = (v, a, b) => Math.min(b, Math.max(a, v)), douce = x => x * x * (3 - 2 * x);
 
-  let images = new Map(), lot = 0, L = 0, H = 0, tc = -1, fixe = 0, repos = 0, rang = -1, heure = 0, avant = 0, boucle = 0, souris = null, choix = -1, voile = 0, dernier = '';
+  let images = new Map(), file = [], actifs = 0, zone = -1, lot = 0, L = 0, H = 0, tc = -1, fixe = 0, repos = 0, rang = -1, heure = 0, avant = 0, boucle = 0, souris = null, choix = -1, voile = 0, dernier = '';
   const nom = (genre, n) => `img/e-${debout.matches ? 'p' : 'l'}-${genre}${String(n).padStart(2, '0')}.webp`;
   const prete = cle => { const i = images.get(cle); return i?.complete && i.naturalWidth ? i : null; };
 
-  // Du plus utile au plus fin : images fixes, puis une image sur huit, puis toutes, puis les boucles.
+  // D'abord l'image d'accueil et une image sur huit du récit ; le reste arrive autour de l'étape regardée.
+  const suivante = () => {
+    const cle = file.shift(), mien = lot; if (!cle) return;
+    const i = new Image(); i.decoding = 'async'; images.set(cle, i); actifs++;
+    i.onload = i.onerror = () => { if (mien !== lot) return; actifs--; demander([]); dernier = ''; reveiller(); };
+    i.src = nom(cle[0], cle.slice(1));
+  };
+  const demander = cles => {
+    file = [...new Set([...cles, ...file])].filter(c => !images.has(c)); // la dernière demande passe devant
+    while (actifs < 6 && file.length) suivante();
+  };
   const charger = () => {
-    const mien = ++lot, file = []; images = new Map(); dernier = '';
-    const ajoute = (g, n) => { if (!file.some(f => f[0] === g + n)) file.push([g + n, nom(g, n)]); };
-    ajoute('f', 0);
-    if (calme()) ETAPES.forEach((_, i) => ajoute('f', i));
-    else {
-      for (const p of [8, 4]) for (let n = 0; n <= 5 * PAS; n += p) ajoute('t', n);
-      ETAPES.forEach((_, i) => ajoute('f', i));
-      for (const p of [2, 1]) for (let n = 0; n <= 5 * PAS; n += p) ajoute('t', n);
-      for (const [g, n] of Object.values(BOUCLES)) for (let i = 0; i < n; i++) ajoute(g, i);
-    }
-    const suivante = () => {
-      const f = file.shift(); if (!f || mien !== lot) return;
-      const i = new Image(); i.decoding = 'async'; images.set(f[0], i);
-      i.onload = i.onerror = () => { suivante(); dernier = ''; reveiller(); };
-      i.src = f[1];
-    };
-    for (let k = 0; k < 6; k++) suivante();
+    lot++; actifs = 0; zone = -1; file = []; images = new Map(); dernier = '';
+    demander(calme() ? ETAPES.map((_, i) => 'f' + i) : ['f0', ...Array.from({ length: 11 }, (_, i) => 't' + i * 8)]);
+  };
+  const approcher = etape => {
+    zone = etape;
+    const cles = ['f' + etape], debut = Math.max(0, etape - 1) * PAS, fin = Math.min(5, etape + 1) * PAS;
+    for (const p of [4, 2, 1]) for (let n = debut; n <= fin; n += p) cles.push('t' + n);
+    const [g, total] = BOUCLES[etape] || ['', 0];
+    for (let i = 0; i < total; i++) cles.push(g + i);
+    if (etape === 5) for (let i = 1; i < 5; i++) cles.push('f' + i); // décor du choix fait dans le formulaire
+    demander(cles);
   };
 
   const mesurer = () => {
@@ -67,6 +71,7 @@
     const dt = Math.min(.05, (maintenant - avant) / 1000 || .016); avant = maintenant;
     if (demande.nextElementSibling === null && demande.parentElement.getBoundingClientRect().bottom < 0) return; // décor entièrement couvert
     const but = cible(), arrete = calme();
+    if (!arrete && Math.round(but) !== zone) approcher(Math.round(but));
     if (tc < 0 || arrete) tc = arrete ? Math.round(but) : but;
     else { tc += (but - tc) * (1 - Math.exp(-dt * 8)); if (Math.abs(but - tc) < .004) tc = but; }
     const proche = Math.round(tc), pose = Math.abs(tc - proche) < .012;
@@ -119,7 +124,7 @@
   new MutationObserver(() => {
     if (calme() === etait) return;
     etait = calme();
-    if ((!etait && !images.has('t1')) || (etait && ETAPES.some((_, i) => !images.has('f' + i)))) charger();
+    if ((!etait && !images.has('t8') && !file.includes('t8')) || (etait && ETAPES.some((_, i) => !images.has('f' + i)))) charger();
     dernier = ''; reveiller();
   }).observe(racine, { attributes: true, attributeFilter: ['class'] });
   new MutationObserver(reveiller).observe(demande, { attributes: true, attributeFilter: ['data-choix'] });

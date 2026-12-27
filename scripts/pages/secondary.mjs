@@ -1,5 +1,5 @@
 import { layout, esc } from './layout.mjs';
-import { stepsBlock, faqSection, contactSection, heroImage, serviceGrid, serviceDialog, commitmentsSection } from '../components.mjs';
+import { stepsBlock, faqSection, contactSection, heroImage, serviceGrid, serviceDialog, commitmentsSection, phoneField } from '../components.mjs';
 
 const formTitles = { 'espaces-verts': 'Décrivez votre extérieur', construction: 'Décrivez votre projet' };
 
@@ -14,7 +14,7 @@ function prestationsSection(sector) {
 function secondaryContact(site, sector, key) {
   const fields = [
     [{ name: 'name', label: 'Nom', required: true, autocomplete: 'name' }, { name: 'email', label: 'Adresse email', required: true, type: 'email', autocomplete: 'email' }],
-    { name: 'location', label: 'Commune', required: true, autocomplete: 'address-level2' },
+    [{ name: 'location', label: 'Commune', required: true, autocomplete: 'address-level2' }, phoneField],
     { name: 'message', label: 'Votre demande', required: true, type: 'textarea', placeholder: sector.contactHint },
   ];
   return contactSection(site, { heading: esc(sector.quote), form: { name: `contact-${key}`, title: formTitles[key] || 'Décrivez votre projet', fields, cta: 'Envoyer ma demande' } });
@@ -39,5 +39,5 @@ export function secondaryPage(site, key, jsonLd = '') {
     ${commitmentsSection(site.commitments)}
     ${faqSection(sector.faq)}
     ${secondaryContact(site, sector, key)}`;
-  return layout({ key, title: sector.fullName, description: sector.meta, body, jsonLd });
+  return layout({ key, file: sector.file, title: sector.seoTitle, description: sector.meta, body, jsonLd });
 }

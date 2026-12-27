@@ -37,7 +37,9 @@ test('bois-form-netlify', () => {
   const form = html.match(/<form\b[^>]*name="contact-bois"[\s\S]*?<\/form>/)[0];
   const fields = [...form.matchAll(/<(input|select|textarea)\b[^>]*>/g)]
     .map(m => m[0]).filter(tag => !/name="website"/.test(tag) && !/type="hidden"/.test(tag));
-  assert.ok(fields.length <= 4, `${fields.length} champs visibles`);
+  const required = fields.filter(tag => /\srequired\b/.test(tag));
+  assert.deepEqual(required.map(tag => tag.match(/name="([^"]+)"/)[1]), ['name', 'email', 'location']);
+  for (const name of ['phone', 'quantity', 'length', 'delivery', 'message']) assert.ok(fields.some(tag => tag.includes(`name="${name}"`)), name);
   assert.match(form, /maxlength=/);
 });
 

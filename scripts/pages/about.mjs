@@ -39,7 +39,8 @@ export function aboutPage(site) {
     </div></section>`;
   return layout({
     key: 'qui-suis-je',
-    title: `${site.about.title} — ${site.brand}`,
+    file: 'qui-suis-je.html',
+    title: 'Cyril Sauron, informatique et bois de chauffage à Rennes | Exelium Corp',
     description: `${o.publicationDirector}, ${o.displayName} : un interlocuteur unique pour l’informatique et le bois de chauffage, à Rennes, en Ille-et-Vilaine (35).`,
     body,
     scripts: ['heros.js']

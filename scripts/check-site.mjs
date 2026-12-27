@@ -15,7 +15,7 @@ for (const name of files) {
     if (/^(?:[a-z][a-z\d+.-]*:|\/\/)/i.test(target)) continue;
     links++;
     const [filePart, fragment] = target.split('#');
-    const destination = path.resolve(root, filePart || name);
+    const destination = path.resolve(root, filePart.replace(/^\//, '') || name);
     if (!fs.existsSync(destination)) { errors.push(`${name} : cible absente ${target}`); continue; }
     if (fragment && destination.endsWith('.html')) {
       const body = fs.readFileSync(destination, 'utf8');

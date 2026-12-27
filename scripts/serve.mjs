@@ -7,7 +7,7 @@ import { contactSuccessPath, renderContactPreview, validateContactPreview } from
 
 const siteRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const publicAssets = new Set([
-  'app.js', 'motion.js', 'accueil.js', 'embleme.js', 'heros.js', 'site-data.js', 'theme.css', 'motion.css', 'accueil.css', 'favicon.ico', 'robots.txt',
+  'app.js', 'motion.js', 'accueil.js', 'embleme.js', 'heros.js', 'site-data.js', 'theme.css', 'motion.css', 'accueil.css', 'favicon.ico', 'robots.txt', 'sitemap.xml',
   'fonts/geist.woff2', 'fonts/OFL-Geist.txt'
 ]);
 const types = {
@@ -15,7 +15,7 @@ const types = {
   '.js': 'text/javascript; charset=utf-8', '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg', '.png': 'image/png', '.svg': 'image/svg+xml',
   '.webp': 'image/webp', '.woff2': 'font/woff2', '.avif': 'image/avif', '.gif': 'image/gif',
-  '.ico': 'image/x-icon', '.txt': 'text/plain; charset=utf-8'
+  '.ico': 'image/x-icon', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml; charset=utf-8'
 };
 
 function isPublicPath(relative) {

@@ -18,7 +18,9 @@ L’accueil raconte l’emblème qui s’ouvre au défilement : `embleme.js` des
 
 ### Cinq formulaires Netlify
 
-`contact-accueil`, `contact-informatique`, `contact-bois`, `contact-espaces-verts`, `contact-construction`. Tous sont en POST natif, avec champ piège `website` et limites de longueur, et sont déclarés dans `scripts/contact.mjs`. `contact-accueil` exige `service` (au lieu de `message`) et ajoute le champ `details`.
+`contact-accueil`, `contact-informatique`, `contact-bois`, `contact-espaces-verts`, `contact-construction`. Tous sont en POST natif, avec champ piège `website` et limites de longueur, et sont déclarés dans `scripts/contact.mjs`. `contact-accueil` exige `service` (au lieu de `message`) et ajoute le champ `details`. `contact-bois` propose `quantity`, `length` et `delivery` ; son `message` est facultatif.
+
+L’adresse publique du site est définie une seule fois, dans `scripts/pages/layout.mjs` (`siteUrl`) ; `sitemap.xml`, `robots.txt` et les adresses canoniques en découlent à la génération.
 
 ## Modifier et prévisualiser
 

@@ -12,7 +12,7 @@ test('single-stylesheet', () => {
   for (const name of pages) {
     const html = fs.readFileSync(path.join(root, name), 'utf8');
     assert.doesNotMatch(html, /styles\.css|enhancements\.css|refresh2027\.css/, name);
-    assert.match(html, /<link rel="stylesheet" href="theme\.css">/, name);
+    assert.match(html, /<link rel="stylesheet" href="\/?theme\.css">/, name);
   }
 });
 

@@ -26,6 +26,7 @@ function attributes(tag) {
 }
 function localResource(value, context) {
   assert.ok(value, `${context} : ressource vide`);
+  if (context === '404.html') value = value.replace(/^\/(?!\/)/, ''); // servie à toute adresse : chemins absolus du même site
   assert.ok(/^(?:[a-z0-9][a-z0-9_.\/-]*|#[\w-]+)/i.test(value), `${context} : ressource non locale ${value}`);
   assert.ok(!/^(?:\/|[a-z][a-z\d+.-]*:)/i.test(value), `${context} : origine externe ${value}`);
   assert.ok(!value.startsWith('../'), `${context} : ressource hors du site`);
@@ -115,7 +116,7 @@ check('Ressources HTML et CSS locales, sans dépendance distante au chargement',
       for (const key of ['src', 'poster', 'xlink:href']) {
         if (attrs[key]) localResource(attrs[key], name);
       }
-      if (attrs.href) localResource(attrs.href, name);
+      if (attrs.href && attrs.rel !== 'canonical') localResource(attrs.href, name); // canonique : adresse déclarée, jamais chargée
       if (attrs.srcset) {
         for (const candidate of attrs.srcset.split(',')) localResource(candidate.trim().split(/\s+/)[0], name);
       }

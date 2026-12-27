@@ -1,5 +1,5 @@
 import { layout, esc } from './layout.mjs';
-import { when, fieldMarkup } from '../components.mjs';
+import { when, fieldMarkup, woodQuantities } from '../components.mjs';
 import { legalData } from '../../legal-data.mjs';
 import { photoMarkup } from '../photos.mjs';
 import { contactSuccessPath, fieldLimits, honeypotField } from '../contact.mjs';
@@ -61,7 +61,7 @@ function guidedForm() {
             </fieldset>
             <fieldset data-pour="bois">
               <legend>Quelle quantité de bois ?</legend>
-              ${['Environ 1 m³', '2 à 3 m³', '4 m³ ou plus', 'À définir ensemble'].map(v => choice('details', v)).join('\n              ')}
+              ${[...woodQuantities, 'À définir ensemble'].map(v => choice('details', v)).join('\n              ')}
             </fieldset>
           </div>
           <fieldset class="etape">
@@ -143,7 +143,8 @@ export function homePage(site, jsonLd = '') {
     </div>`;
   return layout({
     key: 'home',
-    title: `${site.brand} — Informatique et bois de chauffage`,
+    file: 'index.html',
+    title: 'Informatique et bois de chauffage à Rennes | Exelium Corp',
     description: 'Prestations informatiques pour les professionnels et bois de chauffage pour les particuliers, en Ille-et-Vilaine (35). Un seul interlocuteur, basé à Rennes.',
     body,
     jsonLd,

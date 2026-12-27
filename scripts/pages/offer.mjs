@@ -1,14 +1,14 @@
 import { layout, esc } from './layout.mjs';
-import { priceBlock, stepsBlock, proofBlock, contactSection, faqSection, stickyActions, heroImage, serviceGrid, serviceDialog, commitmentsSection, lotsSection } from '../components.mjs';
+import { priceBlock, stepsBlock, proofBlock, contactSection, faqSection, stickyActions, heroImage, serviceGrid, serviceDialog, commitmentsSection, lotsSection, phoneField, woodQuantities } from '../components.mjs';
 import { legalData } from '../../legal-data.mjs';
 
-/** Champs courts par secteur : au plus quatre champs visibles. */
+/** Champs courts par secteur : au plus quatre champs requis. */
 const formFields = {
   informatique: {
     title: 'Décrivez votre besoin',
     fields: [
       [{ name: 'name', label: 'Nom', required: true, autocomplete: 'name' }, { name: 'email', label: 'Adresse email', required: true, type: 'email', autocomplete: 'email' }],
-      { name: 'company', label: 'Entreprise', autocomplete: 'organization' },
+      [phoneField, { name: 'company', label: 'Entreprise', autocomplete: 'organization' }],
       { name: 'message', label: 'Votre demande', required: true, type: 'textarea', placeholder: 'Votre activité, les utilisateurs concernés, ce que vous souhaitez simplifier.' },
     ],
   },
@@ -16,8 +16,10 @@ const formFields = {
     title: 'Indiquez votre besoin en bois',
     fields: [
       [{ name: 'name', label: 'Nom', required: true, autocomplete: 'name' }, { name: 'email', label: 'Adresse email', required: true, type: 'email', autocomplete: 'email' }],
-      { name: 'location', label: 'Commune', required: true, autocomplete: 'address-level2' },
-      { name: 'message', label: 'Quantité souhaitée', required: true, type: 'textarea', placeholder: 'Quantité, format de bûches, retrait ou livraison.' },
+      [{ name: 'location', label: 'Commune', required: true, autocomplete: 'address-level2' }, phoneField],
+      [{ name: 'quantity', label: 'Quantité', options: woodQuantities }, { name: 'length', label: 'Longueur des bûches', options: ['25 cm', '33 cm', '50 cm'] }],
+      { name: 'delivery', label: 'Livraison ou retrait', options: ['Livraison', 'Retrait'] },
+      { name: 'message', label: 'Précisions', type: 'textarea', placeholder: 'Type d’appareil, accès pour la livraison, date souhaitée.' },
     ],
   },
 };
@@ -62,5 +64,5 @@ export function offerPage(site, key) {
     ${faqSection(sector.faq?.slice(0, 3))}
     ${offerContact(site, sector, key)}
     ${stickyActions({ phoneHref: legalData.contact.phoneHref, cta: sector.cta })}`;
-  return layout({ key, title: sector.fullName, description: sector.meta, body, scripts: ['heros.js'] });
+  return layout({ key, file: sector.file, title: sector.seoTitle, description: sector.meta, body, scripts: ['heros.js'] });
 }

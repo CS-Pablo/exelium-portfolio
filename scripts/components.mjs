@@ -140,11 +140,14 @@ export function proofBlock(proofs) {
   return when(proofs, list => `<section class="proof-block container" aria-labelledby="proof-title"><h2 id="proof-title">Ils en parlent</h2><ul>${list.map(p => `<li data-reveal><strong>${esc(p.title)}</strong>${when(p.text, t => ` <span>${esc(t)}</span>`)}</li>`).join('')}</ul></section>`);
 }
 
+export const phoneField = { name: 'phone', label: 'Téléphone', type: 'tel', autocomplete: 'tel' };
+export const woodQuantities = ['Environ 1 m³', '2 à 3 m³', '4 m³ ou plus'];
+
 export function fieldMarkup(f) {
   const limit = fieldLimits[f.limit || f.name];
   const label = `<label for="${f.name}">${esc(f.label)} <span>${f.required ? '(requis)' : '(facultatif)'}</span></label>`;
   const attrs = `${f.autocomplete ? ` autocomplete="${f.autocomplete}"` : ''}${f.required ? ' required' : ''} maxlength="${limit}"${f.placeholder ? ` placeholder="${esc(f.placeholder)}"` : ''}`;
-  if (f.options) return `<div class="field"><label for="${f.name}">${esc(f.label)}</label><select id="${f.name}" name="${f.name}"><option value="">À définir ensemble</option>${f.options.map(o => `<option value="${esc(o.value)}">${esc(o.label)}</option>`).join('')}</select></div>`;
+  if (f.options) return `<div class="field"><label for="${f.name}">${esc(f.label)}</label><select id="${f.name}" name="${f.name}">${['À définir ensemble', ...f.options].map(o => `<option>${esc(o)}</option>`).join('')}</select></div>`;
   if (f.type === 'textarea') return `<div class="field">${label}<textarea id="${f.name}" name="${f.name}" rows="5"${attrs} aria-describedby="message-limit"></textarea><p class="field-hint" id="message-limit">${limit.toLocaleString('fr-FR')} caractères maximum</p></div>`;
   return `<div class="field">${label}<input id="${f.name}" name="${f.name}"${f.type ? ` type="${f.type}"` : ''}${attrs}></div>`;
 }

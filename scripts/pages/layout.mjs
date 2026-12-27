@@ -1,5 +1,10 @@
 import { legalData } from '../../legal-data.mjs';
 
+/** Adresse publique : seul endroit à changer avec un nom de domaine. */
+export const siteUrl = 'https://exe-porfolio.netlify.app/';
+/** Adresse propre d'une page (Netlify retire « .html »). */
+export const pageUrl = file => siteUrl + file.replace(/^index\.html$/, '').replace(/\.html$/, '');
+
 export const esc = (text) => String(text ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const paths = {
   code: '<path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 16"/>',
@@ -32,7 +37,7 @@ const navLinks = [
 ];
 
 /** Gabarit commun : <head>, en-tête, pied de page. `body` est le contenu de <main>. */
-export function layout({ key, title, description, body, jsonLd = '', styles = [], scripts = [], image = '' }) {
+export function layout({ key, file, title, description, body, jsonLd = '', styles = [], scripts = [], image = '' }) {
   const brand = 'EXELIUM CORP.';
   const owner = 'EI SAURON CYRIL';
   return `<!doctype html>
@@ -43,11 +48,12 @@ export function layout({ key, title, description, body, jsonLd = '', styles = []
   <meta name="theme-color" content="#000712">
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
+  <link rel="canonical" href="${pageUrl(file)}">
   <meta property="og:title" content="${esc(title)}">
   <meta property="og:description" content="${esc(description)}">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">${image ? `
-  <meta property="og:image" content="https://exe-porfolio.netlify.app/${esc(image)}">
+  <meta property="og:image" content="${siteUrl}${esc(image)}">
   <meta name="twitter:card" content="summary_large_image">` : ''}
   <link rel="icon" href="img/logo.png" type="image/png">
   <link rel="stylesheet" href="theme.css">

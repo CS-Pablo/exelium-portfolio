@@ -24,7 +24,7 @@ function secondaryContact(site, sector, key) {
 export function secondaryPage(site, key, jsonLd = '') {
   const sector = site.sectors[key];
   const woodLink = key === 'espaces-verts'
-    ? `<p class="secondary-note">Du bois de chauffage ? <a class="text-link" href="bois-de-chauffage.html">Voir la page Bois de chauffage</a></p>` : '';
+    ? `<p class="secondary-note container">Du bois de chauffage ? <a class="text-link" href="bois-de-chauffage.html">Voir la page Bois de chauffage</a></p>` : '';
   const body = `<section class="hero secondary-hero container" aria-labelledby="hero-title">
       ${heroImage(key)}
       <div class="hero-copy">

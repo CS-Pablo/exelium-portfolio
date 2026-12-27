@@ -222,7 +222,7 @@ body:has(dialog[open]) { overflow: hidden; }
 .proof-block li { padding: 28px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
 .proof-block li span { display: block; margin-top: .5rem; color: var(--muted); }
 
-.secondary-note { color: var(--muted); max-width: 60ch; }
+.secondary-note { margin-block: calc(-.5 * var(--section)) var(--section); color: var(--muted); }
 
 /* Engagements écrits et lots de bois : rendus seulement quand le titulaire les renseigne. */
 .commitments-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 2rem 0 0; }

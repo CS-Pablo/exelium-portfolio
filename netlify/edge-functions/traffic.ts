@@ -1,4 +1,4 @@
-import { getStore } from 'npm:@netlify/blobs@11.1.15';
+import { getStore } from '@netlify/blobs';
 
 const reportPath = '/.well-known/portfolio-traffic';
 const pages = new Set(['/', '/informatique', '/bois-de-chauffage', '/espaces-verts', '/construction', '/qui-suis-je']);

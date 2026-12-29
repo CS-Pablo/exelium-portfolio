@@ -1,3 +1,7 @@
 [build]
   command = "node scripts/build-netlify.mjs"
   publish = "dist"
+
+[[edge_functions]]
+  function = "traffic"
+  path = "/*"
